@@ -1,0 +1,30 @@
+<CodeBlock language="gitignore" editable={true}>
+# LTspice generated files
+*.raw
+*.log
+*.op.raw
+*.fft
+*.asc.bak
+
+KiCad temporary and backup files
+*-backups/
+*.lck
+*.kicad_prl
+fp-info-cache
+*.kicad_sch-bak
+*.kicad_pcb-bak
+Python
+pycache/
+*.pyc
+.venv/
+venv/
+MATLAB temporary files
+*.asv
+Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+Local environment and credentials
+.env
+.env.*
+</CodeBlock>
