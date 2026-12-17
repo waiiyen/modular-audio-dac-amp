@@ -28,3 +28,5 @@ Local environment and credentials
 .env
 .env.*
 </CodeBlock>
+# LTspice database files
+simulation/*.db
