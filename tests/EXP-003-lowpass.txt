@@ -1,0 +1,26 @@
+﻿Note: Local file paths have been sanitised.
+
+LTspice 26.2.1 for Windows
+Circuit: simulation/03_rc_lowpass.net
+Start Time: Thu Dec 17 19:48:20 2026
+Options:meascplxfmt=bode
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+simulation/03_rc_lowpass.net
+
+response_20hz: V(out)/V(in)=(-3.17118691067e-06dB,-0.0489599880832Â°) at 20
+response_1khz: V(out)/V(in)=(-0.00792074033754dB,-2.44651203607Â°) at 1000
+response_20khz: V(out)/V(in)=(-2.38094512193dB,-40.514322263Â°) at 20000
+response_100khz: V(out)/V(in)=(-12.8453946983dB,-76.8269667276Â°) at 100000
+response_1mhz: V(out)/V(in)=(-32.6161540373dB,-88.6592291234Â°) at 1000000
+fc: mag(V(out)/V(in))=0.707106781 AT 23405.1387139
+
+Total elapsed time: 0.050 seconds.
+

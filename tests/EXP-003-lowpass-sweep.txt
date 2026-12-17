@@ -1,0 +1,86 @@
+﻿Note: Local file paths have been sanitised.
+
+LTspice 26.2.1 for Windows
+Circuit: simulation/03_rc_lowpass_sweep.net
+Start Time: Thu Dec 17 19:48:21 2026
+Options:meascplxfmt=bode
+
+.step cfilter=1e-09
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step cfilter=2.2e-09
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step cfilter=3.3e-09
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step cfilter=4.7e-09
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step cfilter=6.8e-09
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+simulation/03_rc_lowpass_sweep.net
+
+
+Measurement: response_20hz
+  step	V(out)/V(in)	at
+     1	(-6.85810564663e-08dB,-0.0071999999621Â°)	20
+     2	(-3.31932301511e-07dB,-0.0158399995964Â°)	20
+     3	(-7.46847644164e-07dB,-0.023759998638Â°)	20
+     4	(-1.51495528311e-06dB,-0.0338399960652Â°)	20
+     5	(-3.17118691067e-06dB,-0.0489599880832Â°)	20
+
+Measurement: response_1khz
+  step	V(out)/V(in)	at
+     1	(-0.00017144920495dB,-0.359995262702Â°)	1000
+     2	(-0.00082975126166dB,-0.791949561839Â°)	1000
+     3	(-0.00186671745556dB,-1.1878297956Â°)	1000
+     4	(-0.00378573720569dB,-1.69150840507Â°)	1000
+     5	(-0.00792074033754dB,-2.44651203607Â°)	1000
+
+Measurement: response_20khz
+  step	V(out)/V(in)	at
+     1	(-0.0680451956768dB,-7.16245577266Â°)	20000
+     2	(-0.319858885147dB,-15.4540004788Â°)	20000
+     3	(-0.689157627555dB,-22.5233065985Â°)	20000
+     4	(-1.2995765137dB,-30.5669217141Â°)	20000
+     5	(-2.38094512193dB,-40.514322263Â°)	20000
+
+Measurement: response_100khz
+  step	V(out)/V(in)	at
+     1	(-1.44507011621dB,-32.1419076353Â°)	100000
+     2	(-4.64005713629dB,-54.1168357857Â°)	100000
+     3	(-7.24210284307dB,-64.2525581468Â°)	100000
+     4	(-9.87701223725dB,-71.2924840939Â°)	100000
+     5	(-12.8453946983dB,-76.8269667276Â°)	100000
+
+Measurement: response_1mhz
+  step	V(out)/V(in)	at
+     1	(-16.0722352658dB,-80.956938921Â°)	1000000
+     2	(-22.8347206556dB,-85.8622507888Â°)	1000000
+     3	(-26.3439661863dB,-87.2388345021Â°)	1000000
+     4	(-29.4105316673dB,-88.0605482093Â°)	1000000
+     5	(-32.6161540373dB,-88.6592291234Â°)	1000000
+
+Measurement: fc
+  step	mag(V(out)/V(in))=0.707106781
+     1	159154.943084
+     2	72343.1560108
+     3	48228.7706836
+     4	33862.7538488
+     5	23405.1387139
+
+Total elapsed time: 0.128 seconds.
+

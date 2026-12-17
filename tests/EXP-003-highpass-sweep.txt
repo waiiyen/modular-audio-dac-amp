@@ -1,0 +1,86 @@
+﻿Note: Local file paths have been sanitised.
+
+LTspice 26.2.1 for Windows
+Circuit: simulation/03_rc_highpass.net
+Start Time: Thu Dec 17 19:48:22 2026
+Options:meascplxfmt=bode
+
+.step ccouple=1e-07
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step ccouple=4.7e-07
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step ccouple=1e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step ccouple=2.2e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step ccouple=4.7e-06
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+simulation/03_rc_highpass.net
+
+
+Measurement: response_10hz
+  step	V(out)/V(in)	at
+     1	(-24.0535141372dB,86.4047262201Â°)	10
+     2	(-10.9575711671dB,73.547617736Â°)	10
+     3	(-5.48147274904dB,57.8580923647Â°)	10
+     4	(-1.82800615268dB,35.8831642143Â°)	10
+     5	(-0.47145771137dB,18.7075159061Â°)	10
+
+Measurement: response_20hz
+  step	V(out)/V(in)	at
+     1	(-18.0838479361dB,82.8375431328Â°)	20
+     2	(-5.8734224218dB,59.4330744158Â°)	20
+     3	(-2.1305469757dB,38.5118882252Â°)	20
+     4	(-0.534005384644dB,19.8858589951Â°)	20
+     5	(-0.122748793491dB,9.60982861239Â°)	20
+
+Measurement: response_100hz
+  step	V(out)/V(in)	at
+     1	(-5.48147274904dB,57.8580923647Â°)	100
+     2	(-0.47145771137dB,18.7075159061Â°)	100
+     3	(-0.108637898643dB,9.04306107904Â°)	100
+     4	(-0.0226696719884dB,4.13774921118Â°)	100
+     5	(-0.00497714138514dB,1.93945179067Â°)	100
+
+Measurement: response_1khz
+  step	V(out)/V(in)	at
+     1	(-0.108637898643dB,9.04306107904Â°)	1000
+     2	(-0.00497714138514dB,1.93945179067Â°)	1000
+     3	(-0.00109994147056dB,0.911813669614Â°)	1000
+     4	(-0.000227283468669dB,0.414488520568Â°)	1000
+     5	(-4.97996589721e-05dB,0.194018546233Â°)	1000
+
+Measurement: response_20khz
+  step	V(out)/V(in)	at
+     1	(-0.000275011655228dB,0.455935772644Â°)	20000
+     2	(-1.24499759429e-05dB,0.0970095661621Â°)	20000
+     3	(-2.75020275818e-06dB,0.0455945300407Â°)	20000
+     4	(-5.68223853809e-07dB,0.020724789853Â°)	20000
+     5	(-1.24499937231e-07dB,0.00970096579348Â°)	20000
+
+Measurement: fc
+  step	mag(V(out)/V(in))=0.707106781
+     1	159.155067302
+     2	33.8627898087
+     3	15.9155067302
+     4	7.23432478115
+     5	3.38627898087
+
+Total elapsed time: 0.120 seconds.
+

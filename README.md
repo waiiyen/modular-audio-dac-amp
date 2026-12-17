@@ -117,7 +117,7 @@ These requirements will be reviewed as circuit development progresses.
 | --- | --- | --- |
 | EXP-001 | Audio Signal and Resistive Load Analysis | Completed |
 | EXP-002 | Headphone Load and Output Impedance Analysis | Simulation verified |
-| EXP-003 | Analogue RC Filter and Frequency Response | Planned |
+| EXP-003 | Analogue RC Filter and Frequency Response | Completed |
 | EXP-004 | Operational Amplifier and Voltage Gain | Planned |
 | EXP-005 | Headphone Amplifier Load Driving Capability | Planned |
 | EXP-006 | Audio Frequency Response Evaluation | Planned |
@@ -291,6 +291,40 @@ These findings are based on ideal voltage sources and purely resistive load mode
 
 ---
 
+
+### EXP-003 - Analogue RC Filters and Frequency Response
+
+**Date:** 17 December 2026
+
+First-order RC low-pass and high-pass filters were
+investigated using AC analysis and capacitor parameter sweeps.
+
+| Parameter | Preliminary selection |
+| --- | --- |
+| Low-pass resistance | 1 kilohm |
+| Low-pass capacitance | 3.3 nF |
+| Low-pass cutoff | 48.229 kHz |
+| Relative gain at 20 kHz | -0.6873 dB |
+| High-pass resistance | 10 kilohms |
+| High-pass capacitance | 4.7 uF |
+| High-pass cutoff | 3.386 Hz |
+| Relative gain at 20 Hz | -0.1227 dB |
+
+Both individual filters satisfy the preliminary audio
+frequency response target in their simulated configurations.
+
+Combined circuit performance remains unverified.
+
+#### Supporting Files
+
+- [Technical report](docs/EXP-003-analogue-filters.md)
+- [Baseline low-pass schematic](simulation/03_rc_lowpass.asc)
+- [Low-pass capacitor sweep](simulation/03_rc_lowpass_sweep.asc)
+- [High-pass capacitor sweep](simulation/03_rc_highpass.asc)
+- [Baseline measurements](tests/EXP-003-lowpass.txt)
+- [Low-pass measurements](tests/EXP-003-lowpass-sweep.txt)
+- [High-pass measurements](tests/EXP-003-highpass-sweep.txt)
+
 ## 6. Development Tools
 
 | Tool | Application |
@@ -401,10 +435,10 @@ No physical hardware measurements have been conducted during the current develop
 - [x] EXP-002 technical report preparation
 - [x] Establish preliminary output impedance requirements
 - [x] EXP-002 version control
-- [ ] Analogue RC low-pass filter
-- [ ] Analogue RC high-pass filter
-- [ ] AC frequency response analysis
-- [ ] Bode plot and phase response analysis
+- [x] Analogue RC low-pass filter
+- [x] Analogue RC high-pass filter
+- [x] AC frequency response analysis
+- [x] Bode plot and phase response analysis
 
 ### Phase 03 â€” Component Research
 
@@ -505,4 +539,5 @@ GitHub: [@waiiyen](https://github.com/waiiyen)
 ---
 
 *Developed as an independent engineering learning and portfolio project.*
+
 
