@@ -30,3 +30,6 @@ Local environment and credentials
 </CodeBlock>
 # LTspice database files
 simulation/*.db
+
+# Generated LTspice netlists
+simulation/*.net
