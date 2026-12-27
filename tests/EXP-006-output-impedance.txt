@@ -1,0 +1,25 @@
+LTspice 26.2.1 for Windows
+Circuit: simulation\06_ad8397_output_impedance.net
+Start Time: Sun Dec 27 09:35:42 2026
+Options:meascplxfmt=polar
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+simulation\06_ad8397_output_impedance.net
+LTspice\lib\sub\AD8397.sub
+
+vin_check: mag(V(in))=(5.5123331527e-32,0Â°) at 1000
+zout_20hz: V(out)=(0.000112993432778,2.38595624577Â°) at 20
+zout_100hz: V(out)=(0.000115319427435,11.7683515167Â°) at 100
+zout_1khz: V(out)=(0.000260889948505,64.3599116688Â°) at 1000
+zout_10khz: V(out)=(0.00235469021518,87.2617862568Â°) at 10000
+zout_20khz: V(out)=(0.00470532291085,88.6449275334Â°) at 20000
+zout_100khz: V(out)=(0.0235207220662,89.8238090776Â°) at 100000
+zout_1mhz: V(out)=(0.23583396202,90.9570426325Â°) at 1000000
+
+Total elapsed time: 0.096 seconds.

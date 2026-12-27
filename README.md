@@ -120,7 +120,7 @@ These requirements will be reviewed as circuit development progresses.
 | EXP-003 | Analogue RC Filter and Frequency Response | Completed |
 | EXP-004 | Operational Amplifier and Voltage Gain | Completed |
 | EXP-005 | Headphone Amplifier Load Driving Capability | Completed - design limitation identified |
-| EXP-006 | Audio Frequency Response Evaluation | Planned |
+| EXP-006 | AD8397 Amplifier Performance Evaluation | Completed |
 | EXP-007 | Distortion and Noise Analysis | Planned |
 | EXP-008 | Power Supply and DC Offset Analysis | Planned |
 
@@ -357,6 +357,37 @@ a higher-current output amplifier configuration.
 
 ---
 
+### EXP-006 - AD8397 Amplifier Performance Evaluation
+
+The AD8397 was evaluated as a higher-current
+headphone amplifier candidate following EXP-005.
+
+| Parameter | Simulated result |
+| --- | --- |
+| Output voltage at 32 Ohm | 1.000 Vrms |
+| Output power at 32 Ohm | 31.25 mW |
+| Output power at 16 Ohm | 62.50 mW |
+| Voltage gain | 2 V/V |
+| DC offset | 3.664 mV |
+| Nominal bandwidth at 32 Ohm | 34.417 MHz |
+| Output impedance at 1 kHz | 0.261 mOhm |
+| Output impedance at 20 kHz | 4.705 mOhm |
+
+The amplifier meets the preliminary voltage,
+current and output impedance targets in simulation.
+
+THD results remain subject to model and numerical
+limitations. High-frequency stability and noise
+require further engineering evaluation.
+
+- [Technical report](docs/EXP-006-ad8397-performance.md)
+- [Load driving simulation](simulation/06_ad8397_load_sweep.asc)
+- [Frequency response simulation](simulation/06_ad8397_frequency_response.asc)
+- [THD simulation](simulation/06_ad8397_thd_analysis.asc)
+- [Output impedance simulation](simulation/06_ad8397_output_impedance.asc)
+
+---
+
 ## 6. Development Tools
 
 | Tool | Application |
@@ -477,7 +508,7 @@ No physical hardware measurements have been conducted during the current develop
 - [ ] Research USB digital audio interfaces
 - [ ] Investigate I2S communication
 - [ ] Compare DAC and audio codec architectures
-- [ ] Evaluate operational amplifiers
+- [x] Evaluate operational amplifiers
 - [ ] Research headphone amplifier architectures
 - [ ] Investigate power supply requirements
 - [ ] Produce preliminary component selection
@@ -489,7 +520,7 @@ No physical hardware measurements have been conducted during the current develop
 - [ ] Evaluate voltage swing and current capability
 - [ ] Evaluate different headphone loads
 - [ ] Verify output impedance
-- [ ] Analyse audio frequency response
+- [x] Analyse audio frequency response
 - [ ] Investigate harmonic distortion
 - [ ] Investigate circuit noise
 - [ ] Analyse DC offset
