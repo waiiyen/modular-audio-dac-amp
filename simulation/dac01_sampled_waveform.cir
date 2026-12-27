@@ -1,0 +1,30 @@
+* DAC-001C - Sampled R-2R Audio Waveform
+
+.param Vref=3.3
+.param Fs=48k
+.param Fsig=1k
+
+.func qcode(t) {floor(3.5+3.5*sin(2*pi*Fsig*floor(t*Fs)/Fs)+0.5)}
+
+B2 b2 0 V={Vref}*floor(qcode(time)/4)
+B1 b1 0 V={Vref}*(floor(qcode(time)/2)-2*floor(qcode(time)/4))
+B0 b0 0 V={Vref}*(qcode(time)-2*floor(qcode(time)/2))
+
+R1 dac_out n1 10k
+R2 n1 n2 10k
+RMSB dac_out b2 20k
+RMID n1 b1 20k
+RLSB n2 b0 20k
+RTERM n2 0 20k
+
+Ebuf buffered 0 dac_out 0 1
+
+Rfilter buffered filtered 3.3k
+Cfilter filtered 0 10n
+
+Vrefsig reference 0 SINE(1.44375 1.44375 1k)
+
+.tran 0 5m 0 100n
+.options plotwinsize=0
+
+.end

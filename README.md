@@ -415,6 +415,29 @@ at the evaluated test conditions.
 
 ---
 
+### DAC-001 - Digital-to-Analogue Conversion Fundamentals
+
+A 3-bit R-2R ladder DAC was developed and
+evaluated using LTspice netlist-based simulations.
+
+- Reference voltage: 3.3 V
+- Resolution: 3-bit
+- Quantisation levels: 8
+- LSB voltage: 0.4125 V
+- Maximum output code voltage: 2.8875 V
+- Estimated DAC output impedance: 10 kOhm
+
+A sampled 1 kHz waveform was generated using
+a 48 kHz update rate to investigate quantisation,
+buffering and reconstruction filtering.
+
+- [Technical report](docs/DAC-001-dac-fundamentals.md)
+- [DAC code sweep](simulation/dac01_r2r_ladder.cir)
+- [Output loading](simulation/dac01_r2r_loading.cir)
+- [Sampled waveform](simulation/dac01_sampled_waveform.cir)
+
+---
+
 ## 6. Development Tools
 
 | Tool | Application |

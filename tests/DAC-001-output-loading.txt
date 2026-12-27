@@ -1,0 +1,45 @@
+LTspice 26.2.1 for Windows
+Circuit: simulation\dac01_r2r_loading.cir
+Start Time: Sun Dec 27 11:24:34 2026
+
+.step rloadval=32
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step rloadval=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step rloadval=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step rloadval=100000
+Direct Newton iteration succeeded in finding operating point.
+
+.step rloadval=1000000
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+simulation\dac01_r2r_loading.cir
+
+
+Measurement: vdac
+  step	V(dac_out)	at
+     1	0.00921052601188	0.0005
+     2	0.262499988079	0.0005
+     3	1.44375002384	0.0005
+     4	2.625	0.0005
+     5	2.85891079903	0.0005
+
+Measurement: iload
+  step	I(Rload)	at
+     1	0.000287828937871	0.0005
+     2	0.00026249999064	0.0005
+     3	0.000144374993397	0.0005
+     4	2.62499997916e-05	0.0005
+     5	2.85891087515e-06	0.0005
+
+Total elapsed time: 0.104 seconds.
