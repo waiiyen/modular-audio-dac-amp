@@ -388,6 +388,33 @@ require further engineering evaluation.
 
 ---
 
+### INT-001 - Integrated Analogue Audio Circuit
+
+The previously evaluated RC filters and AD8397
+headphone amplifier were integrated into a
+single analogue audio signal chain.
+
+| Parameter | Simulated result at 32 Ohm |
+| --- | --- |
+| AC output voltage | 0.999060 Vrms |
+| System voltage gain | 1.998147 V/V |
+| Audio output power | 31.191 mW |
+| Relative gain at 20 Hz | -0.120677 dB |
+| Relative gain at 20 kHz | -0.686820 dB |
+| DC offset | -0.746488 mV |
+
+The integrated circuit satisfies the preliminary
+nominal analogue performance requirements
+at the evaluated test conditions.
+
+- [Technical report](docs/INT-001-analogue-integration.md)
+- [AC simulation](simulation/int01_analogue_ac.asc)
+- [Transient simulation](simulation/int01_analogue_transient.asc)
+- [AC measurements](tests/INT-001-frequency-response.txt)
+- [Transient measurements](tests/INT-001-transient-response.txt)
+
+---
+
 ## 6. Development Tools
 
 | Tool | Application |
