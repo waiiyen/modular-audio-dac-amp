@@ -1,4 +1,4 @@
-﻿
+
 # Modular Audio DAC & Headphone Amplifier
 
 ![Status](https://img.shields.io/badge/Status-In%20Development-blue)
@@ -118,8 +118,8 @@ These requirements will be reviewed as circuit development progresses.
 | EXP-001 | Audio Signal and Resistive Load Analysis | Completed |
 | EXP-002 | Headphone Load and Output Impedance Analysis | Simulation verified |
 | EXP-003 | Analogue RC Filter and Frequency Response | Completed |
-| EXP-004 | Operational Amplifier and Voltage Gain | Planned |
-| EXP-005 | Headphone Amplifier Load Driving Capability | Planned |
+| EXP-004 | Operational Amplifier and Voltage Gain | Completed |
+| EXP-005 | Headphone Amplifier Load Driving Capability | Completed - design limitation identified |
 | EXP-006 | Audio Frequency Response Evaluation | Planned |
 | EXP-007 | Distortion and Noise Analysis | Planned |
 | EXP-008 | Power Supply and DC Offset Analysis | Planned |
@@ -324,6 +324,38 @@ Combined circuit performance remains unverified.
 - [Baseline measurements](tests/EXP-003-lowpass.txt)
 - [Low-pass measurements](tests/EXP-003-lowpass-sweep.txt)
 - [High-pass measurements](tests/EXP-003-highpass-sweep.txt)
+
+### EXP-004 - Operational Amplifier and Voltage Gain
+
+The non-inverting amplifier achieved a simulated
+voltage gain of 2.000017 V/V, agreeing with
+the theoretical gain of 2 V/V.
+
+- [Technical report](docs/EXP-004-opamp-voltage-gain.md)
+- [Schematic](simulation/04_opamp_noninverting.asc)
+- [Measurements](tests/EXP-004-noninverting.txt)
+
+### EXP-005 - Headphone Load Driving Capability
+
+Input amplitude and headphone impedance sweeps
+identified an output current limit of approximately
+25 mA in the generic operational amplifier model.
+
+| Load | Output RMS voltage | Target status |
+| --- | ---: | --- |
+| 16 Ohm | 0.375143 V | Not met |
+| 32 Ohm | 0.692923 V | Not met |
+| 80 Ohm | 1.000004 V | Met |
+| 300 Ohm | 1.000005 V | Met |
+
+The next development stage will investigate
+a higher-current output amplifier configuration.
+
+- [Technical report](docs/EXP-005-headphone-load-driving.md)
+- [Amplitude sweep](simulation/05_opamp_amplitude_sweep.asc)
+- [Load sweep](simulation/05_opamp_load_sweep.asc)
+
+---
 
 ## 6. Development Tools
 

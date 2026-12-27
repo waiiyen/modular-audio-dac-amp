@@ -1,0 +1,116 @@
+LTspice 26.2.1 for Windows
+Circuit: simulation\05_opamp_amplitude_sweep.net
+Start Time: Sun Dec 27 09:03:37 2026
+
+.step vinamp=0.3
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step vinamp=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vinamp=0.70710678
+Direct Newton iteration succeeded in finding operating point.
+
+.step vinamp=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vinamp=1.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vinamp=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vinamp=2.5
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+simulation\05_opamp_amplitude_sweep.net
+LTspice\lib\sub\UniversalOpAmp2.lib
+
+
+Measurement: vin_rms
+  step	RMS(V(in))	FROM	TO
+     1	0.212131332854	0.001	0.005
+     2	0.353552223761	0.001	0.005
+     3	0.499998347869	0.001	0.005
+     4	0.707104445158	0.001	0.005
+     5	1.0606566666	0.001	0.005
+     6	1.41420888707	0.001	0.005
+     7	1.76776111006	0.001	0.005
+
+Measurement: vout_rms
+  step	RMS(V(out))	FROM	TO
+     1	0.424265850585	0.001	0.005
+     2	0.635820411143	0.001	0.005
+     3	0.692923329526	0.001	0.005
+     4	0.727051368941	0.001	0.005
+     5	0.752312930544	0.001	0.005
+     6	0.764410406011	0.001	0.005
+     7	0.771533121481	0.001	0.005
+
+Measurement: vout_pp
+  step	PP(V(out))	FROM	TO
+     1	1.20000731945	0.001	0.005
+     2	1.59744662046	0.001	0.005
+     3	1.59746342897	0.001	0.005
+     4	1.59748566151	0.001	0.005
+     5	1.59746617079	0.001	0.005
+     6	1.59751933813	0.001	0.005
+     7	1.59750831127	0.001	0.005
+
+Measurement: iload_rms
+  step	RMS(I(Rload))	FROM	TO
+     1	0.0132583078308	0.001	0.005
+     2	0.0198693878482	0.001	0.005
+     3	0.0216538540477	0.001	0.005
+     4	0.0227203552794	0.001	0.005
+     5	0.0235097790795	0.001	0.005
+     6	0.0238878251878	0.001	0.005
+     7	0.0241104100463	0.001	0.005
+
+Measurement: iload_peak
+  step	MAX(abs(I(Rload)))	FROM	TO
+     1	0.0187501143664	0.001	0.005
+     2	0.0249602925032	0.001	0.005
+     3	0.0249603968114	0.001	0.005
+     4	0.0249607525766	0.001	0.005
+     5	0.0249607358128	0.001	0.005
+     6	0.0249618850648	0.001	0.005
+     7	0.024961207062	0.001	0.005
+
+Measurement: gain
+  step	VOUT_RMS/VIN_RMS
+     1	2.00001501371
+     2	1.79837763253
+     3	1.38585123827
+     4	1.02820930334
+     5	0.709289777016
+     6	0.540521568633
+     7	0.436446484252
+
+Measurement: gain_db
+  step	20*log10(GAIN)
+     1	6.02066511673
+     2	5.09761784698
+     3	2.8343322842
+     4	0.241630581729
+     5	-2.98352599174
+     6	-5.34373943102
+     7	-7.2013800114
+
+Measurement: pload
+  step	AVG(V(out)*V(out)/32)	FROM	TO
+     1	0.00562504724913	0.001	0.005
+     2	0.0126333623508	0.001	0.005
+     3	0.0150044606438	0.001	0.005
+     4	0.0165188654087	0.001	0.005
+     5	0.0176867107958	0.001	0.005
+     6	0.0182601021506	0.001	0.005
+     7	0.0186019799232	0.001	0.005
+
+Total elapsed time: 0.541 seconds.

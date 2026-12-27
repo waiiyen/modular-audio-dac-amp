@@ -1,0 +1,21 @@
+LTspice 26.2.1 for Windows
+Circuit: simulation\05_opamp_load_32ohm.net
+Start Time: Sun Dec 27 09:01:35 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+simulation\05_opamp_load_32ohm.net
+LTspice\lib\sub\UniversalOpAmp2.lib
+
+vin_rms: RMS(V(in))=0.212131332854 FROM 0 TO 0.005
+vout_rms: RMS(V(out))=0.424265850587 FROM 0 TO 0.005
+iload_rms: RMS(I(Rload))=0.0132583078309 FROM 0 TO 0.005
+gain: VOUT_RMS/VIN_RMS=2.00001501371
+pload: AVG(V(out)*V(out)/32)=0.0056250472492 FROM 0 TO 0.005
+
+Total elapsed time: 0.082 seconds.
