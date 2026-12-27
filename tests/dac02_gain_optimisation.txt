@@ -1,0 +1,193 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\ac02_gain_optimisation.net
+Start Time: Sun Dec 27 12:09:03 2026
+
+.step av=1
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step av=1.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step av=1.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step av=1.4
+Direct Newton iteration succeeded in finding operating point.
+
+.step av=1.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step av=1.6
+Direct Newton iteration succeeded in finding operating point.
+
+.step av=1.8
+Direct Newton iteration succeeded in finding operating point.
+
+.step av=2
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\ac02_gain_optimisation.net
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\AD8397.sub
+
+
+Measurement: vin_rms
+  step	RMS(V(in))	FROM	TO
+     1	2.09997222444	0.28	0.3
+     2	2.09997231523	0.28	0.3
+     3	2.09997237368	0.28	0.3
+     4	2.09997241743	0.28	0.3
+     5	2.09997247834	0.28	0.3
+     6	2.09997292801	0.28	0.3
+     7	2.0999732387	0.28	0.3
+     8	2.09997304163	0.28	0.3
+
+Measurement: vfilter_rms
+  step	RMS(V(filtered))	FROM	TO
+     1	2.09803448636	0.28	0.3
+     2	2.09803456978	0.28	0.3
+     3	2.09803463207	0.28	0.3
+     4	2.09803468501	0.28	0.3
+     5	2.09803473744	0.28	0.3
+     6	2.09803518602	0.28	0.3
+     7	2.09803528881	0.28	0.3
+     8	2.09803483361	0.28	0.3
+
+Measurement: vout_rms
+  step	RMS(V(out))	FROM	TO
+     1	2.09804391423	0.28	0.3
+     2	2.5176500378	0.28	0.3
+     3	2.72745244291	0.28	0.3
+     4	2.93725430796	0.28	0.3
+     5	3.14705563815	0.28	0.3
+     6	3.35191067324	0.28	0.3
+     7	3.604182516	0.28	0.3
+     8	3.7603274243	0.28	0.3
+
+Measurement: vout_pp
+  step	PP(V(out))	FROM	TO
+     1	5.93423938751	0.28	0.3
+     2	7.12104582787	0.28	0.3
+     3	7.71446657181	0.28	0.3
+     4	8.30780601501	0.28	0.3
+     5	8.90129852295	0.28	0.3
+     6	9.40987586975	0.28	0.3
+     7	9.44263935089	0.28	0.3
+     8	9.44373130798	0.28	0.3
+
+Measurement: vout_max
+  step	MAX(V(out))	FROM	TO
+     1	2.96592497826	0.28	0.3
+     2	3.55941128731	0.28	0.3
+     3	3.85614562035	0.28	0.3
+     4	4.15287446976	0.28	0.3
+     5	4.44967556	0.28	0.3
+     6	4.74817848206	0.28	0.3
+     7	4.77987861633	0.28	0.3
+     8	4.7801990509	0.28	0.3
+
+Measurement: vout_min
+  step	MIN(V(out))	FROM	TO
+     1	-2.96831440926	0.28	0.3
+     2	-3.56163454056	0.28	0.3
+     3	-3.85832095146	0.28	0.3
+     4	-4.15493154526	0.28	0.3
+     5	-4.45162296295	0.28	0.3
+     6	-4.6616973877	0.28	0.3
+     7	-4.66276073456	0.28	0.3
+     8	-4.66353225708	0.28	0.3
+
+Measurement: iload_rms
+  step	RMS(I(Rload))	FROM	TO
+     1	0.0655638723198	0.28	0.3
+     2	0.0786765636813	0.28	0.3
+     3	0.0852328888409	0.28	0.3
+     4	0.0917891971238	0.28	0.3
+     5	0.0983454886922	0.28	0.3
+     6	0.104747208539	0.28	0.3
+     7	0.112630703625	0.28	0.3
+     8	0.117510232009	0.28	0.3
+
+Measurement: iload_peak
+  step	MAX(abs(I(Rload)))	FROM	TO
+     1	0.0927598252892	0.28	0.3
+     2	0.111301079392	0.28	0.3
+     3	0.120572529733	0.28	0.3
+     4	0.129841610789	0.28	0.3
+     5	0.139113217592	0.28	0.3
+     6	0.148380577564	0.28	0.3
+     7	0.14937120676	0.28	0.3
+     8	0.149381220341	0.28	0.3
+
+Measurement: dc_offset
+  step	AVG(V(out))	FROM	TO
+     1	-0.00119443072895	0.28	0.3
+     2	-0.00111131718905	0.28	0.3
+     3	-0.00106975894262	0.28	0.3
+     4	-0.00102820438084	0.28	0.3
+     5	-0.000986648205399	0.28	0.3
+     6	0.00258812966688	0.28	0.3
+     7	0.017695905611	0.28	0.3
+     8	0.0240053095716	0.28	0.3
+
+Measurement: vout_ac_rms
+  step	sqrt(VOUT_RMS*VOUT_RMS-DC_OFFSET*DC_OFFSET)
+     1	2.09804357423
+     2	2.51764979253
+     3	2.72745223312
+     4	2.937254128
+     5	3.14705548348
+     6	3.35190967405
+     7	3.60413907384
+     8	3.76025080055
+
+Measurement: amp_gain
+  step	VOUT_AC_RMS/VFILTER_RMS
+     1	1.00000433161
+     2	1.20000396028
+     3	1.30000343723
+     4	1.40000265438
+     5	1.50000160976
+     6	1.597642259
+     7	1.71786389536
+     8	1.7922728166
+
+Measurement: gain_error_pct
+  step	100*(AMP_GAIN/Av-1)
+     1	0.000433161196534
+     2	0.000330023046535
+     3	0.000264402195715
+     4	0.000189598512512
+     5	0.000107317277132
+     6	-0.147358812576
+     7	-4.56311692422
+     8	-10.3863591702
+
+Measurement: crest_factor
+  step	max(abs(VOUT_MAX-DC_OFFSET),abs(VOUT_MIN-DC_OFFSET))/VOUT_AC_RMS
+     1	1.41423181814
+     2	1.41422497837
+     3	1.41423235417
+     4	1.41421312555
+     5	1.41423061384
+     6	1.41578706286
+     7	1.32130936492
+     8	1.26486077488
+
+Measurement: p_audio
+  step	VOUT_AC_RMS*VOUT_AC_RMS/32
+     1	0.137555838731
+     2	0.198080014932
+     3	0.232468615123
+     4	0.269608181639
+     5	0.309498694254
+     6	0.351103076968
+     7	0.405931826987
+     8	0.441858940096
+
+Total elapsed time: 18.175 seconds.
