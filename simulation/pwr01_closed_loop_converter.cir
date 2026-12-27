@@ -1,0 +1,48 @@
+* PWR-001E - Behavioral closed-loop inverting converter
+
+VUSB vin 0 5
+VREF ref 0 PWL(0 0 5m 5)
+
+* Feedback sensing
+Rsense vneg sense 1k
+Csense sense 0 100n
+
+* Error and PI controller
+BERR err 0 V=V(ref)+V(sense)
+BCTRL duty 0 V=limit(V(ref)/(5+V(ref))+0.025*V(err)+40*idt(V(err),0),0,0.75)
+
+* PWM generator - 500 kHz
+VRAMP ramp 0 PULSE(0 1 0 1.99u 5n 5n 2u)
+BGATE gate 0 V=if(V(duty)>V(ramp),5,0)
+
+* Inverting converter
+S1 vin sw gate 0 SWMOD
+L1 sw 0 22u Rser=0.1
+D1 vneg sw DSCH
+
+C1 0 vneg 100u Rser=0.03
+Rload 0 vneg {Rneg}
+
+.model SWMOD SW(Ron=0.05 Roff=100Meg Vt=2.5 Vh=0.1)
+.model DSCH D(Is=1u N=1.05 Rs=0.04 Cjo=50p Bv=30 Ibv=100u)
+
+.step param Rneg list 27 54 270
+
+.tran 0 40m 0 50n
+.options plotwinsize=0
+
+.meas TRAN VNEG_AVG AVG V(vneg) FROM=35m TO=40m
+.meas TRAN VNEG_MAX MAX V(vneg) FROM=35m TO=40m
+.meas TRAN VNEG_MIN MIN V(vneg) FROM=35m TO=40m
+.meas TRAN RIPPLE_PP PP V(vneg) FROM=35m TO=40m
+
+.meas TRAN DUTY_AVG AVG V(duty) FROM=35m TO=40m
+.meas TRAN IL_PEAK MAX I(L1) FROM=35m TO=40m
+
+.meas TRAN P_IN AVG (-V(vin)*I(VUSB)) FROM=35m TO=40m
+.meas TRAN P_OUT AVG (V(vneg)*V(vneg)/{Rneg}) FROM=35m TO=40m
+
+.meas TRAN EFFICIENCY PARAM 100*P_OUT/P_IN
+.meas TRAN REGULATION_ERROR PARAM 100*abs(VNEG_AVG+5)/5
+
+.end

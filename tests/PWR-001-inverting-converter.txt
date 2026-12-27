@@ -1,0 +1,84 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\pwr01_inverting_converter.cir
+Start Time: Sun Dec 27 14:53:32 2026
+Options:plotwinsize=0
+
+.step rneg=27
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step rneg=54
+Direct Newton iteration succeeded in finding operating point.
+
+.step rneg=270
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\pwr01_inverting_converter.cir
+
+
+Measurement: vneg_avg
+  step	AVG(V(vneg))	FROM	TO
+     1	-5.10303759104	0.012	0.015
+     2	-5.1872847824	0.012	0.015
+     3	-8.1542231147	0.012	0.015
+
+Measurement: vneg_max
+  step	MAX(V(vneg))	FROM	TO
+     1	-5.07311677933	0.012	0.015
+     2	-5.15970802307	0.012	0.015
+     3	-8.04451751709	0.012	0.015
+
+Measurement: vneg_min
+  step	MIN(V(vneg))	FROM	TO
+     1	-5.12281227112	0.012	0.015
+     2	-5.20930862427	0.012	0.015
+     3	-8.26184749603	0.012	0.015
+
+Measurement: ripple_pp
+  step	PP(V(vneg))	FROM	TO
+     1	0.0496954917908	0.012	0.015
+     2	0.0496006011963	0.012	0.015
+     3	0.217329978943	0.012	0.015
+
+Measurement: il_peak
+  step	MAX(I(L1))	FROM	TO
+     1	0.518807828426	0.012	0.015
+     2	0.322884082794	0.012	0.015
+     3	0.248173698783	0.012	0.015
+
+Measurement: il_min
+  step	MIN(I(L1))	FROM	TO
+     1	0.282002657652	0.012	0.015
+     2	0.0846719145775	0.012	0.015
+     3	-0.00971658155322	0.012	0.015
+
+Measurement: iin_avg
+  step	AVG(-I(VUSB))	FROM	TO
+     1	0.2112583092	0.012	0.015
+     2	0.107552602134	0.012	0.015
+     3	0.0634852265252	0.012	0.015
+
+Measurement: p_in
+  step	AVG(-V(vin)*I(VUSB))	FROM	TO
+     1	1.056291546	0.012	0.015
+     2	0.537763010668	0.012	0.015
+     3	0.317426132626	0.012	0.015
+
+Measurement: p_out
+  step	AVG(V(vneg)*V(vneg)/{Rneg})	FROM	TO
+     1	0.964485399122	0.012	0.015
+     2	0.498296472584	0.012	0.015
+     3	0.246277562333	0.012	0.015
+
+Measurement: efficiency
+  step	100*P_OUT/P_IN
+     1	91.3086356483
+     2	92.660979409
+     3	77.5857867454
+
+Total elapsed time: 8.406 seconds.

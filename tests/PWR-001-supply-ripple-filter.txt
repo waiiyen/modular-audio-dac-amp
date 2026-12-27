@@ -1,0 +1,132 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\pwr01_supply_ripple_filter.cir
+Start Time: Sun Dec 27 15:28:23 2026
+Options:plotwinsize=0
+
+.step rneg=27
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step rneg=54
+Direct Newton iteration succeeded in finding operating point.
+
+.step rneg=270
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\pwr01_supply_ripple_filter.cir
+
+
+Measurement: vneg_avg
+  step	AVG(V(vneg))	FROM	TO
+     1	-4.98811423595	0.035	0.04
+     2	-5.00148055174	0.035	0.04
+     3	-4.98932567337	0.035	0.04
+
+Measurement: vneg_max
+  step	MAX(V(vneg))	FROM	TO
+     1	-4.78187608719	0.035	0.04
+     2	-3.83057308197	0.035	0.04
+     3	-4.87415361404	0.035	0.04
+
+Measurement: vneg_min
+  step	MIN(V(vneg))	FROM	TO
+     1	-5.08682203293	0.035	0.04
+     2	-5.23737192154	0.035	0.04
+     3	-5.05988359451	0.035	0.04
+
+Measurement: ripple_pp
+  step	PP(V(vneg))	FROM	TO
+     1	0.30494594574	0.035	0.04
+     2	1.40679883957	0.035	0.04
+     3	0.185729980469	0.035	0.04
+
+Measurement: enable_avg
+  step	AVG(V(enable))	FROM	TO
+     1	3.18417709969	0.035	0.04
+     2	2.11222199292	0.035	0.04
+     3	0.468901228066	0.035	0.04
+
+Measurement: il_peak
+  step	MAX(I(L1))	FROM	TO
+     1	1.09218275547	0.035	0.04
+     2	0.848381757736	0.035	0.04
+     3	0.802267551422	0.035	0.04
+
+Measurement: p_in
+  step	AVG(-V(vin)*I(VUSB))	FROM	TO
+     1	1.03110601298	0.035	0.04
+     2	0.516980252608	0.035	0.04
+     3	0.107935977919	0.035	0.04
+
+Measurement: p_out
+  step	AVG(V(vclean)*V(vclean)/{Rneg})	FROM	TO
+     1	0.914762361861	0.035	0.04
+     2	0.461532666615	0.035	0.04
+     3	0.0921253144962	0.035	0.04
+
+Measurement: efficiency
+  step	100*P_OUT/P_IN
+     1	88.7166159779
+     2	89.2747187705
+     3	85.3518134288
+
+Measurement: regulation_error
+  step	100*abs(VNEG_AVG+5)/5
+     1	0.237715280912
+     2	0.0296110347171
+     3	0.213486532671
+
+Measurement: vneg_start
+  step	V(vneg)	at
+     1	-4.96317749258	0.035
+     2	-4.9877025849	0.035
+     3	-4.98150335994	0.035
+
+Measurement: vneg_end
+  step	V(vneg)	at
+     1	-4.96089315414	0.04
+     2	-5.03549528122	0.04
+     3	-4.97838163376	0.04
+
+Measurement: filtered_avg
+  step	AVG(V(vclean))	FROM	TO
+     1	-4.96975788105	0.035	0.04
+     2	-4.99226473819	0.035	0.04
+     3	-4.98735436233	0.035	0.04
+
+Measurement: filtered_max
+  step	MAX(V(vclean))	FROM	TO
+     1	-4.95498180389	0.035	0.04
+     2	-4.98052740097	0.035	0.04
+     3	-4.97320795059	0.035	0.04
+
+Measurement: filtered_min
+  step	MIN(V(vclean))	FROM	TO
+     1	-4.98489809036	0.035	0.04
+     2	-5.00343608856	0.035	0.04
+     3	-5.01621389389	0.035	0.04
+
+Measurement: filtered_ripple_pp
+  step	PP(V(vclean))	FROM	TO
+     1	0.0299162864685	0.035	0.04
+     2	0.0229086875916	0.035	0.04
+     3	0.0430059432983	0.035	0.04
+
+Measurement: filtered_error
+  step	100*abs(FILTERED_AVG+5)/5
+     1	0.604842379
+     2	0.154705236277
+     3	0.25291275337
+
+Measurement: ripple_reduction_db
+  step	20*log10(RIPPLE_PP/FILTERED_RIPPLE_PP)
+     1	20.166303611
+     2	35.7646358332
+     3	12.7070707016
+
+Total elapsed time: 50.098 seconds.

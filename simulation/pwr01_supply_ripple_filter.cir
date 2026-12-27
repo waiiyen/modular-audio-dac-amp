@@ -1,0 +1,69 @@
+* PWR-001F - Hysteretic switching control
+
+VUSB vin 0 5
+VREF ref 0 PWL(0 0 5m 5)
+
+* Feedback sensing
+Rsense vneg sense 1k
+Csense sense 0 10n
+BERR err 0 V=V(ref)+V(sense)
+
+* Hysteretic enable control
+SEN vin enable err 0 ENMOD
+Renable enable 0 10k
+
+.model ENMOD SW(Ron=1 Roff=100Meg Vt=0 Vh=0.025)
+
+* Fixed PWM clock with switching enable
+VCLK clk 0 PULSE(0 5 1u 5n 5n 1.1u 2u)
+BGATE gate 0 V=if(V(enable)>2.5,V(clk),0)
+
+* Inverting buck-boost power stage
+S1 vin sw gate 0 SWMOD
+L1 sw 0 22u Rser=0.1
+D1 vneg sw DSCH
+
+C1 0 vneg 100u Rser=0.03
+* Damped LC post-filter
+Lfilter vneg vclean 10u Rser=0.1
+Cfilter 0 vclean 100u Rser=0.05
+
+Rdamp vclean damp 0.47
+Cdamp 0 damp 100u
+
+Rload 0 vclean {Rneg}
+
+.model SWMOD SW(Ron=0.05 Roff=100Meg Vt=2.5 Vh=0.1)
+.model DSCH D(Is=1u N=1.05 Rs=0.04 Cjo=50p Bv=30 Ibv=100u)
+
+.step param Rneg list 27 54 270
+
+.tran 0 40m 0 50n
+.options plotwinsize=0
+
+.meas TRAN VNEG_AVG AVG V(vneg) FROM=35m TO=40m
+.meas TRAN VNEG_MAX MAX V(vneg) FROM=35m TO=40m
+.meas TRAN VNEG_MIN MIN V(vneg) FROM=35m TO=40m
+.meas TRAN RIPPLE_PP PP V(vneg) FROM=35m TO=40m
+
+.meas TRAN ENABLE_AVG AVG V(enable) FROM=35m TO=40m
+.meas TRAN IL_PEAK MAX I(L1) FROM=35m TO=40m
+
+.meas TRAN P_IN AVG (-V(vin)*I(VUSB)) FROM=35m TO=40m
+.meas TRAN P_OUT AVG (V(vclean)*V(vclean)/{Rneg}) FROM=35m TO=40m
+
+.meas TRAN EFFICIENCY PARAM 100*P_OUT/P_IN
+.meas TRAN REGULATION_ERROR PARAM 100*abs(VNEG_AVG+5)/5
+
+.meas TRAN VNEG_START FIND V(vneg) AT=35m
+.meas TRAN VNEG_END FIND V(vneg) AT=40m
+
+.meas TRAN FILTERED_AVG AVG V(vclean) FROM=35m TO=40m
+.meas TRAN FILTERED_MAX MAX V(vclean) FROM=35m TO=40m
+.meas TRAN FILTERED_MIN MIN V(vclean) FROM=35m TO=40m
+.meas TRAN FILTERED_RIPPLE_PP PP V(vclean) FROM=35m TO=40m
+
+.meas TRAN FILTERED_ERROR PARAM 100*abs(FILTERED_AVG+5)/5
+.meas TRAN RIPPLE_REDUCTION_DB PARAM 20*log10(RIPPLE_PP/FILTERED_RIPPLE_PP)
+
+.end

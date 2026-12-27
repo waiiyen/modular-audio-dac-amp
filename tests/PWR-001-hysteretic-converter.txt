@@ -1,0 +1,96 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\pwr01_hysteretic_converter.cir
+Start Time: Sun Dec 27 15:16:40 2026
+Options:plotwinsize=0
+
+.step rneg=27
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step rneg=54
+Direct Newton iteration succeeded in finding operating point.
+
+.step rneg=270
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\pwr01_hysteretic_converter.cir
+
+
+Measurement: vneg_avg
+  step	AVG(V(vneg))	FROM	TO
+     1	-4.99051814974	0.035	0.04
+     2	-5.00307770961	0.035	0.04
+     3	-5.00998022102	0.035	0.04
+
+Measurement: vneg_max
+  step	MAX(V(vneg))	FROM	TO
+     1	-4.78945875168	0.035	0.04
+     2	-4.4698266983	0.035	0.04
+     3	-4.81276655197	0.035	0.04
+
+Measurement: vneg_min
+  step	MIN(V(vneg))	FROM	TO
+     1	-5.07729148865	0.035	0.04
+     2	-5.21460723877	0.035	0.04
+     3	-5.10113668442	0.035	0.04
+
+Measurement: ripple_pp
+  step	PP(V(vneg))	FROM	TO
+     1	0.287832736969	0.035	0.04
+     2	0.744780540466	0.035	0.04
+     3	0.288370132446	0.035	0.04
+
+Measurement: enable_avg
+  step	AVG(V(enable))	FROM	TO
+     1	2.91677426279	0.035	0.04
+     2	1.86329901964	0.035	0.04
+     3	0.454696784405	0.035	0.04
+
+Measurement: il_peak
+  step	MAX(I(L1))	FROM	TO
+     1	1.18710923195	0.035	0.04
+     2	0.951033830643	0.035	0.04
+     3	0.779917180538	0.035	0.04
+
+Measurement: p_in
+  step	AVG(-V(vin)*I(VUSB))	FROM	TO
+     1	1.03913819677	0.035	0.04
+     2	0.515973450826	0.035	0.04
+     3	0.10172256379	0.035	0.04
+
+Measurement: p_out
+  step	AVG(V(vneg)*V(vneg)/{Rneg})	FROM	TO
+     1	0.922464160203	0.035	0.04
+     2	0.463546877234	0.035	0.04
+     3	0.092964452346	0.035	0.04
+
+Measurement: efficiency
+  step	100*P_OUT/P_IN
+     1	88.7720385099
+     2	89.8392885315
+     3	91.3901978897
+
+Measurement: regulation_error
+  step	100*abs(VNEG_AVG+5)/5
+     1	0.189637005258
+     2	0.0615541921159
+     3	0.199604420449
+
+Measurement: vneg_start
+  step	V(vneg)	at
+     1	-4.97112324779	0.035
+     2	-4.9879414784	0.035
+     3	-4.99188865575	0.035
+
+Measurement: vneg_end
+  step	V(vneg)	at
+     1	-4.96887779236	0.04
+     2	-4.98388576508	0.04
+     3	-4.98127412796	0.04
+
+Total elapsed time: 42.801 seconds.

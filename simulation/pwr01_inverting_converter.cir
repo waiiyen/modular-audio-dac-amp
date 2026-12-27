@@ -1,0 +1,34 @@
+* PWR-001D - Inverting buck-boost converter
+
+VUSB vin 0 5
+VGATE gate 0 PULSE(0 5 1u 5n 5n 1.05u 2u)
+
+S1 vin sw gate 0 SWMOD
+L1 sw 0 22u Rser=0.1
+D1 vneg sw DSCH
+
+C1 0 vneg 100u Rser=0.03
+Rload 0 vneg {Rneg}
+
+.model SWMOD SW(Ron=0.05 Roff=100Meg Vt=2.5 Vh=0.1)
+.model DSCH D(Is=1u N=1.05 Rs=0.04 Cjo=50p Bv=30 Ibv=100u)
+
+.step param Rneg list 27 54 270
+
+.tran 0 15m 0 50n
+.options plotwinsize=0
+
+.meas TRAN VNEG_AVG AVG V(vneg) FROM=12m TO=15m
+.meas TRAN VNEG_MAX MAX V(vneg) FROM=12m TO=15m
+.meas TRAN VNEG_MIN MIN V(vneg) FROM=12m TO=15m
+.meas TRAN RIPPLE_PP PP V(vneg) FROM=12m TO=15m
+
+.meas TRAN IL_PEAK MAX I(L1) FROM=12m TO=15m
+.meas TRAN IL_MIN MIN I(L1) FROM=12m TO=15m
+
+.meas TRAN IIN_AVG AVG (-I(VUSB)) FROM=12m TO=15m
+.meas TRAN P_IN AVG (-V(vin)*I(VUSB)) FROM=12m TO=15m
+.meas TRAN P_OUT AVG (V(vneg)*V(vneg)/{Rneg}) FROM=12m TO=15m
+.meas TRAN EFFICIENCY PARAM 100*P_OUT/P_IN
+
+.end
