@@ -1,0 +1,53 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\usb01_i2s_timing.cir
+Start Time: Sun Dec 27 13:54:41 2026
+Options:plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\usb01_i2s_timing.cir
+
+bclk_period=6.51041666691e-07 FROM 3.26020833316e-07 TO 9.77062500007e-07
+lrclk_period=2.08333333333e-05 FROM 1.04171666667e-05 TO 3.12505e-05
+bclk_freq: 1/BCLK_PERIOD=1535999.99994
+lrclk_freq: 1/LRCLK_PERIOD=48000
+bit00: V(sdata)=0 at 9.765625e-07
+bit01: V(sdata)=3.29999995232 at 1.62760416667e-06
+bit02: V(sdata)=0 at 2.27864583333e-06
+bit03: V(sdata)=3.29999995232 at 2.9296875e-06
+bit04: V(sdata)=3.29999995232 at 3.58072916667e-06
+bit05: V(sdata)=0 at 4.23177083333e-06
+bit06: V(sdata)=3.29999995232 at 4.8828125e-06
+bit07: V(sdata)=0 at 5.53385416667e-06
+bit08: V(sdata)=0 at 6.18489583333e-06
+bit09: V(sdata)=0 at 6.8359375e-06
+bit10: V(sdata)=3.29999995232 at 7.48697916667e-06
+bit11: V(sdata)=3.29999995232 at 8.13802083333e-06
+bit12: V(sdata)=3.29999995232 at 8.7890625e-06
+bit13: V(sdata)=3.29999995232 at 9.44010416667e-06
+bit14: V(sdata)=0 at 1.00911458333e-05
+bit15: V(sdata)=0 at 1.07421875e-05
+bit16: V(sdata)=3.29999995232 at 1.13932291667e-05
+bit17: V(sdata)=3.29999995232 at 1.20442708333e-05
+bit18: V(sdata)=0 at 1.26953125e-05
+bit19: V(sdata)=0 at 1.33463541667e-05
+bit20: V(sdata)=0 at 1.39973958333e-05
+bit21: V(sdata)=0 at 1.46484375e-05
+bit22: V(sdata)=0 at 1.52994791667e-05
+bit23: V(sdata)=3.29999995232 at 1.59505208333e-05
+bit24: V(sdata)=0 at 1.66015625e-05
+bit25: V(sdata)=0 at 1.72526041667e-05
+bit26: V(sdata)=3.29999995232 at 1.79036458333e-05
+bit27: V(sdata)=0 at 1.85546875e-05
+bit28: V(sdata)=0 at 1.92057291667e-05
+bit29: V(sdata)=0 at 1.98567708333e-05
+bit30: V(sdata)=3.29999995232 at 2.05078125e-05
+bit31: V(sdata)=3.29999995232 at 2.11588541667e-05
+
+Total elapsed time: 0.073 seconds.
