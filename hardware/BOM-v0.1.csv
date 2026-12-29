@@ -1,0 +1,29 @@
+Reference,Quantity,Component,Value,Package,Status
+U1,1,USB Audio Controller,XMOS XU316,QF60B candidate,Preliminary
+U2,1,Stereo DAC,PCM5102A,TSSOP-20,Preliminary
+U3-U4,2,Dual Operational Amplifier,AD8397,SOIC-8 EP candidate,Simulation selected
+U5,1,Dual Rail Converter,ADP5071,TBD,Candidate
+U6,1,Positive LDO,LT3045,TBD,Optional
+U7,1,Negative LDO,LT3094,TBD,Optional
+TBD,1,Core Voltage Regulator,0.9V,TBD,Pending validation
+TBD,1,Digital Voltage Regulator,1.8V,TBD,Pending validation
+TBD,1,Digital Voltage Regulator,3.3V,TBD,Pending validation
+TBD,1,DAC Supply Regulator,3.3V,TBD,Pending validation
+TBD,1,USB ESD Protection,TBD,TBD,Pending selection
+TBD,1,USB Power Protection,TBD,TBD,Pending selection
+TBD,1,Audio Clock Circuit,TBD,TBD,Pending selection
+TBD,1,Boot Flash Memory,TBD,TBD,Pending selection
+TBD,TBD,Output Mode Switches,TBD,TBD,Pending selection
+J1,1,USB Type-C Connector,USB-C,TBD,Required
+J2,1,Single-ended Audio Connector,3.5mm,TBD,Required
+J3,1,Balanced Audio Connector,4.4mm,TBD,Required
+TBD,2,Input Coupling Capacitor,4.7uF,TBD,Simulation selected
+TBD,2,Low-pass Capacitor,2.2nF,TBD,Simulation selected
+TBD,2,Low-pass Resistor,470R,TBD,Simulation selected
+TBD,8,Filter and Feedback Resistor,10k,TBD,Simulation selected
+TBD,2,Positive Feedback Resistor,4k,TBD,Simulation selected
+TBD,4,Amplifier Supply Decoupling Capacitor,100nF,TBD,Preliminary
+TBD,TBD,Bulk Capacitors,TBD,TBD,Pending calculation
+TBD,TBD,Power Inductors,TBD,TBD,Pending calculation
+TBD,TBD,Power Schottky Diodes,TBD,TBD,Pending selection
+TBD,TBD,Power Feedback Resistors,TBD,TBD,Pending calculation

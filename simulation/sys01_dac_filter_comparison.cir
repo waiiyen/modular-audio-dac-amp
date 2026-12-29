@@ -1,0 +1,33 @@
+* SYS-001A - DAC output filter comparison
+
+V1 in 0 AC 1
+
+* Original analogue filter
+C1 in hp_old 4.7u
+R1 hp_old 0 10k
+R2 hp_old old_out 1k
+C2 old_out 0 3.3n
+
+* Revised analogue filter
+C3 in hp_new 4.7u
+R3 hp_new 0 10k
+R4 hp_new new_out 470
+C4 new_out 0 2.2n
+
+.ac dec 200 0.1 10Meg
+
+.options meascplxfmt=bode
+
+.meas AC OLD_20HZ FIND V(old_out)/V(in) AT=20
+.meas AC OLD_1KHZ FIND V(old_out)/V(in) AT=1k
+.meas AC OLD_20KHZ FIND V(old_out)/V(in) AT=20k
+.meas AC OLD_100KHZ FIND V(old_out)/V(in) AT=100k
+.meas AC OLD_1MHZ FIND V(old_out)/V(in) AT=1Meg
+
+.meas AC NEW_20HZ FIND V(new_out)/V(in) AT=20
+.meas AC NEW_1KHZ FIND V(new_out)/V(in) AT=1k
+.meas AC NEW_20KHZ FIND V(new_out)/V(in) AT=20k
+.meas AC NEW_100KHZ FIND V(new_out)/V(in) AT=100k
+.meas AC NEW_1MHZ FIND V(new_out)/V(in) AT=1Meg
+
+.end

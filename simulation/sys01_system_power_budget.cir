@@ -1,0 +1,114 @@
+* SYS-001B - Shared amplifier output mode selection
+* Mode 0 = Single-ended
+* Mode 1 = Balanced
+
+* Profile 0 = Original operating points
+* Profile 1 = Derated operating points
+
+.param NominalScale if(Mode<0.5,table(RloadVal,16,0.75,32,1,80,1,300,1),table(RloadVal,16,0.25,32,0.5,80,0.97619048,300,0.97619048))
+
+.param DeratedScale if(Mode<0.5,table(RloadVal,16,0.45,32,0.9,80,1,300,1),table(RloadVal,16,0.15,32,0.3,80,0.8,300,0.97619048))
+
+.param DacScale if(Profile<0.5,NominalScale,DeratedScale)
+
+* DAC source
+V1 in 0 SINE(0 {2.1*sqrt(2)*DacScale} 1k)
+
+* Ideal bipolar supply
+V2 VCC 0 5
+V3 VEE 0 -5
+
+* Revised analogue filter
+C1 in hp 4.7u
+R3 hp 0 10k
+R4 hp filtered 470
+C2 filtered 0 2.2n
+
+* Shared positive amplifier
+Rg invp 0 10k
+Rf outp invp {if(Mode<0.5,4k,1m)}
+XU1 filtered invp VCC VEE outp AD8397
+
+* Negative amplifier
+Rin outp invn 10k
+Rfb outn invn 10k
+XU2 0 invn VCC VEE outn AD8397
+
+* Ideal output mode control
+VSE se_ctrl 0 {1-Mode}
+VBAL bal_ctrl 0 {Mode}
+
+.model SWSEL SW(Ron=1m Roff=1G Vt=0.5 Vh=0)
+
+SSE loadret 0 se_ctrl 0 SWSEL
+SBAL loadret outn bal_ctrl 0 SWSEL
+
+* Headphone load
+RLoad outp loadret {RloadVal}
+
+.step param Mode list 0 1
+.step param RloadVal list 16 32 80 300
+
+.step param Profile list 0 1
+.tran 0 300m 0 2u
+
+.meas TRAN VIN_RMS RMS V(in) FROM=280m TO=300m
+
+.meas TRAN VOUT_RMS RMS V(outp,loadret) FROM=280m TO=300m
+
+.meas TRAN DC_OFFSET AVG V(outp,loadret) FROM=280m TO=300m
+
+.meas TRAN VOUT_AC_RMS PARAM sqrt(VOUT_RMS*VOUT_RMS-DC_OFFSET*DC_OFFSET)
+
+.meas TRAN AMPLIFIER_GAIN PARAM VOUT_AC_RMS/VIN_RMS
+
+.meas TRAN ILOAD_RMS RMS I(RLoad) FROM=280m TO=300m
+
+.meas TRAN ILOAD_PEAK MAX abs(I(RLoad)) FROM=280m TO=300m
+
+.meas TRAN P_AUDIO PARAM VOUT_AC_RMS*VOUT_AC_RMS/{RloadVal}
+
+.meas TRAN P_LOAD AVG (V(outp,loadret)*V(outp,loadret)/{RloadVal}) FROM=280m TO=300m
+
+.meas TRAN P_POS AVG (-V(VCC)*I(V2)) FROM=280m TO=300m
+.meas TRAN P_NEG AVG (-V(VEE)*I(V3)) FROM=280m TO=300m
+
+.meas TRAN P_SUPPLY PARAM P_POS+P_NEG
+.meas TRAN P_STEREO PARAM 2*P_SUPPLY
+
+.meas TRAN P_LOSS_STEREO PARAM 2*(P_SUPPLY-P_LOAD)
+
+.meas TRAN I_POS_STEREO PARAM 2*P_POS/5
+.meas TRAN I_NEG_STEREO PARAM 2*P_NEG/5
+
+.meas TRAN I_POS_PEAK MAX abs(I(V2)) FROM=280m TO=300m
+.meas TRAN I_NEG_PEAK MAX abs(I(V3)) FROM=280m TO=300m
+
+.meas TRAN USB_CURRENT_EST PARAM P_STEREO/(5*0.85)
+.meas TRAN USB_TOTAL_EST PARAM USB_CURRENT_EST+0.1
+.meas TRAN USB_BUDGET_MARGIN PARAM 0.5-USB_TOTAL_EST
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\AD8397.sub"
+
+
+* System power budget analysis
+
+.meas TRAN USB_NOMINAL PARAM P_STEREO/(5*0.85)+0.1
+
+.meas TRAN USB_STRESS PARAM P_STEREO/(4.75*0.8)+0.15
+
+.meas TRAN NOMINAL_MARGIN PARAM 0.5-USB_NOMINAL
+
+.meas TRAN STRESS_MARGIN PARAM 0.5-USB_STRESS
+
+.meas TRAN DESIGN_MARGIN PARAM 0.45-USB_STRESS
+
+.meas TRAN DIGITAL_BUDGET_NOMINAL PARAM 0.5-P_STEREO/(5*0.85)
+
+.meas TRAN DIGITAL_BUDGET_STRESS PARAM 0.5-P_STEREO/(4.75*0.8)
+
+.meas TRAN I_POS_PEAK_STEREO PARAM 2*I_POS_PEAK
+
+.meas TRAN I_NEG_PEAK_STEREO PARAM 2*I_NEG_PEAK
+
+.end

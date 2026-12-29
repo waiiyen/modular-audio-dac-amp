@@ -1,0 +1,27 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys01_dac_filter_comparison.cir
+Start Time: Tue Dec 29 14:01:13 2026
+Options:meascplxfmt=bode
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys01_dac_filter_comparison.cir
+
+old_20hz: V(old_out)/V(in)=(-0.128686701751dB,9.57965886145°) at 20
+old_1khz: V(old_out)/V(in)=(-0.00801072003546dB,-0.993114145197°) at 1000
+old_20khz: V(old_out)/V(in)=(-0.694379935632dB,-22.4992566088°) at 20000
+old_100khz: V(old_out)/V(in)=(-7.24325403395dB,-64.2348796622°) at 100000
+old_1mhz: V(old_out)/V(in)=(-26.3439803448dB,-87.2367047959°) at 1000000
+new_20hz: V(new_out)/V(in)=(-0.12671057195dB,9.59816594208°) at 20
+new_1khz: V(new_out)/V(in)=(-0.00429776096228dB,-0.178132837701°) at 1000
+new_20khz: V(new_out)/V(in)=(-0.07671229955dB,-7.39019406814°) at 20000
+new_100khz: V(new_out)/V(in)=(-1.53211700437dB,-32.9968435159°) at 100000
+new_1mhz: V(new_out)/V(in)=(-16.3557947671dB,-81.2453880113°) at 1000000
+
+Total elapsed time: 0.064 seconds.
