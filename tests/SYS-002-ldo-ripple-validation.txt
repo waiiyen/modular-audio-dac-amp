@@ -1,0 +1,78 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_ripple_validation.cir
+Start Time: Wed Dec 30 20:16:54 2026
+Options:plotwinsize=0 numdgt=15
+
+.step testcase=2
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Pseudo Transient succeeded in finding the operating point at 84.6817 s
+
+.step testcase=4
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Pseudo Transient succeeded in finding the operating point at 83.6913 s
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_ripple_validation.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub
+
+Measurement "pos_before" FAIL'ed
+Measurement "neg_before" FAIL'ed
+Measurement "pos_baseline_pp" FAIL'ed
+Measurement "neg_baseline_pp" FAIL'ed
+Measurement "vin_pos" FAIL'ed
+Measurement "vin_neg" FAIL'ed
+Measurement "vout_pos" FAIL'ed
+Measurement "vout_neg" FAIL'ed
+Measurement "pos_error" FAIL'ed
+Measurement "neg_error" FAIL'ed
+Measurement "vin_ripple_pos" FAIL'ed
+Measurement "vin_ripple_neg" FAIL'ed
+Measurement "vout_ripple_pos" FAIL'ed
+Measurement "vout_ripple_neg" FAIL'ed
+Measurement "psrr_pos" FAIL'ed
+Measurement "psrr_neg" FAIL'ed
+Measurement "pos_ripple_uv" FAIL'ed
+Measurement "neg_ripple_uv" FAIL'ed
+Measurement "pos_headroom" FAIL'ed
+Measurement "neg_headroom" FAIL'ed
+
+Warning: .meas pos_before: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=1.999, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas neg_before: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=1.999, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas pos_baseline_pp: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=1.999, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas neg_baseline_pp: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=1.999, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vin_pos: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vin_neg: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vout_pos: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vout_neg: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vin_ripple_pos: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vin_ripple_neg: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vout_ripple_pos: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+Warning: .meas vout_ripple_neg: FROM is past the end of the saved data in 2 of 2 steps, first in step 1 (FROM=2.001, end 0.00396324383768; time 0 of the saved data is t=1.99968538496); those steps failed.
+
+Total elapsed time: 77.787 seconds.

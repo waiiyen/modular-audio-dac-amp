@@ -1,0 +1,106 @@
+* SYS-002E - ADP5071 Startup and Load Transient
+* Target: +5.6V / -5.6V
+* USB DAC and Headphone Amplifier
+
+.param Vusb=4.75
+.param Rpos=150
+.param Rneg=150
+
+* USB input
+VUSB vin 0 {Vusb}
+
+* Positive boost converter
+L1 inbk sw1 4.7u Rser=40m
+D1 sw1 vpos MBRS140
+C1 vpos 0 10u
+
+* Positive feedback network
+R1 vpos fb1 600k
+R2 fb1 0 100k
+
+* Positive loop compensation
+C2 comp1 cmp1 47n
+R3 cmp1 0 5.6k
+
+* Negative inverting converter
+L2 sw2 0 6.8u Rser=40m
+D2 vneg sw2 MBRS140
+C3 vneg 0 10u
+
+* Negative feedback network
+R4 vneg fb2 800k
+R5 fb2 vref 100k
+
+* Negative loop compensation
+C5 comp2 cmp2 47n
+R6 cmp2 0 6.8k
+
+* Internal references and soft start
+C4 vref 0 1u
+C6 vreg 0 1u
+R7 ss 0 268k
+
+* ADP5071 vendor model
+XU1 vin sw2 sw1 0 vin vin 0 0 vin nc_slew ss fb1 comp2 fb2 vref comp1 0 inbk vin vreg ADP5071
+
+* Equivalent amplifier supply loads
+RLoadPos vpos 0 {Rpos}
+RLoadNeg vneg 0 {Rneg}
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio"
+
+* Dynamic load stress
+I_POS_STEP vpos 0 PULSE(0 233m 6m 5u 5u 500u 20m)
+I_NEG_STEP 0 vneg PULSE(0 233m 6m 5u 5u 500u 20m)
+.tran 10m startup
+
+* Output voltage
+.options plotwinsize=0
+
+* Startup time to 90 percent of target
+.meas TRAN POS_STARTUP WHEN V(vpos)=5.04 RISE=1
+.meas TRAN NEG_STARTUP WHEN V(vneg)=-5.04 FALL=1
+
+* Startup overshoot
+.meas TRAN POS_STARTUP_MAX MAX V(vpos) FROM=0 TO=5m
+.meas TRAN NEG_STARTUP_MIN MIN V(vneg) FROM=0 TO=5m
+
+* Before load transient
+.meas TRAN POS_BEFORE AVG V(vpos) FROM=5.5m TO=6m
+.meas TRAN NEG_BEFORE AVG V(vneg) FROM=5.5m TO=6m
+
+* During complete load transient
+.meas TRAN POS_TRANS_MIN MIN V(vpos) FROM=6m TO=7m
+.meas TRAN POS_TRANS_MAX MAX V(vpos) FROM=6m TO=7m
+
+.meas TRAN NEG_TRANS_MIN MIN V(vneg) FROM=6m TO=7m
+.meas TRAN NEG_TRANS_MAX MAX V(vneg) FROM=6m TO=7m
+
+* Undershoot and overshoot magnitude
+.meas TRAN POS_UNDERSHOOT PARAM POS_BEFORE-POS_TRANS_MIN
+.meas TRAN POS_OVERSHOOT PARAM POS_TRANS_MAX-POS_BEFORE
+
+.meas TRAN NEG_UNDERSHOOT PARAM NEG_TRANS_MAX-NEG_BEFORE
+.meas TRAN NEG_OVERSHOOT PARAM NEG_BEFORE-NEG_TRANS_MIN
+
+* Minimum LDO headroom during transient
+.meas TRAN POS_HEADROOM PARAM POS_TRANS_MIN-5
+.meas TRAN NEG_HEADROOM PARAM -NEG_TRANS_MAX-5
+
+* Recovery after load release
+.meas TRAN POS_RECOVERED AVG V(vpos) FROM=7.5m TO=8m
+.meas TRAN NEG_RECOVERED AVG V(vneg) FROM=7.5m TO=8m
+
+.meas TRAN POS_RECOVERY_ERROR PARAM abs(POS_RECOVERED-POS_BEFORE)
+.meas TRAN NEG_RECOVERY_ERROR PARAM abs(NEG_RECOVERED-NEG_BEFORE)
+
+* Current stress
+.meas TRAN IL1_PEAK MAX abs(I(L1)) FROM=6m TO=7m
+.meas TRAN IL2_PEAK MAX abs(I(L2)) FROM=6m TO=7m
+
+.meas TRAN IIN_STARTUP_PEAK MAX abs(I(VUSB)) FROM=0 TO=5m
+.meas TRAN IIN_TRANSIENT_PEAK MAX abs(I(VUSB)) FROM=6m TO=7m
+.meas TRAN IIN_TRANSIENT_AVG AVG (-I(VUSB)) FROM=6m TO=6.51m
+
+.end

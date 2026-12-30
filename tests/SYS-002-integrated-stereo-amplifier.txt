@@ -1,0 +1,218 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_integrated_stereo_amplifier.cir
+Start Time: Wed Dec 30 21:31:29 2026
+Options:plotwinsize=0
+
+.step mode=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step mode=1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_integrated_stereo_amplifier.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\AD8397.sub
+
+
+Measurement: output_mode
+  step	Mode
+     1	0
+     2	1
+
+Measurement: dac_scale
+  step	DacScale
+     1	0.82
+     2	0.72
+
+Measurement: headphone_load
+  step	RloadVal
+     1	32
+     2	80
+
+Measurement: vraw_pos
+  step	AVG(V(vpos))	FROM	TO
+     1	5.65960080261	0.012	0.014
+     2	5.65960196381	0.012	0.014
+
+Measurement: vraw_neg
+  step	AVG(V(vneg))	FROM	TO
+     1	-5.91796606937	0.012	0.014
+     2	-5.91798485939	0.012	0.014
+
+Measurement: vreg_pos
+  step	AVG(V(outp))	FROM	TO
+     1	4.99989650724	0.012	0.014
+     2	4.99989647299	0.012	0.014
+
+Measurement: vreg_neg
+  step	AVG(V(outn))	FROM	TO
+     1	-4.99884747669	0.012	0.014
+     2	-4.9988422535	0.012	0.014
+
+Measurement: pos_headroom
+  step	MIN(V(vpos,outp))	FROM	TO
+     1	0.602178573608	0.012	0.014
+     2	0.641324996948	0.012	0.014
+
+Measurement: neg_headroom
+  step	MIN(V(outn,vneg))	FROM	TO
+     1	0.702188491821	0.012	0.014
+     2	0.877756595612	0.012	0.014
+
+Measurement: pos_rail_pp
+  step	PP(V(outp))	FROM	TO
+     1	8.15391540527e-05	0.012	0.014
+     2	4.43458557129e-05	0.012	0.014
+
+Measurement: neg_rail_pp
+  step	PP(V(outn))	FROM	TO
+     1	0.000226497650146	0.012	0.014
+     2	0.000130176544189	0.012	0.014
+
+Measurement: vin_rms
+  step	RMS(V(inl))	FROM	TO
+     1	1.72199998936	0.012	0.014
+     2	1.51199997587	0.012	0.014
+
+Measurement: vout_rms
+  step	RMS(V(audio_out))	FROM	TO
+     1	2.40958876528	0.012	0.014
+     2	3.02247343978	0.012	0.014
+
+Measurement: vout_pp
+  step	PP(V(audio_out))	FROM	TO
+     1	6.81550359726	0.012	0.014
+     2	8.54897975922	0.012	0.014
+
+Measurement: dc_offset
+  step	AVG(V(audio_out))	FROM	TO
+     1	-0.00959965356936	0.012	0.014
+     2	-0.0167719941659	0.012	0.014
+
+Measurement: vout_ac_rms
+  step	sqrt(VOUT_RMS*VOUT_RMS-DC_OFFSET*DC_OFFSET)
+     1	2.40956964299
+     2	3.02242690472
+
+Measurement: system_gain
+  step	VOUT_AC_RMS/VIN_RMS
+     1	1.39928551561
+     2	1.99895962497
+
+Measurement: p_audio
+  step	VOUT_AC_RMS*VOUT_AC_RMS/RloadVal
+     1	0.181438308262
+     2	0.11418830493
+
+Measurement: vright_rms
+  step	RMS(V(audio_out_r))	FROM	TO
+     1	2.40958876527	0.012	0.014
+     2	3.02247343978	0.012	0.014
+
+Measurement: dc_right
+  step	AVG(V(audio_out_r))	FROM	TO
+     1	-0.00959965356232	0.012	0.014
+     2	-0.0167719941659	0.012	0.014
+
+Measurement: p_audio_right
+  step	(VRIGHT_RMS*VRIGHT_RMS-DC_RIGHT*DC_RIGHT)/RloadVal
+     1	0.181438308261
+     2	0.11418830493
+
+Measurement: p_audio_stereo
+  step	P_AUDIO+P_AUDIO_RIGHT
+     1	0.362876616524
+     2	0.228376609859
+
+Measurement: iamp_pos
+  step	AVG(I(VSENP))	FROM	TO
+     1	0.104081431153	0.012	0.014
+     2	0.104436629501	0.012	0.014
+
+Measurement: iamp_neg
+  step	AVG(-I(VSENN))	FROM	TO
+     1	0.104682228903	0.012	0.014
+     2	0.104437296484	0.012	0.014
+
+Measurement: iamp_pos_peak
+  step	MAX(abs(I(VSENP)))	FROM	TO
+     1	0.24954970181	0.012	0.014
+     2	0.143710836768	0.012	0.014
+
+Measurement: iamp_neg_peak
+  step	MAX(abs(I(VSENN)))	FROM	TO
+     1	0.250756114721	0.012	0.014
+     2	0.144138976932	0.012	0.014
+
+Measurement: pamp_pos
+  step	AVG(V(avcc)*I(VSENP))	FROM	TO
+     1	0.520396266415	0.012	0.014
+     2	0.522172282943	0.012	0.014
+
+Measurement: pamp_neg
+  step	AVG(V(avee)*I(VSENN))	FROM	TO
+     1	0.52328745896	0.012	0.014
+     2	0.522065057169	0.012	0.014
+
+Measurement: pamp_total
+  step	PAMP_POS+PAMP_NEG
+     1	1.04368372537
+     2	1.04423734011
+
+Measurement: iusb_avg
+  step	AVG(-I(VUSB))	FROM	TO
+     1	0.28887184974	0.012	0.014
+     2	0.288411807891	0.012	0.014
+
+Measurement: p_usb
+  step	AVG(-V(vin)*I(VUSB))	FROM	TO
+     1	1.37214128627	0.012	0.014
+     2	1.36995608748	0.012	0.014
+
+Measurement: p_aux
+  step	AVG(-V(aux)*I(VAUX))	FROM	TO
+     1	1.09019882999e-05	0.012	0.014
+     2	1.09019882999e-05	0.012	0.014
+
+Measurement: p_power_loss
+  step	P_USB+P_AUX-PAMP_TOTAL
+     1	0.328468462879
+     2	0.325729649357
+
+Measurement: power_efficiency
+  step	100*PAMP_TOTAL/(P_USB+P_AUX)
+     1	76.0618052654
+     2	76.2235402852
+
+Measurement: usb_total_est
+  step	IUSB_AVG+0.15
+     1	0.43887184974
+     2	0.438411807891
+
+Measurement: usb_margin
+  step	0.5-USB_TOTAL_EST
+     1	0.06112815026
+     2	0.0615881921095
+
+Measurement: design_margin
+  step	0.45-USB_TOTAL_EST
+     1	0.01112815026
+     2	0.0115881921095
+
+Total elapsed time: 2292.495 seconds.

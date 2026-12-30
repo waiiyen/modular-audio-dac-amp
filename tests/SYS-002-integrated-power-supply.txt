@@ -1,0 +1,177 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_integrated_power_supply.cir
+Start Time: Wed Dec 30 20:51:40 2026
+Options:plotwinsize=0
+
+.step rrail=44.642857
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step rrail=135.135135
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_integrated_power_supply.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio
+
+
+Measurement: rail_load
+  step	Rrail
+     1	44.642857
+     2	135.135135
+
+Measurement: vraw_pos
+  step	AVG(V(vpos))	FROM	TO
+     1	5.65959964775	0.01	0.012
+     2	5.65960579899	0.01	0.012
+
+Measurement: vraw_neg
+  step	AVG(V(vneg))	FROM	TO
+     1	-5.91798015385	0.01	0.012
+     2	-5.91801588959	0.01	0.012
+
+Measurement: vout_pos
+  step	AVG(V(outp))	FROM	TO
+     1	4.9998998014	0.01	0.012
+     2	4.9999009452	0.01	0.012
+
+Measurement: vout_neg
+  step	AVG(V(outn))	FROM	TO
+     1	-4.99883794783	0.01	0.012
+     2	-4.9988765716	0.01	0.012
+
+Measurement: pos_error
+  step	100*abs(VOUT_POS-5)/5
+     1	0.0020039720614
+     2	0.00198109597379
+
+Measurement: neg_error
+  step	100*abs(VOUT_NEG+5)/5
+     1	0.0232410433548
+     2	0.0224685680794
+
+Measurement: pos_headroom
+  step	MIN(V(vpos,outp))	FROM	TO
+     1	0.65873003006	0.01	0.012
+     2	0.658178806305	0.01	0.012
+
+Measurement: neg_headroom
+  step	MIN(V(outn,vneg))	FROM	TO
+     1	0.918050765991	0.01	0.012
+     2	0.918698310852	0.01	0.012
+
+Measurement: pos_early
+  step	AVG(V(outp))	FROM	TO
+     1	4.99990840633	0.008	0.01
+     2	4.99990953658	0.008	0.01
+
+Measurement: neg_early
+  step	AVG(V(outn))	FROM	TO
+     1	-4.99883794783	0.008	0.01
+     2	-4.9988765716	0.008	0.01
+
+Measurement: pos_settling
+  step	abs(VOUT_POS-POS_EARLY)
+     1	8.60493272281e-06
+     2	8.59137417653e-06
+
+Measurement: neg_settling
+  step	abs(VOUT_NEG-NEG_EARLY)
+     1	6.5014660322e-13
+     2	1.3615775174e-12
+
+Measurement: iout_pos
+  step	AVG(I(RL_POS))	FROM	TO
+     1	0.111997755911	0.01	0.012
+     2	0.0369992670288	0.01	0.012
+
+Measurement: iout_neg
+  step	AVG(-I(RL_NEG))	FROM	TO
+     1	0.111973970036	0.01	0.012
+     2	0.0369916856289	0.01	0.012
+
+Measurement: iusb_avg
+  step	AVG(-I(VUSB))	FROM	TO
+     1	0.308943554034	0.01	0.012
+     2	0.106311494356	0.01	0.012
+
+Measurement: il1_peak
+  step	MAX(abs(I(L1)))	FROM	TO
+     1	0.236199483275	0.01	0.012
+     2	0.152283191681	0.01	0.012
+
+Measurement: il2_peak
+  step	MAX(abs(I(L2)))	FROM	TO
+     1	0.438134282827	0.01	0.012
+     2	0.249119490385	0.01	0.012
+
+Measurement: p_usb
+  step	AVG(-V(vin)*I(VUSB))	FROM	TO
+     1	1.46748188166	0.01	0.012
+     2	0.504979598193	0.01	0.012
+
+Measurement: p_aux
+  step	AVG(-V(aux)*I(VAUX))	FROM	TO
+     1	1.09019882999e-05	0.01	0.012
+     2	1.09019882999e-05	0.01	0.012
+
+Measurement: p_out_pos
+  step	AVG(V(outp)*V(outp)/{Rrail})	FROM	TO
+     1	0.559977557532	0.01	0.012
+     2	0.184992670202	0.01	0.012
+
+Measurement: p_out_neg
+  step	AVG(V(outn)*V(outn)/{Rrail})	FROM	TO
+     1	0.559739732358	0.01	0.012
+     2	0.184916875828	0.01	0.012
+
+Measurement: p_in
+  step	P_USB+P_AUX
+     1	1.46749278365
+     2	0.504990500182
+
+Measurement: p_out
+  step	P_OUT_POS+P_OUT_NEG
+     1	1.11971728989
+     2	0.369909546029
+
+Measurement: p_loss
+  step	P_IN-P_OUT
+     1	0.347775493761
+     2	0.135080954152
+
+Measurement: efficiency
+  step	100*P_OUT/P_IN
+     1	76.3013830367
+     2	73.2507930142
+
+Measurement: usb_total_est
+  step	IUSB_AVG+0.15
+     1	0.458943554034
+     2	0.256311494356
+
+Measurement: usb_margin
+  step	0.5-USB_TOTAL_EST
+     1	0.0410564459656
+     2	0.243688505644
+
+Measurement: design_margin
+  step	0.45-USB_TOTAL_EST
+     1	-0.00894355403438
+     2	0.193688505644
+
+Total elapsed time: 528.985 seconds.

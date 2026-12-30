@@ -1,0 +1,260 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_regulation.cir
+Start Time: Wed Dec 30 20:09:34 2026
+Options:plotwinsize=0
+
+.step testcase=1
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=4
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_regulation.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub
+
+
+Measurement: vin_pos
+  step	AVG(V(vinp))	FROM	TO
+     1	5.65959978104	0.8	1
+     2	5.65959978104	0.8	1
+     3	5.56549978256	0.8	1
+     4	5.56549978256	0.8	1
+
+Measurement: vin_neg
+  step	AVG(V(vinn))	FROM	TO
+     1	-5.52279996872	0.8	1
+     2	-5.52279996872	0.8	1
+     3	-5.2202000618	0.8	1
+     4	-5.2202000618	0.8	1
+
+Measurement: vout_pos
+  step	AVG(V(outp))	FROM	TO
+     1	4.98816577921	0.8	1
+     2	4.98816238028	0.8	1
+     3	4.98816364002	0.8	1
+     4	4.98816029367	0.8	1
+
+Measurement: vout_neg
+  step	AVG(V(outn))	FROM	TO
+     1	-4.98745229869	0.8	1
+     2	-4.98740224889	0.8	1
+     3	-4.9873586015	0.8	1
+     4	-4.98713238091	0.8	1
+
+Measurement: vout_pos_min
+  step	MIN(V(outp))	FROM	TO
+     1	4.98242368988	0.8	1
+     2	4.98242036505	0.8	1
+     3	4.98242064327	0.8	1
+     4	4.98241752552	0.8	1
+
+Measurement: vout_neg_max
+  step	MAX(V(outn))	FROM	TO
+     1	-4.98194059202	0.8	1
+     2	-4.98189101347	0.8	1
+     3	-4.98185473261	0.8	1
+     4	-4.98166077787	0.8	1
+
+Measurement: pos_error
+  step	100*abs(VOUT_POS-5)/5
+     1	0.23668441581
+     2	0.236752394423
+     3	0.236727199544
+     4	0.236794126684
+
+Measurement: neg_error
+  step	100*abs(VOUT_NEG+5)/5
+     1	0.250954026255
+     2	0.251955022208
+     3	0.252827969904
+     4	0.257352381772
+
+Measurement: rail_mismatch
+  step	abs(VOUT_POS+VOUT_NEG)
+     1	0.000713480522221
+     2	0.00076013138927
+     3	0.000805038518025
+     4	0.00102791275439
+
+Measurement: pos_headroom
+  step	VIN_POS-VOUT_POS
+     1	0.671434001829
+     2	0.671437400759
+     3	0.57733614254
+     4	0.577339488897
+
+Measurement: neg_headroom
+  step	VOUT_NEG-VIN_NEG
+     1	0.535347670034
+     2	0.535397719832
+     3	0.232841460294
+     4	0.233067680887
+
+Measurement: pos_startup
+  step	V(outp)=4.5
+     1	0.0131803536123
+     2	0.0131778547778
+     3	0.0132139382649
+     4	0.0132104551291
+
+Measurement: neg_startup
+  step	V(outn)=-4.5
+     1	0.0125081976016
+     2	0.0125077362184
+     3	0.0128704432214
+     4	0.012871144681
+
+Measurement: pos_early
+  step	AVG(V(outp))	FROM	TO
+     1	4.97228115352	0.6	0.8
+     2	4.97227804759	0.6	0.8
+     3	4.97227679885	0.6	0.8
+     4	4.9722738286	0.6	0.8
+
+Measurement: neg_early
+  step	AVG(V(outn))	FROM	TO
+     1	-4.97220432065	0.6	0.8
+     2	-4.97215590098	0.6	0.8
+     3	-4.97212312929	0.6	0.8
+     4	-4.97196529542	0.6	0.8
+
+Measurement: pos_settling
+  step	abs(VOUT_POS-POS_EARLY)
+     1	0.015884625687
+     2	0.0158843326852
+     3	0.0158868411754
+     4	0.0158864650617
+
+Measurement: neg_settling
+  step	abs(VOUT_NEG-NEG_EARLY)
+     1	0.0152479780393
+     2	0.0152463479062
+     3	0.0152354722177
+     4	0.0151670854882
+
+Measurement: iin_pos
+  step	AVG(-I(VP))	FROM	TO
+     1	0.116470131126	0.8	1
+     2	0.277888923588	0.8	1
+     3	0.116470108006	0.8	1
+     4	0.277888950622	0.8	1
+
+Measurement: iin_neg
+  step	AVG(I(VN))	FROM	TO
+     1	0.115737856241	0.8	1
+     2	0.275553816894	0.8	1
+     3	0.118487525088	0.8	1
+     4	0.298481395093	0.8	1
+
+Measurement: iin_aux
+  step	AVG(-I(VAUX))	FROM	TO
+     1	3.30363286594e-06	0.8	1
+     2	3.30363286594e-06	0.8	1
+     3	3.30363286594e-06	0.8	1
+     4	3.30363286594e-06	0.8	1
+
+Measurement: iout_pos
+  step	AVG(V(outp)/{Rload})	FROM	TO
+     1	0.111734913812	0.8	1
+     2	0.269360761532	0.8	1
+     3	0.111734865894	0.8	1
+     4	0.269360648855	0.8	1
+
+Measurement: iout_neg
+  step	AVG(-V(outn)/{Rload})	FROM	TO
+     1	0.111718931848	0.8	1
+     2	0.269319714438	0.8	1
+     3	0.111716833031	0.8	1
+     4	0.269305141567	0.8	1
+
+Measurement: i_extra_pos
+  step	IIN_POS-IOUT_POS
+     1	0.00473521731376
+     2	0.00852816205587
+     3	0.00473524211186
+     4	0.00852830176695
+
+Measurement: i_extra_neg
+  step	IIN_NEG-IOUT_NEG
+     1	0.00401892439283
+     2	0.00623410245601
+     3	0.0067706920573
+     4	0.0291762535254
+
+Measurement: pin_pos
+  step	AVG(-V(vinp)*I(VP))	FROM	TO
+     1	0.659174328616	0.8	1
+     2	1.57274009109	0.8	1
+     3	0.648214360782	0.8	1
+     4	1.54659089426	0.8	1
+
+Measurement: pin_neg
+  step	AVG(-V(vinn)*I(VN))	FROM	TO
+     1	0.639197028827	0.8	1
+     2	1.52182861132	0.8	1
+     3	0.618528585789	0.8	1
+     4	1.55813259711	0.8	1
+
+Measurement: pin_aux
+  step	AVG(-V(aux)*I(VAUX))	FROM	TO
+     1	1.09019883001e-05	0.8	1
+     2	1.09019883001e-05	0.8	1
+     3	1.09019883001e-05	0.8	1
+     4	1.09019883001e-05	0.8	1
+
+Measurement: pout_pos
+  step	AVG(V(outp)*V(outp)/{Rload})	FROM	TO
+     1	0.557352460559	0.8	1
+     2	1.34361566851	0.8	1
+     3	0.557351982567	0.8	1
+     4	1.34361454453	0.8	1
+
+Measurement: pout_neg
+  step	AVG(V(outn)*V(outn)/{Rload})	FROM	TO
+     1	0.557193015873	0.8	1
+     2	1.34320616502	0.8	1
+     3	0.557172079986	0.8	1
+     4	1.34306080086	0.8	1
+
+Measurement: p_in
+  step	PIN_POS+PIN_NEG+PIN_AUX
+     1	1.29838225943
+     2	3.0945796044
+     3	1.26675384856
+     4	3.10473439336
+
+Measurement: p_out
+  step	POUT_POS+POUT_NEG
+     1	1.11454547643
+     2	2.68682183354
+     3	1.11452406255
+     4	2.68667534539
+
+Measurement: p_loss
+  step	P_IN-P_OUT
+     1	0.183836783
+     2	0.407757770862
+     3	0.152229786007
+     4	0.418059047963
+
+Measurement: efficiency
+  step	100*P_OUT/P_IN
+     1	85.8410894277
+     2	86.8234841888
+     3	87.9826861248
+     4	86.5347886487
+
+Total elapsed time: 0.550 seconds.

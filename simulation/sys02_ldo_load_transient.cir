@@ -1,0 +1,109 @@
+* SYS-002F6 - LDO Load Transient Analysis
+* LT3045 positive rail / LT3094 negative rail
+
+.param Vpos=5.6596
+.param Vneg=-5.5228
+.param Rload=135
+
+* Independent input supplies
+VP rawp 0 {Vpos}
+VSP vinp rawp PULSE(0 {-Sag*94.1m} 2 5u 5u 500u 20m)
+VN rawn 0 {Vneg}
+VSN vinn rawn PULSE(0 {Sag*302.6m} 2 5u 5u 500u 20m)
+VAUX aux 0 3.3
+
+* Input decoupling
+CINP vinp 0 10u
+CINN vinn 0 10u
+
+* Positive LDO
+XU1 vinp mp_pos vinp pgp ilimp pgfbp setp 0 outp outp LT3045
+
+RSETP setp 0 50k
+CSETP setp 0 4.7u
+
+RILIMP ilimp 0 300
+
+RPGP vinp pgp 200k
+RPGTOPP outp pgfbp 700k
+RPGBOTP pgfbp 0 50k
+
+COUTP outp 0 10u Rser=3m
+
+* Negative LDO
+XU2 vinn mp_neg aux pgn pgfbn ilimn viocn setn 0 outn outn LT3094
+
+RSETN setn 0 50k
+CSETN setn 0 4.7u
+
+RILIMN ilimn 0 7.5k
+
+RPGN aux pgn 100k
+RPGTOPN outn pgfbn 700k
+RPGBOTN pgfbn 0 50k
+
+COUTN outn 0 10u Rser=3m
+
+* Equivalent amplifier loads
+RL_POS outp 0 {Rload}
+RL_NEG outn 0 {Rload}
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub"
+
+I_STEP_POS outp 0 PULSE(0 233m 2 5u 5u 500u 20m)
+I_STEP_NEG 0 outn PULSE(0 233m 2 5u 5u 500u 20m)
+.step param Sag list 0 1
+
+.tran 0 2.004 0 startup
+.options plotwinsize=0 numdgt=15
+
+* Input and output voltages
+.save V(vinp) V(vinn) V(outp) V(outn) I(VP) I(VN)
+
+* Operating condition
+.meas TRAN SAG_MODE PARAM Sag
+
+* Before transient
+.meas TRAN POS_BEFORE AVG V(outp) FROM=1.999 TO=2
+.meas TRAN NEG_BEFORE AVG V(outn) FROM=1.999 TO=2
+
+* Input voltage limits
+.meas TRAN VIN_POS_MIN MIN V(vinp) FROM=2 TO=2.001
+.meas TRAN VIN_NEG_MAX MAX V(vinn) FROM=2 TO=2.001
+
+* Output voltage limits
+.meas TRAN POS_MIN MIN V(outp) FROM=2 TO=2.001
+.meas TRAN POS_MAX MAX V(outp) FROM=2 TO=2.001
+
+.meas TRAN NEG_MIN MIN V(outn) FROM=2 TO=2.001
+.meas TRAN NEG_MAX MAX V(outn) FROM=2 TO=2.001
+
+* Output voltage undershoot
+.meas TRAN POS_UNDERSHOOT PARAM POS_BEFORE-POS_MIN
+.meas TRAN NEG_UNDERSHOOT PARAM NEG_MAX-NEG_BEFORE
+
+* Output voltage overshoot
+.meas TRAN POS_OVERSHOOT PARAM POS_MAX-POS_BEFORE
+.meas TRAN NEG_OVERSHOOT PARAM NEG_BEFORE-NEG_MIN
+
+* Instantaneous input-output differential
+.meas TRAN POS_HEADROOM_MIN MIN V(vinp,outp) FROM=2 TO=2.001
+.meas TRAN NEG_HEADROOM_MIN MIN V(outn,vinn) FROM=2 TO=2.001
+
+* Recovery
+.meas TRAN POS_RECOVERED AVG V(outp) FROM=2.002 TO=2.003
+.meas TRAN NEG_RECOVERED AVG V(outn) FROM=2.002 TO=2.003
+
+.meas TRAN POS_RECOVERY_ERROR PARAM abs(POS_RECOVERED-POS_BEFORE)
+.meas TRAN NEG_RECOVERY_ERROR PARAM abs(NEG_RECOVERED-NEG_BEFORE)
+
+* Peak input current
+.meas TRAN IIN_POS_PEAK MAX abs(I(VP)) FROM=2 TO=2.001
+.meas TRAN IIN_NEG_PEAK MAX abs(I(VN)) FROM=2 TO=2.001
+
+* Average current during load pulse
+.meas TRAN IIN_POS_AVG AVG (-I(VP)) FROM=2 TO=2.00051
+.meas TRAN IIN_NEG_AVG AVG I(VN) FROM=2 TO=2.00051
+
+.end

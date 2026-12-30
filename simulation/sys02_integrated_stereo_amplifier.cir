@@ -1,0 +1,274 @@
+* SYS-002G1 - Integrated dual rail power supply
+* Reduced SET capacitance for steady-state power evaluation
+
+.param Vusb=4.75
+
+.param CsetSim=4.7n
+
+* USB input
+VUSB vin 0 {Vusb}
+VAUX aux 0 3.3
+
+* ADP5071 positive converter
+L1 inbk sw1 4.7u Rser=40m
+D1 sw1 vpos MBRS140
+C1 vpos 0 10u
+
+R1 vpos fb1 600k
+R2 fb1 0 100k
+
+C2 comp1 cmp1 47n
+R3 cmp1 0 5.6k
+
+* ADP5071 negative converter
+L2 sw2 0 6.8u Rser=40m
+D2 vneg sw2 MBRS140
+C3 vneg 0 22u
+
+R4 vneg fb2 850k
+R5 fb2 vref 100k
+
+C5 comp2 cmp2 47n
+R6 cmp2 0 6.8k
+
+* Converter support components
+C4 vref 0 1u
+C6 vreg 0 1u
+R7 ss 0 268k
+
+XU1 vin sw2 sw1 0 vin vin 0 0 vin nc_slew ss fb1 comp2 fb2 vref comp1 0 inbk vin vreg ADP5071
+
+* Positive LDO
+CINP vpos 0 10u
+
+XU2 vpos mp_pos vpos pgp ilimp pgfbp setp 0 outp outp LT3045
+
+RSETP setp 0 50k
+CSETP setp 0 {CsetSim}
+RILIMP ilimp 0 300
+
+RPGP vpos pgp 200k
+RPGTOPP outp pgfbp 700k
+RPGBOTP pgfbp 0 50k
+
+COUTP outp 0 10u Rser=3m
+
+* Negative LDO
+CINN vneg 0 10u
+
+XU3 vneg mp_neg aux pgn pgfbn ilimn viocn setn 0 outn outn LT3094
+
+RSETN setn 0 50k
+CSETN setn 0 {CsetSim}
+RILIMN ilimn 0 7.5k
+
+RPGN aux pgn 100k
+RPGTOPN outn pgfbn 700k
+RPGBOTN pgfbn 0 50k
+
+COUTN outn 0 10u Rser=3m
+
+* Equivalent stereo amplifier loads
+
+
+
+* Simulation
+
+
+
+
+.options plotwinsize=0
+
+* Test configuration
+
+
+* Raw voltages
+
+
+
+* Regulated voltages
+
+
+
+
+
+
+* Minimum LDO headroom
+
+
+
+* Settling verification
+
+
+
+
+
+
+* Load currents
+
+
+
+* Converter input current
+
+
+
+
+
+* Power consumption
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+* USB system budget
+* Digital allowance assumed to include auxiliary supply
+
+
+
+
+
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio"
+
+
+
+
+* SYS-002G2 - Integrated stereo headphone amplifier
+
+* Mode 0: Single-ended 32 ohm
+* Mode 1: Balanced 80 ohm
+
+.step param Mode list 0 1
+
+.param DacScale=if(Mode,0.72,0.82)
+.param RloadVal=if(Mode,80,32)
+.param RfValue=if(Mode,1m,4k)
+
+.param Rse=if(Mode,1G,RloadVal)
+.param Rbal=if(Mode,RloadVal,1G)
+
+* Ideal stereo DAC signals
+VDACL inl 0 SINE(0 {2.1*sqrt(2)*DacScale} 1k)
+VDACR inr 0 SINE(0 {2.1*sqrt(2)*DacScale} 1k)
+
+* Amplifier supply current monitoring
+VSENP outp avcc 0
+VSENN outn avee 0
+
+* Headphone amplifier channels
+.subckt AMP_CHANNEL in outplus outminus vcc vee
+
+CIN in hp 4.7u
+RHP hp 0 10k
+RLP hp filtered 470
+CLP filtered 0 2.2n
+
+* Positive amplifier
+RG fb 0 10k
+RF outplus fb {RfValue}
+
+XA1 filtered fb vcc vee outplus AD8397
+
+* Negative amplifier
+RINV outplus inv 10k
+RFB outminus inv 10k
+
+XA2 0 inv vcc vee outminus AD8397
+
+.ends AMP_CHANNEL
+
+* Left and right channels
+XLEFT inl lp ln avcc avee AMP_CHANNEL
+XRIGHT inr rp rn avcc avee AMP_CHANNEL
+
+* Output mode selection
+RLSE lp 0 {Rse}
+RRSE rp 0 {Rse}
+
+RLBAL lp ln {Rbal}
+RRBAL rp rn {Rbal}
+
+* Measurement-only output node
+BMON audio_out 0 V=if(Mode,V(lp,ln),V(lp))
+BMONR audio_out_r 0 V=if(Mode,V(rp,rn),V(rp))
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\AD8397.sub"
+
+.tran 14m startup
+
+* Test configuration
+.meas TRAN OUTPUT_MODE PARAM Mode
+.meas TRAN DAC_SCALE PARAM DacScale
+.meas TRAN HEADPHONE_LOAD PARAM RloadVal
+
+* Converter and LDO voltages
+.meas TRAN VRAW_POS AVG V(vpos) FROM=12m TO=14m
+.meas TRAN VRAW_NEG AVG V(vneg) FROM=12m TO=14m
+
+.meas TRAN VREG_POS AVG V(outp) FROM=12m TO=14m
+.meas TRAN VREG_NEG AVG V(outn) FROM=12m TO=14m
+
+.meas TRAN POS_HEADROOM MIN V(vpos,outp) FROM=12m TO=14m
+.meas TRAN NEG_HEADROOM MIN V(outn,vneg) FROM=12m TO=14m
+
+.meas TRAN POS_RAIL_PP PP V(outp) FROM=12m TO=14m
+.meas TRAN NEG_RAIL_PP PP V(outn) FROM=12m TO=14m
+
+* Audio measurement
+.meas TRAN VIN_RMS RMS V(inl) FROM=12m TO=14m
+.meas TRAN VOUT_RMS RMS V(audio_out) FROM=12m TO=14m
+.meas TRAN VOUT_PP PP V(audio_out) FROM=12m TO=14m
+.meas TRAN DC_OFFSET AVG V(audio_out) FROM=12m TO=14m
+
+.meas TRAN VOUT_AC_RMS PARAM sqrt(VOUT_RMS*VOUT_RMS-DC_OFFSET*DC_OFFSET)
+
+.meas TRAN SYSTEM_GAIN PARAM VOUT_AC_RMS/VIN_RMS
+
+.meas TRAN P_AUDIO PARAM VOUT_AC_RMS*VOUT_AC_RMS/RloadVal
+
+.meas TRAN VRIGHT_RMS RMS V(audio_out_r) FROM=12m TO=14m
+.meas TRAN DC_RIGHT AVG V(audio_out_r) FROM=12m TO=14m
+
+.meas TRAN P_AUDIO_RIGHT PARAM (VRIGHT_RMS*VRIGHT_RMS-DC_RIGHT*DC_RIGHT)/RloadVal
+.meas TRAN P_AUDIO_STEREO PARAM P_AUDIO+P_AUDIO_RIGHT
+
+* Stereo amplifier supply current
+.meas TRAN IAMP_POS AVG I(VSENP) FROM=12m TO=14m
+.meas TRAN IAMP_NEG AVG (-I(VSENN)) FROM=12m TO=14m
+
+.meas TRAN IAMP_POS_PEAK MAX abs(I(VSENP)) FROM=12m TO=14m
+.meas TRAN IAMP_NEG_PEAK MAX abs(I(VSENN)) FROM=12m TO=14m
+
+.meas TRAN PAMP_POS AVG (V(avcc)*I(VSENP)) FROM=12m TO=14m
+.meas TRAN PAMP_NEG AVG (V(avee)*I(VSENN)) FROM=12m TO=14m
+
+.meas TRAN PAMP_TOTAL PARAM PAMP_POS+PAMP_NEG
+
+* USB power consumption
+.meas TRAN IUSB_AVG AVG (-I(VUSB)) FROM=12m TO=14m
+
+.meas TRAN P_USB AVG (-V(vin)*I(VUSB)) FROM=12m TO=14m
+
+.meas TRAN P_AUX AVG (-V(aux)*I(VAUX)) FROM=12m TO=14m
+
+.meas TRAN P_POWER_LOSS PARAM P_USB+P_AUX-PAMP_TOTAL
+
+.meas TRAN POWER_EFFICIENCY PARAM 100*PAMP_TOTAL/(P_USB+P_AUX)
+
+.meas TRAN USB_TOTAL_EST PARAM IUSB_AVG+0.15
+.meas TRAN USB_MARGIN PARAM 0.5-USB_TOTAL_EST
+.meas TRAN DESIGN_MARGIN PARAM 0.45-USB_TOTAL_EST
+
+.end

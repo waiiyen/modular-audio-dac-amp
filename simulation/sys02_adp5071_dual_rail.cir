@@ -1,0 +1,98 @@
+* SYS-002B - ADP5071 Custom Dual Rail Power Supply
+* Target: +5.6V / -5.6V
+* USB DAC and Headphone Amplifier
+
+.param Vusb=5
+.param Rpos=50
+.param Rneg=50
+
+* USB input
+VUSB vin 0 {Vusb}
+
+* Positive boost converter
+L1 inbk sw1 4.7u Rser=40m
+D1 sw1 vpos MBRS140
+C1 vpos 0 10u
+
+* Positive feedback network
+R1 vpos fb1 600k
+R2 fb1 0 100k
+
+* Positive loop compensation
+C2 comp1 cmp1 47n
+R3 cmp1 0 5.6k
+
+* Negative inverting converter
+L2 sw2 0 6.8u Rser=40m
+D2 vneg sw2 MBRS140
+C3 vneg 0 10u
+
+* Negative feedback network
+R4 vneg fb2 800k
+R5 fb2 vref 100k
+
+* Negative loop compensation
+C5 comp2 cmp2 47n
+R6 cmp2 0 6.8k
+
+* Internal references and soft start
+C4 vref 0 1u
+C6 vreg 0 1u
+R7 ss 0 268k
+
+* ADP5071 vendor model
+XU1 vin sw2 sw1 0 vin vin 0 0 vin nc_slew ss fb1 comp2 fb2 vref comp1 0 inbk vin vreg ADP5071
+
+* Equivalent amplifier supply loads
+RLoadPos vpos 0 {Rpos}
+RLoadNeg vneg 0 {Rneg}
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio"
+
+.tran 10m startup
+
+* Output voltage
+.meas TRAN VPOS_AVG AVG V(vpos) FROM=8m TO=10m
+.meas TRAN VNEG_AVG AVG V(vneg) FROM=8m TO=10m
+
+.meas TRAN VPOS_MIN MIN V(vpos) FROM=8m TO=10m
+.meas TRAN VPOS_MAX MAX V(vpos) FROM=8m TO=10m
+
+.meas TRAN VNEG_MIN MIN V(vneg) FROM=8m TO=10m
+.meas TRAN VNEG_MAX MAX V(vneg) FROM=8m TO=10m
+
+* Switching ripple
+.meas TRAN VPOS_RIPPLE PP V(vpos) FROM=8m TO=10m
+.meas TRAN VNEG_RIPPLE PP V(vneg) FROM=8m TO=10m
+
+* Regulation accuracy
+.meas TRAN POS_ERROR PARAM 100*abs(VPOS_AVG-5.6)/5.6
+.meas TRAN NEG_ERROR PARAM 100*abs(VNEG_AVG+5.6)/5.6
+
+* Check settling
+.meas TRAN VPOS_EARLY AVG V(vpos) FROM=6m TO=8m
+.meas TRAN VNEG_EARLY AVG V(vneg) FROM=6m TO=8m
+
+* Current measurements
+.meas TRAN IIN_AVG AVG (-I(VUSB)) FROM=8m TO=10m
+.meas TRAN IPOS_AVG AVG (V(vpos)/{Rpos}) FROM=8m TO=10m
+.meas TRAN INEG_AVG AVG (-V(vneg)/{Rneg}) FROM=8m TO=10m
+
+.meas TRAN IL1_PEAK MAX abs(I(L1)) FROM=8m TO=10m
+.meas TRAN IL2_PEAK MAX abs(I(L2)) FROM=8m TO=10m
+
+* Power analysis
+.meas TRAN P_IN AVG (-V(vin)*I(VUSB)) FROM=8m TO=10m
+.meas TRAN P_POS AVG (V(vpos)*V(vpos)/{Rpos}) FROM=8m TO=10m
+.meas TRAN P_NEG AVG (V(vneg)*V(vneg)/{Rneg}) FROM=8m TO=10m
+
+.meas TRAN P_OUT PARAM P_POS+P_NEG
+.meas TRAN P_LOSS PARAM P_IN-P_OUT
+.meas TRAN EFFICIENCY PARAM 100*P_OUT/P_IN
+
+* Preliminary system USB current estimate
+.meas TRAN USB_TOTAL_EST PARAM IIN_AVG+0.15
+.meas TRAN USB_MARGIN PARAM 0.5-USB_TOTAL_EST
+
+.end

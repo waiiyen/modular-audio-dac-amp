@@ -1,0 +1,30 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\AppData\Local\Temp\SYS-002A-973f61dc2fb54c8184922eed129966ba\sys02_adp5071_reference.net
+Start Time: Wed Dec 30 13:41:32 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\AppData\Local\Temp\SYS-002A-973f61dc2fb54c8184922eed129966ba\sys02_adp5071_reference.net
+C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub
+
+vpos_avg: AVG(V(OUT1))=15.2314822736 FROM 0.008 TO 0.01
+vneg_avg: AVG(V(OUT2))=-14.7042599756 FROM 0.008 TO 0.01
+vpos_ripple: PP(V(OUT1))=0.00921058654785 FROM 0.008 TO 0.01
+vneg_ripple: PP(V(OUT2))=0.00974559783936 FROM 0.008 TO 0.01
+iin_avg: AVG(-I(V1))=0.975416076057 FROM 0.008 TO 0.01
+il1_peak: MAX(abs(I(L1)))=0.792731285095 FROM 0.008 TO 0.01
+il2_peak: MAX(abs(I(L2)))=0.842754781246 FROM 0.008 TO 0.01
+p_in: AVG(-V(IN)*I(V1))=4.87708038029 FROM 0.008 TO 0.01
+p_pos: AVG(V(OUT1)*V(OUT1)/100)=2.3199805912 FROM 0.008 TO 0.01
+p_neg: AVG(V(OUT2)*V(OUT2)/100)=2.16215268825 FROM 0.008 TO 0.01
+p_out: P_POS+P_NEG=4.48213327944
+efficiency: 100*P_OUT/P_IN=91.9019767966
+
+Total elapsed time: 138.889 seconds.

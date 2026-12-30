@@ -1,0 +1,145 @@
+* SYS-002G1 - Integrated dual rail power supply
+* Reduced SET capacitance for steady-state power evaluation
+
+.param Vusb=4.75
+.param Rrail=44.642857
+.param CsetSim=4.7n
+
+* USB input
+VUSB vin 0 {Vusb}
+VAUX aux 0 3.3
+
+* ADP5071 positive converter
+L1 inbk sw1 4.7u Rser=40m
+D1 sw1 vpos MBRS140
+C1 vpos 0 10u
+
+R1 vpos fb1 600k
+R2 fb1 0 100k
+
+C2 comp1 cmp1 47n
+R3 cmp1 0 5.6k
+
+* ADP5071 negative converter
+L2 sw2 0 6.8u Rser=40m
+D2 vneg sw2 MBRS140
+C3 vneg 0 22u
+
+R4 vneg fb2 850k
+R5 fb2 vref 100k
+
+C5 comp2 cmp2 47n
+R6 cmp2 0 6.8k
+
+* Converter support components
+C4 vref 0 1u
+C6 vreg 0 1u
+R7 ss 0 268k
+
+XU1 vin sw2 sw1 0 vin vin 0 0 vin nc_slew ss fb1 comp2 fb2 vref comp1 0 inbk vin vreg ADP5071
+
+* Positive LDO
+CINP vpos 0 10u
+
+XU2 vpos mp_pos vpos pgp ilimp pgfbp setp 0 outp outp LT3045
+
+RSETP setp 0 50k
+CSETP setp 0 {CsetSim}
+RILIMP ilimp 0 300
+
+RPGP vpos pgp 200k
+RPGTOPP outp pgfbp 700k
+RPGBOTP pgfbp 0 50k
+
+COUTP outp 0 10u Rser=3m
+
+* Negative LDO
+CINN vneg 0 10u
+
+XU3 vneg mp_neg aux pgn pgfbn ilimn viocn setn 0 outn outn LT3094
+
+RSETN setn 0 50k
+CSETN setn 0 {CsetSim}
+RILIMN ilimn 0 7.5k
+
+RPGN aux pgn 100k
+RPGTOPN outn pgfbn 700k
+RPGBOTN pgfbn 0 50k
+
+COUTN outn 0 10u Rser=3m
+
+* Equivalent stereo amplifier loads
+RL_POS outp 0 {Rrail}
+RL_NEG outn 0 {Rrail}
+
+* Simulation
+.step param Rrail list 135.135135 44.642857
+
+.tran 12m startup
+
+.options plotwinsize=0
+
+* Test configuration
+.meas TRAN RAIL_LOAD PARAM Rrail
+
+* Raw voltages
+.meas TRAN VRAW_POS AVG V(vpos) FROM=10m TO=12m
+.meas TRAN VRAW_NEG AVG V(vneg) FROM=10m TO=12m
+
+* Regulated voltages
+.meas TRAN VOUT_POS AVG V(outp) FROM=10m TO=12m
+.meas TRAN VOUT_NEG AVG V(outn) FROM=10m TO=12m
+
+.meas TRAN POS_ERROR PARAM 100*abs(VOUT_POS-5)/5
+.meas TRAN NEG_ERROR PARAM 100*abs(VOUT_NEG+5)/5
+
+* Minimum LDO headroom
+.meas TRAN POS_HEADROOM MIN V(vpos,outp) FROM=10m TO=12m
+.meas TRAN NEG_HEADROOM MIN V(outn,vneg) FROM=10m TO=12m
+
+* Settling verification
+.meas TRAN POS_EARLY AVG V(outp) FROM=8m TO=10m
+.meas TRAN NEG_EARLY AVG V(outn) FROM=8m TO=10m
+
+.meas TRAN POS_SETTLING PARAM abs(VOUT_POS-POS_EARLY)
+.meas TRAN NEG_SETTLING PARAM abs(VOUT_NEG-NEG_EARLY)
+
+* Load currents
+.meas TRAN IOUT_POS AVG I(RL_POS) FROM=10m TO=12m
+.meas TRAN IOUT_NEG AVG (-I(RL_NEG)) FROM=10m TO=12m
+
+* Converter input current
+.meas TRAN IUSB_AVG AVG (-I(VUSB)) FROM=10m TO=12m
+
+.meas TRAN IL1_PEAK MAX abs(I(L1)) FROM=10m TO=12m
+.meas TRAN IL2_PEAK MAX abs(I(L2)) FROM=10m TO=12m
+
+* Power consumption
+.meas TRAN P_USB AVG (-V(vin)*I(VUSB)) FROM=10m TO=12m
+
+.meas TRAN P_AUX AVG (-V(aux)*I(VAUX)) FROM=10m TO=12m
+
+.meas TRAN P_OUT_POS AVG (V(outp)*V(outp)/{Rrail}) FROM=10m TO=12m
+
+.meas TRAN P_OUT_NEG AVG (V(outn)*V(outn)/{Rrail}) FROM=10m TO=12m
+
+.meas TRAN P_IN PARAM P_USB+P_AUX
+.meas TRAN P_OUT PARAM P_OUT_POS+P_OUT_NEG
+
+.meas TRAN P_LOSS PARAM P_IN-P_OUT
+.meas TRAN EFFICIENCY PARAM 100*P_OUT/P_IN
+
+* USB system budget
+* Digital allowance assumed to include auxiliary supply
+.meas TRAN USB_TOTAL_EST PARAM IUSB_AVG+0.15
+
+.meas TRAN USB_MARGIN PARAM 0.5-USB_TOTAL_EST
+
+.meas TRAN DESIGN_MARGIN PARAM 0.45-USB_TOTAL_EST
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio"
+
+.end

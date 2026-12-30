@@ -1,0 +1,332 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_adp5071_regulation.cir
+Start Time: Wed Dec 30 17:30:05 2026
+
+.step testcase=1
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=6
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_adp5071_regulation.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio
+
+
+Measurement: vpos_avg
+  step	AVG(V(vpos))	FROM	TO
+     1	5.65960703612	0.008	0.01
+     2	5.65959849273	0.008	0.01
+     3	5.65958973133	0.008	0.01
+     4	5.65960024385	0.008	0.01
+     5	5.65960362129	0.008	0.01
+     6	5.65960875158	0.008	0.01
+
+Measurement: vneg_avg
+  step	AVG(V(vneg))	FROM	TO
+     1	-5.52281906894	0.008	0.01
+     2	-5.52277262433	0.008	0.01
+     3	-5.52275707463	0.008	0.01
+     4	-5.52277937838	0.008	0.01
+     5	-5.52278315596	0.008	0.01
+     6	-5.52282048011	0.008	0.01
+
+Measurement: vpos_min
+  step	MIN(V(vpos))	FROM	TO
+     1	5.65647792816	0.008	0.01
+     2	5.65773916245	0.008	0.01
+     3	5.65686511993	0.008	0.01
+     4	5.65778446198	0.008	0.01
+     5	5.65819978714	0.008	0.01
+     6	5.65603494644	0.008	0.01
+
+Measurement: vpos_max
+  step	MAX(V(vpos))	FROM	TO
+     1	5.66233682632	0.008	0.01
+     2	5.66044664383	0.008	0.01
+     3	5.66099882126	0.008	0.01
+     4	5.66060638428	0.008	0.01
+     5	5.66015958786	0.008	0.01
+     6	5.66220140457	0.008	0.01
+
+Measurement: vneg_min
+  step	MIN(V(vneg))	FROM	TO
+     1	-5.52389383316	0.008	0.01
+     2	-5.52596235275	0.008	0.01
+     3	-5.52804327011	0.008	0.01
+     4	-5.52511501312	0.008	0.01
+     5	-5.52494382858	0.008	0.01
+     6	-5.5238609314	0.008	0.01
+
+Measurement: vneg_max
+  step	MAX(V(vneg))	FROM	TO
+     1	-5.52151870728	0.008	0.01
+     2	-5.51871347427	0.008	0.01
+     3	-5.51663255692	0.008	0.01
+     4	-5.51962184906	0.008	0.01
+     5	-5.51976156235	0.008	0.01
+     6	-5.52156591415	0.008	0.01
+
+Measurement: vpos_ripple
+  step	PP(V(vpos))	FROM	TO
+     1	0.00585889816284	0.008	0.01
+     2	0.00270748138428	0.008	0.01
+     3	0.00413370132446	0.008	0.01
+     4	0.00282192230225	0.008	0.01
+     5	0.00195980072021	0.008	0.01
+     6	0.00616645812988	0.008	0.01
+
+Measurement: vneg_ripple
+  step	PP(V(vneg))	FROM	TO
+     1	0.00237512588501	0.008	0.01
+     2	0.007248878479	0.008	0.01
+     3	0.0114107131958	0.008	0.01
+     4	0.0054931640625	0.008	0.01
+     5	0.00518226623535	0.008	0.01
+     6	0.00229501724243	0.008	0.01
+
+Measurement: pos_error
+  step	100*abs(VPOS_AVG-5.6)/5.6
+     1	1.06441135932
+     2	1.06425879869
+     3	1.0641023451
+     4	1.0642900687
+     5	1.0643503802
+     6	1.06444199258
+
+Measurement: neg_error
+  step	100*abs(VNEG_AVG+5.6)/5.6
+     1	1.37823091179
+     2	1.37906027981
+     3	1.37933795303
+     4	1.37893967183
+     5	1.37887221506
+     6	1.37820571228
+
+Measurement: vpos_early
+  step	AVG(V(vpos))	FROM	TO
+     1	5.65955594109	0.006	0.008
+     2	5.65957893315	0.006	0.008
+     3	5.65959376499	0.006	0.008
+     4	5.65958391225	0.006	0.008
+     5	5.65956162837	0.006	0.008
+     6	5.65951164428	0.006	0.008
+
+Measurement: vneg_early
+  step	AVG(V(vneg))	FROM	TO
+     1	-5.52284222564	0.006	0.008
+     2	-5.52275460689	0.006	0.008
+     3	-5.52272992987	0.006	0.008
+     4	-5.52276431448	0.006	0.008
+     5	-5.5227694653	0.006	0.008
+     6	-5.52283407343	0.006	0.008
+
+Measurement: iin_avg
+  step	AVG(-I(VUSB))	FROM	TO
+     1	0.0915813708916	0.008	0.01
+     2	0.390373078306	0.008	0.01
+     3	0.617307426931	0.008	0.01
+     4	0.286985942736	0.008	0.01
+     5	0.259097777327	0.008	0.01
+     6	0.0874589482628	0.008	0.01
+
+Measurement: ipos_avg
+  step	AVG(V(vpos)/{Rpos})	FROM	TO
+     1	0.0377307135742	0.008	0.01
+     2	0.161702814078	0.008	0.01
+     3	0.252660255863	0.008	0.01
+     4	0.113192004877	0.008	0.01
+     5	0.113192072426	0.008	0.01
+     6	0.0377307250106	0.008	0.01
+
+Measurement: ineg_avg
+  step	AVG(-V(vneg)/{Rneg})	FROM	TO
+     1	0.0368187937929	0.008	0.01
+     2	0.157793503552	0.008	0.01
+     3	0.246551655117	0.008	0.01
+     4	0.110455587568	0.008	0.01
+     5	0.110455663119	0.008	0.01
+     6	0.0368188032008	0.008	0.01
+
+Measurement: il1_peak
+  step	MAX(abs(I(L1)))	FROM	TO
+     1	0.156273171306	0.008	0.01
+     2	0.270233035088	0.008	0.01
+     3	0.387406766415	0.008	0.01
+     4	0.231611385942	0.008	0.01
+     5	0.187049478292	0.008	0.01
+     6	0.156640872359	0.008	0.01
+
+Measurement: il2_peak
+  step	MAX(abs(I(L2)))	FROM	TO
+     1	0.231483370066	0.008	0.01
+     2	0.512628793716	0.008	0.01
+     3	0.71449649334	0.008	0.01
+     4	0.410940557718	0.008	0.01
+     5	0.405976116657	0.008	0.01
+     6	0.231401622295	0.008	0.01
+
+Measurement: p_in
+  step	AVG(-V(vin)*I(VUSB))	FROM	TO
+     1	0.457906854458	0.008	0.01
+     2	1.95186539153	0.008	0.01
+     3	3.08653713465	0.008	0.01
+     4	1.363183228	0.008	0.01
+     5	1.36026333097	0.008	0.01
+     6	0.459159478379	0.008	0.01
+
+Measurement: p_pos
+  step	AVG(V(vpos)*V(vpos)/{Rpos})	FROM	TO
+     1	0.213541024058	0.008	0.01
+     2	0.915173021931	0.008	0.01
+     3	1.42995345359	0.008	0.01
+     4	0.640621510754	0.008	0.01
+     5	0.640622268018	0.008	0.01
+     6	0.213541158761	0.008	0.01
+
+Measurement: p_neg
+  step	AVG(V(vneg)*V(vneg)/{Rneg})	FROM	TO
+     1	0.203343539505	0.008	0.01
+     2	0.871457775662	0.008	0.01
+     3	1.36164539361	0.008	0.01
+     4	0.610021891861	0.008	0.01
+     5	0.610022723776	0.008	0.01
+     6	0.203343643414	0.008	0.01
+
+Measurement: p_out
+  step	P_POS+P_NEG
+     1	0.416884563563
+     2	1.78663079759
+     3	2.79159884721
+     4	1.25064340262
+     5	1.25064499179
+     6	0.416884802175
+
+Measurement: p_loss
+  step	P_IN-P_OUT
+     1	0.0410222908947
+     2	0.165234593933
+     3	0.294938287446
+     4	0.11253982538
+     5	0.109618339173
+     6	0.0422746762044
+
+Measurement: efficiency
+  step	100*P_OUT/P_IN
+     1	91.0413459647
+     2	91.5345292431
+     3	90.4443629032
+     4	91.7443361194
+     5	91.9413883564
+     6	90.7930298306
+
+Measurement: usb_total_est
+  step	IIN_AVG+0.15
+     1	0.241581370892
+     2	0.540373078306
+     3	0.767307426931
+     4	0.436985942736
+     5	0.409097777327
+     6	0.237458948263
+
+Measurement: usb_margin
+  step	0.5-USB_TOTAL_EST
+     1	0.258418629108
+     2	-0.0403730783063
+     3	-0.267307426931
+     4	0.063014057264
+     5	0.0909022226731
+     6	0.262541051737
+
+Measurement: input_voltage
+  step	AVG(V(vin))	FROM	TO
+     1	4.99999999997	0.008	0.01
+     2	5	0.008	0.01
+     3	4.99999999999	0.008	0.01
+     4	4.75000000003	0.008	0.01
+     5	5.24999999996	0.008	0.01
+     6	5.24999999994	0.008	0.01
+
+Measurement: rail_load
+  step	Rpos
+     1	150
+     2	35
+     3	22.4
+     4	50
+     5	50
+     6	150
+
+Measurement: pos_settling_error
+  step	abs(VPOS_AVG-VPOS_EARLY)
+     1	5.10950278914e-05
+     2	1.95595740102e-05
+     3	4.03366473467e-06
+     4	1.6331599042e-05
+     5	4.19929223385e-05
+     6	9.71073043372e-05
+
+Measurement: neg_settling_error
+  step	abs(VNEG_AVG-VNEG_EARLY)
+     1	2.31567000855e-05
+     2	1.80174427227e-05
+     3	2.7144765105e-05
+     4	1.50638924801e-05
+     5	1.36906608468e-05
+     6	1.3593321925e-05
+
+Measurement: pos_ldo_headroom
+  step	VPOS_MIN-5
+     1	0.656477928162
+     2	0.657739162445
+     3	0.656865119934
+     4	0.657784461975
+     5	0.65819978714
+     6	0.656034946442
+
+Measurement: neg_ldo_headroom
+  step	abs(VNEG_MAX)-5
+     1	0.521518707275
+     2	0.518713474274
+     3	0.516632556915
+     4	0.51962184906
+     5	0.519761562347
+     6	0.521565914154
+
+Measurement: rail_mismatch
+  step	abs(VPOS_AVG+VNEG_AVG)
+     1	0.136787967182
+     2	0.136825868396
+     3	0.136832656695
+     4	0.13682086547
+     5	0.136820465335
+     6	0.136788271473
+
+Measurement: usb_design_margin
+  step	0.45-USB_TOTAL_EST
+     1	0.208418629108
+     2	-0.0903730783063
+     3	-0.317307426931
+     4	0.013014057264
+     5	0.0409022226731
+     6	0.212541051737
+
+Total elapsed time: 809.883 seconds.

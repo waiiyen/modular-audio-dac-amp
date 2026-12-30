@@ -1,0 +1,100 @@
+* SYS-002F5C - Corrected LDO Ripple Validation
+* LT3045 positive rail / LT3094 negative rail
+
+.param Vpos=table(TestCase,1,5.6596,2,5.6596,3,5.5655,4,5.5655)
+.param Vneg=table(TestCase,1,-5.5228,2,-5.5228,3,-5.2202,4,-5.2202)
+.param Rload=table(TestCase,1,44.642857,2,18.518519,3,44.642857,4,18.518519)
+
+* Independent input supplies
+VP rawp 0 {Vpos}
+VRP vinp rawp DC 0 SINE(0 5m 100k 2)
+VN rawn 0 {Vneg}
+VRN vinn rawn DC 0 SINE(0 5m 100k 2)
+VAUX aux 0 3.3
+
+* Input decoupling
+CINP vinp 0 10u
+CINN vinn 0 10u
+
+* Positive LDO
+XU1 vinp mp_pos vinp pgp ilimp pgfbp setp 0 outp outp LT3045
+
+RSETP setp 0 50k
+CSETP setp 0 4.7u
+
+RILIMP ilimp 0 300
+
+RPGP vinp pgp 200k
+RPGTOPP outp pgfbp 700k
+RPGBOTP pgfbp 0 50k
+
+COUTP outp 0 10u Rser=3m
+
+* Negative LDO
+XU2 vinn mp_neg aux pgn pgfbn ilimn viocn setn 0 outn outn LT3094
+
+RSETN setn 0 50k
+CSETN setn 0 4.7u
+
+RILIMN ilimn 0 7.5k
+
+RPGN aux pgn 100k
+RPGTOPN outn pgfbn 700k
+RPGBOTN pgfbn 0 50k
+
+COUTN outn 0 10u Rser=3m
+
+* Equivalent amplifier loads
+RL_POS outp 0 {Rload}
+RL_NEG outn 0 {Rload}
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub"
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub"
+
+.step param TestCase list 2 4
+
+.tran 0 2.003 0 startup
+.options plotwinsize=0 numdgt=15
+
+* Input and output voltages
+.save V(vinp) V(vinn) V(outp) V(outn)
+
+* Check DC settling before ripple injection
+.meas TRAN POS_BEFORE AVG V(outp) FROM=1.999 TO=2
+.meas TRAN NEG_BEFORE AVG V(outn) FROM=1.999 TO=2
+
+.meas TRAN POS_BASELINE_PP PP V(outp) FROM=1.999 TO=2
+.meas TRAN NEG_BASELINE_PP PP V(outn) FROM=1.999 TO=2
+
+* Input voltage
+.meas TRAN VIN_POS AVG V(vinp) FROM=2.001 TO=2.002
+.meas TRAN VIN_NEG AVG V(vinn) FROM=2.001 TO=2.002
+
+* Output voltage
+.meas TRAN VOUT_POS AVG V(outp) FROM=2.001 TO=2.002
+.meas TRAN VOUT_NEG AVG V(outn) FROM=2.001 TO=2.002
+
+.meas TRAN POS_ERROR PARAM 100*abs(VOUT_POS-5)/5
+.meas TRAN NEG_ERROR PARAM 100*abs(VOUT_NEG+5)/5
+
+* Input ripple
+.meas TRAN VIN_RIPPLE_POS PP V(vinp) FROM=2.001 TO=2.002
+.meas TRAN VIN_RIPPLE_NEG PP V(vinn) FROM=2.001 TO=2.002
+
+* Output ripple
+.meas TRAN VOUT_RIPPLE_POS PP V(outp) FROM=2.001 TO=2.002
+.meas TRAN VOUT_RIPPLE_NEG PP V(outn) FROM=2.001 TO=2.002
+
+* Ripple rejection
+.meas TRAN PSRR_POS PARAM 20*log10(VIN_RIPPLE_POS/VOUT_RIPPLE_POS)
+.meas TRAN PSRR_NEG PARAM 20*log10(VIN_RIPPLE_NEG/VOUT_RIPPLE_NEG)
+
+.meas TRAN POS_RIPPLE_UV PARAM VOUT_RIPPLE_POS*1e6
+.meas TRAN NEG_RIPPLE_UV PARAM VOUT_RIPPLE_NEG*1e6
+
+* Actual average headroom
+.meas TRAN POS_HEADROOM PARAM VIN_POS-VOUT_POS
+.meas TRAN NEG_HEADROOM PARAM VOUT_NEG-VIN_NEG
+
+.end
+

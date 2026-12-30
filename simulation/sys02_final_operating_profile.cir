@@ -1,0 +1,130 @@
+* SYS-002H - Final operating profile
+* Ideal rails with calibrated USB power estimation
+
+.step param CaseId list 1 2 3 4 5 6 7 8
+
+.param Mode=if(CaseId>4,1,0)
+
+.param RloadVal=table(CaseId,1,16,2,32,3,80,4,300,5,16,6,32,7,80,8,300)
+
+.param DacScale=table(CaseId,1,0.40,2,0.82,3,1,4,1,5,0.14,6,0.28,7,0.72,8,0.97619)
+
+.param RfValue=if(Mode,1m,4k)
+
+.param Rse=if(Mode,1G,RloadVal)
+.param Rbal=if(Mode,RloadVal,1G)
+
+* Ideal regulated supplies
+VP avcc 0 5
+VN avee 0 -5
+
+* Stereo DAC signal
+VDACL inl 0 SINE(0 {2.1*sqrt(2)*DacScale} 1k)
+VDACR inr 0 SINE(0 {2.1*sqrt(2)*DacScale} 1k)
+
+.subckt AMP_CHANNEL in outplus outminus vcc vee
+
+CIN in hp 4.7u
+RHP hp 0 10k
+RLP hp filtered 470
+CLP filtered 0 2.2n
+
+* Positive amplifier
+RG fb 0 10k
+RF outplus fb {RfValue}
+
+XA1 filtered fb vcc vee outplus AD8397
+
+* Negative amplifier
+RINV outplus inv 10k
+RFB outminus inv 10k
+
+XA2 0 inv vcc vee outminus AD8397
+
+.ends AMP_CHANNEL
+
+XLEFT inl lp ln avcc avee AMP_CHANNEL
+XRIGHT inr rp rn avcc avee AMP_CHANNEL
+
+RLSE lp 0 {Rse}
+RRSE rp 0 {Rse}
+
+RLBAL lp ln {Rbal}
+RRBAL rp rn {Rbal}
+
+BMON audio_out 0 V=if(Mode,V(lp,ln),V(lp))
+BMONR audio_out_r 0 V=if(Mode,V(rp,rn),V(rp))
+
+* USB estimation model calibrated using SYS-002G1
+.param Plo=0.369909546029
+.param Phi=1.11971728989
+
+.param Ilo=0.106311494356
+.param Ihi=0.308943554034
+
+.param Kusb=(Ihi-Ilo)/(Phi-Plo)
+.param Ibase=Ilo-Kusb*Plo
+
+.param Idigital=0.15
+.param Iallowance=0.005
+
+.tran 0 300m 0 2u
+.options plotwinsize=0
+
+* Configuration
+.meas TRAN CASE_ID PARAM CaseId
+.meas TRAN OUTPUT_MODE PARAM Mode
+.meas TRAN HEADPHONE_LOAD PARAM RloadVal
+.meas TRAN DAC_SCALE PARAM DacScale
+
+* Audio output
+.meas TRAN VIN_RMS RMS V(inl) FROM=280m TO=300m
+.meas TRAN VOUT_RMS RMS V(audio_out) FROM=280m TO=300m
+.meas TRAN DC_OFFSET AVG V(audio_out) FROM=280m TO=300m
+
+.meas TRAN VOUT_AC_RMS PARAM sqrt(VOUT_RMS*VOUT_RMS-DC_OFFSET*DC_OFFSET)
+
+.meas TRAN SYSTEM_GAIN PARAM VOUT_AC_RMS/VIN_RMS
+
+.meas TRAN VOUT_MAX MAX V(audio_out) FROM=280m TO=300m
+.meas TRAN VOUT_MIN MIN V(audio_out) FROM=280m TO=300m
+
+.meas TRAN CREST_FACTOR PARAM max(abs(VOUT_MAX-DC_OFFSET),abs(VOUT_MIN-DC_OFFSET))/VOUT_AC_RMS
+
+.meas TRAN P_AUDIO PARAM VOUT_AC_RMS*VOUT_AC_RMS/RloadVal
+
+.meas TRAN VRIGHT_RMS RMS V(audio_out_r) FROM=280m TO=300m
+.meas TRAN DC_RIGHT AVG V(audio_out_r) FROM=280m TO=300m
+
+.meas TRAN P_AUDIO_RIGHT PARAM (VRIGHT_RMS*VRIGHT_RMS-DC_RIGHT*DC_RIGHT)/RloadVal
+
+.meas TRAN P_AUDIO_STEREO PARAM P_AUDIO+P_AUDIO_RIGHT
+
+* Amplifier consumption
+.meas TRAN IAMP_POS AVG (-I(VP)) FROM=280m TO=300m
+.meas TRAN IAMP_NEG AVG I(VN) FROM=280m TO=300m
+
+.meas TRAN IAMP_POS_PEAK MAX abs(I(VP)) FROM=280m TO=300m
+.meas TRAN IAMP_NEG_PEAK MAX abs(I(VN)) FROM=280m TO=300m
+
+.meas TRAN PAMP_POS AVG (-V(avcc)*I(VP)) FROM=280m TO=300m
+.meas TRAN PAMP_NEG AVG (-V(avee)*I(VN)) FROM=280m TO=300m
+
+.meas TRAN PAMP_TOTAL PARAM PAMP_POS+PAMP_NEG
+
+.meas TRAN PAMP_LOSS PARAM PAMP_TOTAL-P_AUDIO_STEREO
+
+* Estimated USB consumption
+.meas TRAN USB_ANALOGUE_EST PARAM Ibase+Kusb*PAMP_TOTAL
+
+.meas TRAN USB_TOTAL_EST PARAM USB_ANALOGUE_EST+Idigital
+
+.meas TRAN USB_WITH_ALLOWANCE PARAM USB_TOTAL_EST+Iallowance
+
+.meas TRAN USB_MARGIN PARAM 0.5-USB_WITH_ALLOWANCE
+
+.meas TRAN DESIGN_MARGIN PARAM 0.45-USB_WITH_ALLOWANCE
+
+.lib "C:\Users\trinh\AppData\Local\LTspice\lib\sub\AD8397.sub"
+
+.end

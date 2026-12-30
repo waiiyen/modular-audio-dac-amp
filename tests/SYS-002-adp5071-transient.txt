@@ -1,0 +1,44 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_adp5071_transient.cir
+Start Time: Wed Dec 30 19:40:35 2026
+Options:plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_adp5071_transient.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio
+
+pos_startup: V(vpos)=5.04 AT 0.00401919027436
+neg_startup: V(vneg)=-5.04 AT 0.00382453006691
+pos_startup_max: MAX(V(vpos))=5.65185117722 FROM 0 TO 0.005
+neg_startup_min: MIN(V(vneg))=-5.54934597015 FROM 0 TO 0.005
+pos_before: AVG(V(vpos))=5.65895561443 FROM 0.0055 TO 0.006
+neg_before: AVG(V(vneg))=-5.5231215157 FROM 0.0055 TO 0.006
+pos_trans_min: MIN(V(vpos))=5.56552743912 FROM 0.006 TO 0.007
+pos_trans_max: MAX(V(vpos))=5.74271631241 FROM 0.006 TO 0.007
+neg_trans_min: MIN(V(vneg))=-5.71063041687 FROM 0.006 TO 0.007
+neg_trans_max: MAX(V(vneg))=-5.22017431259 FROM 0.006 TO 0.007
+pos_undershoot: POS_BEFORE-POS_TRANS_MIN=0.0934281753137
+pos_overshoot: POS_TRANS_MAX-POS_BEFORE=0.0837606979773
+neg_undershoot: NEG_TRANS_MAX-NEG_BEFORE=0.302947203111
+neg_overshoot: NEG_BEFORE-NEG_TRANS_MIN=0.187508901168
+pos_headroom: POS_TRANS_MIN-5=0.565527439117
+neg_headroom: -NEG_TRANS_MAX-5=0.220174312592
+pos_recovered: AVG(V(vpos))=5.66048046791 FROM 0.0075 TO 0.008
+neg_recovered: AVG(V(vneg))=-5.52818569194 FROM 0.0075 TO 0.008
+pos_recovery_error: abs(POS_RECOVERED-POS_BEFORE)=0.00152485347854
+neg_recovery_error: abs(NEG_RECOVERED-NEG_BEFORE)=0.00506417623821
+il1_peak: MAX(abs(I(L1)))=0.441195994616 FROM 0.006 TO 0.007
+il2_peak: MAX(abs(I(L2)))=0.781622409821 FROM 0.006 TO 0.007
+iin_startup_peak: MAX(abs(I(VUSB)))=3.8001434803 FROM 0 TO 0.005
+iin_transient_peak: MAX(abs(I(VUSB)))=6.55139732361 FROM 0.006 TO 0.007
+iin_transient_avg: AVG(-I(VUSB))=0.689419711474 FROM 0.006 TO 0.00651
+
+Total elapsed time: 147.470 seconds.

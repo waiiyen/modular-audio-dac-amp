@@ -1,0 +1,28 @@
+Reference,Quantity,Component,Value,Status
+U5,1,Dual rail converter,ADP5071,Simulation selected
+U6,1,Positive LDO,LT3045,Simulation selected
+U7,1,Negative LDO,LT3094,Simulation selected
+PWR-L1,1,Positive converter inductor,4.7uH,Rating pending
+PWR-L2,1,Negative converter inductor,6.8uH,Rating pending
+PWR-D1-D2,2,Schottky diode,MBRS140,Candidate
+PWR-C1,1,Positive converter output capacitor,10uF,Simulation selected
+PWR-C3,1,Negative converter output capacitor,22uF,Simulation selected
+PWR-R1,1,Positive feedback resistor,600k,Target value
+PWR-R2,1,Positive feedback resistor,100k,Simulation selected
+PWR-R4,1,Negative feedback resistor,850k,Target value
+PWR-R5,1,Negative feedback resistor,100k,Simulation selected
+PWR-C2-C5,2,Compensation capacitor,47nF,Compensation review pending
+PWR-R3,1,Positive compensation resistor,5.6k,Compensation review pending
+PWR-R6,1,Negative compensation resistor,6.8k,Compensation review pending
+PWR-R7,1,Soft start resistor,268k,Simulation selected
+PWR-C4-C6,2,Converter reference and regulator capacitor,1uF,Simulation selected
+LDO-CIN,2,LDO input capacitor,10uF,Simulation selected
+LDO-COUT,2,LDO output capacitor,10uF,Simulation selected
+LDO-RSET,2,LDO output setting resistor,50k,Simulation selected
+LDO-CSET,2,LDO SET capacitor,4.7uF,Hardware target
+LDO-RILIMP,1,Positive current limit resistor,300R,Hardware validation pending
+LDO-RILIMN,1,Negative current limit resistor,7.5k,Hardware validation pending
+LDO-RPGTOP,2,Power good upper feedback resistor,700k,Simulation selected
+LDO-RPGBOT,2,Power good lower feedback resistor,50k,Simulation selected
+LDO-RPGP,1,Positive power good pull-up resistor,200k,Simulation selected
+LDO-RPGN,1,Negative power good pull-up resistor,100k,Simulation selected

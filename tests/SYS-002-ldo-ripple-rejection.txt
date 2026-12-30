@@ -1,0 +1,286 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_ripple_rejection.cir
+Start Time: Wed Dec 30 20:12:00 2026
+Options:plotwinsize=0 reltol=1e-5 vntol=1e-8 abstol=1e-11
+
+.step testcase=1 ftest=100000
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+abstol = 1e-11
+reltol = 1e-05
+volttol = 1e-08
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Pseudo transient terminated at 100.296 s, solution accepted ready or not!
+
+.step testcase=2 ftest=100000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+
+.step testcase=3 ftest=100000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+
+.step testcase=4 ftest=100000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+
+.step testcase=1 ftest=1000000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+
+.step testcase=2 ftest=1000000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+
+.step testcase=3 ftest=1000000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+
+.step testcase=4 ftest=1000000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_ripple_rejection.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub
+
+
+Measurement: test_freq
+  step	Ftest
+     1	100000
+     2	100000
+     3	100000
+     4	100000
+     5	1000000
+     6	1000000
+     7	1000000
+     8	1000000
+
+Measurement: load_resistance
+  step	Rload
+     1	44.642857
+     2	18.518519
+     3	44.642857
+     4	18.518519
+     5	44.642857
+     6	18.518519
+     7	44.642857
+     8	18.518519
+
+Measurement: vout_pos
+  step	AVG(V(outp))	FROM	TO
+     1	5.00000158767	0.0008	0.001
+     2	4.99999878769	0.0008	0.001
+     3	5.00000107737	0.0008	0.001
+     4	4.99999828219	0.0008	0.001
+     5	5.00000157374	0.0008	0.001
+     6	4.99999877003	0.0008	0.001
+     7	5.0000010112	0.0008	0.001
+     8	4.99999826471	0.0008	0.001
+
+Measurement: vout_neg
+  step	AVG(V(outn))	FROM	TO
+     1	-4.9988114113	0.0008	0.001
+     2	-4.99876008663	0.0008	0.001
+     3	-4.99868340818	0.0008	0.001
+     4	-4.99648167383	0.0008	0.001
+     5	-4.99881135919	0.0008	0.001
+     6	-4.9987601273	0.0008	0.001
+     7	-4.99868461421	0.0008	0.001
+     8	-4.99700515697	0.0008	0.001
+
+Measurement: pos_error
+  step	100*abs(VOUT_POS-5)/5
+     1	3.17534842864e-05
+     2	2.42462707156e-05
+     3	2.15473645682e-05
+     4	3.43561530336e-05
+     5	3.14747983765e-05
+     6	2.45993530434e-05
+     7	2.02240182468e-05
+     8	3.47058541017e-05
+
+Measurement: neg_error
+  step	100*abs(VOUT_NEG+5)/5
+     1	0.0237717740845
+     2	0.0247982673774
+     3	0.0263318363565
+     4	0.0703665234987
+     5	0.0237728162574
+     6	0.0247974539568
+     7	0.0263077157284
+     8	0.0598968606186
+
+Measurement: vin_ripple_pos
+  step	PP(V(vinp))	FROM	TO
+     1	0.00999975204468	0.0008	0.001
+     2	0.00999975204468	0.0008	0.001
+     3	0.00999975204468	0.0008	0.001
+     4	0.00999975204468	0.0008	0.001
+     5	0.00998401641846	0.0008	0.001
+     6	0.00998401641846	0.0008	0.001
+     7	0.00998735427856	0.0008	0.001
+     8	0.00998735427856	0.0008	0.001
+
+Measurement: vin_ripple_neg
+  step	PP(V(vinn))	FROM	TO
+     1	0.0100002288818	0.0008	0.001
+     2	0.0100002288818	0.0008	0.001
+     3	0.0100002288818	0.0008	0.001
+     4	0.0100002288818	0.0008	0.001
+     5	0.00998401641846	0.0008	0.001
+     6	0.00998401641846	0.0008	0.001
+     7	0.00998783111572	0.0008	0.001
+     8	0.00998783111572	0.0008	0.001
+
+Measurement: vout_ripple_pos
+  step	PP(V(outp))	FROM	TO
+     1	4.76837158203e-07	0.0008	0.001
+     2	4.76837158203e-07	0.0008	0.001
+     3	4.76837158203e-07	0.0008	0.001
+     4	4.76837158203e-07	0.0008	0.001
+     5	2.38418579102e-06	0.0008	0.001
+     6	2.38418579102e-06	0.0008	0.001
+     7	2.86102294922e-06	0.0008	0.001
+     8	2.38418579102e-06	0.0008	0.001
+
+Measurement: vout_ripple_neg
+  step	PP(V(outn))	FROM	TO
+     1	1.43051147461e-06	0.0008	0.001
+     2	2.38418579102e-06	0.0008	0.001
+     3	0.00415182113647	0.0008	0.001
+     4	0.00696182250977	0.0008	0.001
+     5	9.53674316406e-07	0.0008	0.001
+     6	1.90734863281e-06	0.0008	0.001
+     7	0.00049352645874	0.0008	0.001
+     8	0.00120449066162	0.0008	0.001
+
+Measurement: psrr_pos
+  step	20*log10(VIN_RIPPLE_POS/VOUT_RIPPLE_POS)
+     1	86.4323828049
+     2	86.4323828049
+     3	86.4323828049
+     4	86.4323828049
+     5	72.4393038227
+     6	72.4393038227
+     7	70.8585822863
+     8	72.4422072072
+
+Measurement: psrr_neg
+  step	20*log10(VIN_RIPPLE_NEG/VOUT_RIPPLE_NEG)
+     1	76.8903718864
+     2	72.4533968941
+     3	7.63542609164
+     4	3.14573986514
+     5	80.3981039961
+     6	74.3775040828
+     7	26.1232149881
+     8	18.3733550596
+
+Measurement: pos_ripple_uv
+  step	VOUT_RIPPLE_POS*1e6
+     1	0.476837158203
+     2	0.476837158203
+     3	0.476837158203
+     4	0.476837158203
+     5	2.38418579102
+     6	2.38418579102
+     7	2.86102294922
+     8	2.38418579102
+
+Measurement: neg_ripple_uv
+  step	VOUT_RIPPLE_NEG*1e6
+     1	1.43051147461
+     2	2.38418579102
+     3	4151.82113647
+     4	6961.82250977
+     5	0.953674316406
+     6	1.90734863281
+     7	493.52645874
+     8	1204.49066162
+
+Warning: .meas vout_pos: TO is past the end of the saved data in 8 of 8 steps, first in step 1 (TO=0.001, end 0.000999879008225); those results only cover data up to the end of each step.
+Warning: .meas vout_neg: TO is past the end of the saved data in 8 of 8 steps, first in step 1 (TO=0.001, end 0.000999879008225); those results only cover data up to the end of each step.
+Warning: .meas vin_ripple_pos: TO is past the end of the saved data in 8 of 8 steps, first in step 1 (TO=0.001, end 0.000999879008225); those results only cover data up to the end of each step.
+Warning: .meas vin_ripple_neg: TO is past the end of the saved data in 8 of 8 steps, first in step 1 (TO=0.001, end 0.000999879008225); those results only cover data up to the end of each step.
+Warning: .meas vout_ripple_pos: TO is past the end of the saved data in 8 of 8 steps, first in step 1 (TO=0.001, end 0.000999879008225); those results only cover data up to the end of each step.
+Warning: .meas vout_ripple_neg: TO is past the end of the saved data in 8 of 8 steps, first in step 1 (TO=0.001, end 0.000999879008225); those results only cover data up to the end of each step.
+
+Total elapsed time: 38.032 seconds.

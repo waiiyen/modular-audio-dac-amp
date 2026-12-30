@@ -1,0 +1,43 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_adp5071_dual_rail.cir
+Start Time: Wed Dec 30 13:56:53 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_adp5071_dual_rail.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\ADP5071.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\cmp\standard.dio
+
+vpos_avg: AVG(V(vpos))=5.65960262339 FROM 0.008 TO 0.01
+vneg_avg: AVG(V(vneg))=-5.5227801765 FROM 0.008 TO 0.01
+vpos_min: MIN(V(vpos))=5.65802335739 FROM 0.008 TO 0.01
+vpos_max: MAX(V(vpos))=5.66040611267 FROM 0.008 TO 0.01
+vneg_min: MIN(V(vneg))=-5.52503967285 FROM 0.008 TO 0.01
+vneg_max: MAX(V(vneg))=-5.51958179474 FROM 0.008 TO 0.01
+vpos_ripple: PP(V(vpos))=0.00238275527954 FROM 0.008 TO 0.01
+vneg_ripple: PP(V(vneg))=0.00545787811279 FROM 0.008 TO 0.01
+pos_error: 100*abs(VPOS_AVG-5.6)/5.6=1.06433256062
+neg_error: 100*abs(VNEG_AVG+5.6)/5.6=1.3789254196
+vpos_early: AVG(V(vpos))=5.65957443486 FROM 0.006 TO 0.008
+vneg_early: AVG(V(vneg))=-5.52276795375 FROM 0.006 TO 0.008
+iin_avg: AVG(-I(VUSB))=0.272328824881 FROM 0.008 TO 0.01
+ipos_avg: AVG(V(vpos)/{Rpos})=0.113192052468 FROM 0.008 TO 0.01
+ineg_avg: AVG(-V(vneg)/{Rneg})=0.11045560353 FROM 0.008 TO 0.01
+il1_peak: MAX(abs(I(L1)))=0.209988355637 FROM 0.008 TO 0.01
+il2_peak: MAX(abs(I(L2)))=0.408217906952 FROM 0.008 TO 0.01
+p_in: AVG(-V(vin)*I(VUSB))=1.36164412441 FROM 0.008 TO 0.01
+p_pos: AVG(V(vpos)*V(vpos)/{Rpos})=0.640622045614 FROM 0.008 TO 0.01
+p_neg: AVG(V(vneg)*V(vneg)/{Rneg})=0.61002206681 FROM 0.008 TO 0.01
+p_out: P_POS+P_NEG=1.25064411242
+p_loss: P_IN-P_OUT=0.111000011983
+efficiency: 100*P_OUT/P_IN=91.8480893801
+usb_total_est: IIN_AVG+0.15=0.422328824881
+usb_margin: 0.5-USB_TOTAL_EST=0.0776711751188
+
+Total elapsed time: 119.033 seconds.

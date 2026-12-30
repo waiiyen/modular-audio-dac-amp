@@ -1,0 +1,123 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_ripple_validation_v2.cir
+Start Time: Wed Dec 30 20:19:45 2026
+Options:plotwinsize=0 numdgt=15
+
+.step testcase=2
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step testcase=4
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_ripple_validation_v2.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub
+
+
+Measurement: pos_before
+  step	AVG(V(outp))	FROM	TO
+     1	4.9998907477	1.999	2
+     2	4.99989021315	1.999	2
+
+Measurement: neg_before
+  step	AVG(V(outn))	FROM	TO
+     1	-4.99865776288	1.999	2
+     2	-4.99700258224	1.999	2
+
+Measurement: pos_baseline_pp
+  step	PP(V(outp))	FROM	TO
+     1	4.5460075615e-07	1.999	2
+     2	4.55091929474e-07	1.999	2
+
+Measurement: neg_baseline_pp
+  step	PP(V(outn))	FROM	TO
+     1	4.36031077911e-07	1.999	2
+     2	1.07382049919e-08	1.999	2
+
+Measurement: vin_pos
+  step	AVG(V(vinp))	FROM	TO
+     1	5.65959999809	2.001	2.002
+     2	5.56549999809	2.001	2.002
+
+Measurement: vin_neg
+  step	AVG(V(vinn))	FROM	TO
+     1	-5.52280000191	2.001	2.002
+     2	-5.22020000191	2.001	2.002
+
+Measurement: vout_pos
+  step	AVG(V(outp))	FROM	TO
+     1	4.99989165227	2.001	2.002
+     2	4.99989111825	2.001	2.002
+
+Measurement: vout_neg
+  step	AVG(V(outn))	FROM	TO
+     1	-4.99865863044	2.001	2.002
+     2	-4.99644859634	2.001	2.002
+
+Measurement: pos_error
+  step	100*abs(VOUT_POS-5)/5
+     1	0.00216695450728
+     2	0.00217763507635
+
+Measurement: neg_error
+  step	100*abs(VOUT_NEG+5)/5
+     1	0.0268273912929
+     2	0.0710280732626
+
+Measurement: vin_ripple_pos
+  step	PP(V(vinp))	FROM	TO
+     1	0.00999994708084	2.001	2.002
+     2	0.00999994708084	2.001	2.002
+
+Measurement: vin_ripple_neg
+  step	PP(V(vinn))	FROM	TO
+     1	0.00999994708084	2.001	2.002
+     2	0.00999994708084	2.001	2.002
+
+Measurement: vout_ripple_pos
+  step	PP(V(outp))	FROM	TO
+     1	1.10339273363e-06	2.001	2.002
+     2	1.13170587746e-06	2.001	2.002
+
+Measurement: vout_ripple_neg
+  step	PP(V(outn))	FROM	TO
+     1	2.94578933957e-06	2.001	2.002
+     2	0.00691697750442	2.001	2.002
+
+Measurement: psrr_pos
+  step	20*log10(VIN_RIPPLE_POS/VOUT_RIPPLE_POS)
+     1	79.145351643
+     2	78.9252826073
+
+Measurement: psrr_neg
+  step	20*log10(VIN_RIPPLE_NEG/VOUT_RIPPLE_NEG)
+     1	70.6159203112
+     2	3.20162676974
+
+Measurement: pos_ripple_uv
+  step	VOUT_RIPPLE_POS*1e6
+     1	1.10339273363
+     2	1.13170587746
+
+Measurement: neg_ripple_uv
+  step	VOUT_RIPPLE_NEG*1e6
+     1	2.94578933957
+     2	6916.97750442
+
+Measurement: pos_headroom
+  step	VIN_POS-VOUT_POS
+     1	0.659708345816
+     2	0.565608879844
+
+Measurement: neg_headroom
+  step	VOUT_NEG-VIN_NEG
+     1	0.524141371474
+     2	0.223751405573
+
+Total elapsed time: 0.411 seconds.

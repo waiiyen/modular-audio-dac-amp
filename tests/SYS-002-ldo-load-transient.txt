@@ -1,0 +1,138 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_load_transient.cir
+Start Time: Wed Dec 30 20:22:13 2026
+Options:plotwinsize=0 numdgt=15
+
+.step sag=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step sag=1
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\sys02_ldo_load_transient.cir
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3045.sub
+C:\Users\trinh\AppData\Local\LTspice\lib\sub\LT3094.sub
+
+
+Measurement: sag_mode
+  step	Sag
+     1	0
+     2	1
+
+Measurement: pos_before
+  step	AVG(V(outp))	FROM	TO
+     1	4.9998956482	1.999	2
+     2	4.9998956482	1.999	2
+
+Measurement: neg_before
+  step	AVG(V(outn))	FROM	TO
+     1	-4.99874808005	1.999	2
+     2	-4.99874808005	1.999	2
+
+Measurement: vin_pos_min
+  step	MIN(V(vinp))	FROM	TO
+     1	5.6596	2	2.001
+     2	5.5655	2	2.001
+
+Measurement: vin_neg_max
+  step	MAX(V(vinn))	FROM	TO
+     1	-5.5228	2	2.001
+     2	-5.2202	2	2.001
+
+Measurement: pos_min
+  step	MIN(V(outp))	FROM	TO
+     1	4.99902755558	2	2.001
+     2	4.99902610734	2	2.001
+
+Measurement: pos_max
+  step	MAX(V(outp))	FROM	TO
+     1	5.00137464391	2	2.001
+     2	5.00076052663	2	2.001
+
+Measurement: neg_min
+  step	MIN(V(outn))	FROM	TO
+     1	-5.00162629845	2	2.001
+     2	-5.01949974968	2	2.001
+
+Measurement: neg_max
+  step	MAX(V(outn))	FROM	TO
+     1	-4.99613129612	2	2.001
+     2	-4.98553103376	2	2.001
+
+Measurement: pos_undershoot
+  step	POS_BEFORE-POS_MIN
+     1	0.000868092617845
+     2	0.000869540851796
+
+Measurement: neg_undershoot
+  step	NEG_MAX-NEG_BEFORE
+     1	0.00261678393685
+     2	0.0132170462927
+
+Measurement: pos_overshoot
+  step	POS_MAX-POS_BEFORE
+     1	0.00147899571589
+     2	0.000864878437651
+
+Measurement: neg_overshoot
+  step	NEG_BEFORE-NEG_MIN
+     1	0.00287821839759
+     2	0.020751669628
+
+Measurement: pos_headroom_min
+  step	MIN(V(vinp,outp))	FROM	TO
+     1	0.658225356089	2	2.001
+     2	0.565607614771	2	2.001
+
+Measurement: neg_headroom_min
+  step	MIN(V(outn,vinn))	FROM	TO
+     1	0.521173701548	2	2.001
+     2	0.223220288796	2	2.001
+
+Measurement: pos_recovered
+  step	AVG(V(outp))	FROM	TO
+     1	4.99989700034	2.002	2.003
+     2	4.99989699163	2.002	2.003
+
+Measurement: neg_recovered
+  step	AVG(V(outn))	FROM	TO
+     1	-4.99875062914	2.002	2.003
+     2	-4.99875008741	2.002	2.003
+
+Measurement: pos_recovery_error
+  step	abs(POS_RECOVERED-POS_BEFORE)
+     1	1.35214334218e-06
+     2	1.34343600511e-06
+
+Measurement: neg_recovery_error
+  step	abs(NEG_RECOVERED-NEG_BEFORE)
+     1	2.54908745845e-06
+     2	2.00735839062e-06
+
+Measurement: iin_pos_peak
+  step	MAX(abs(I(VP)))	FROM	TO
+     1	0.282206911352	2	2.001
+     2	0.470086003311	2	2.001
+
+Measurement: iin_neg_peak
+  step	MAX(abs(I(VN)))	FROM	TO
+     1	0.289646069598	2	2.001
+     2	1.02923776995	2	2.001
+
+Measurement: iin_pos_avg
+  step	AVG(-I(VP))	FROM	TO
+     1	0.276271805239	2	2.00051
+     2	0.276373647345	2	2.00051
+
+Measurement: iin_neg_avg
+  step	AVG(I(VN))	FROM	TO
+     1	0.274023997024	2	2.00051
+     2	0.316301606325	2	2.00051
+
+Total elapsed time: 0.348 seconds.
