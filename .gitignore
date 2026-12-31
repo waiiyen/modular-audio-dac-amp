@@ -33,3 +33,7 @@ simulation/*.db
 
 # Generated LTspice netlists
 simulation/*.net
+hardware/kicad/**/.history/
+hardware/kicad/**/*.bak
+hardware/kicad/**/*.kicad_prl
+hardware/kicad/**/*.lck
