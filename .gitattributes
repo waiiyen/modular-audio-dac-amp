@@ -1,0 +1,16 @@
+# LTspice simulation files
+simulation/*.asc linguist-language=Text linguist-detectable=false
+simulation/*.cir linguist-language=Text linguist-detectable=false
+simulation/*.net linguist-language=Text linguist-detectable=false
+
+# KiCad schematic and symbol files
+*.kicad_sch linguist-language=KiCad-Schematic linguist-detectable=true
+*.kicad_sym linguist-language=KiCad-Schematic linguist-detectable=true
+
+# KiCad PCB and footprint files
+*.kicad_pcb linguist-language=KiCad-Layout linguist-detectable=true
+*.kicad_mod linguist-language=KiCad-Layout linguist-detectable=true
+
+# Documentation and measurement logs
+docs/** linguist-documentation=true
+tests/** linguist-detectable=false
