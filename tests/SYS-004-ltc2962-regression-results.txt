@@ -1,0 +1,278 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-ltc2962-regression.net
+Start Time: Sat Jan  2 12:21:45 2027
+
+.step fault=1 corner=-1 td=1e-06
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=-1 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=-1 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=-1 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=0 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=0 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=0 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=0 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=1 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=1 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=1 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=1 td=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=-1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=-1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=-1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=-1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=0 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=0 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=0 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=0 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=1 td=4e-05
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=-1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=-1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=-1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=-1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=0 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=0 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=0 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=0 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=1 td=0.0001
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-ltc2962-regression.net
+
+
+Measurement: reset_detected
+  step	MAX(V(ASSERT))	FROM	TO
+     1	1	0.005	0.01
+     2	1	0.005	0.01
+     3	1	0.005	0.01
+     4	1	0.005	0.01
+     5	1	0.005	0.01
+     6	1	0.005	0.01
+     7	1	0.005	0.01
+     8	1	0.005	0.01
+     9	1	0.005	0.01
+    10	1	0.005	0.01
+    11	1	0.005	0.01
+    12	1	0.005	0.01
+    13	1	0.005	0.01
+    14	1	0.005	0.01
+    15	1	0.005	0.01
+    16	1	0.005	0.01
+    17	1	0.005	0.01
+    18	1	0.005	0.01
+    19	1	0.005	0.01
+    20	1	0.005	0.01
+    21	1	0.005	0.01
+    22	1	0.005	0.01
+    23	1	0.005	0.01
+    24	1	0.005	0.01
+    25	1	0.005	0.01
+    26	1	0.005	0.01
+    27	1	0.005	0.01
+    28	1	0.005	0.01
+    29	1	0.005	0.01
+    30	1	0.005	0.01
+    31	1	0.005	0.01
+    32	1	0.005	0.01
+    33	1	0.005	0.01
+    34	1	0.005	0.01
+    35	1	0.005	0.01
+    36	1	0.005	0.01
+
+Measurement: rail_unsafe_us
+  step	INTEG(1e6*V(UNSAFE))	FROM	TO
+     1	4699.69362973	0.005	0.01
+     2	0	0.005	0.01
+     3	0	0.005	0.01
+     4	100	0.005	0.01
+     5	4699.69362973	0.005	0.01
+     6	0	0.005	0.01
+     7	0	0.005	0.01
+     8	100	0.005	0.01
+     9	4699.69362973	0.005	0.01
+    10	0	0.005	0.01
+    11	0	0.005	0.01
+    12	100	0.005	0.01
+    13	4700.46975431	0.005	0.01
+    14	0	0.005	0.01
+    15	0	0.005	0.01
+    16	100	0.005	0.01
+    17	4700.46975431	0.005	0.01
+    18	0	0.005	0.01
+    19	0	0.005	0.01
+    20	100	0.005	0.01
+    21	4700.46975431	0.005	0.01
+    22	0	0.005	0.01
+    23	0	0.005	0.01
+    24	100	0.005	0.01
+    25	4700.46692053	0.005	0.01
+    26	0	0.005	0.01
+    27	0	0.005	0.01
+    28	100	0.005	0.01
+    29	4700.46692053	0.005	0.01
+    30	0	0.005	0.01
+    31	0	0.005	0.01
+    32	100	0.005	0.01
+    33	4700.46692053	0.005	0.01
+    34	0	0.005	0.01
+    35	0	0.005	0.01
+    36	100	0.005	0.01
+
+Measurement: active_exposure_us
+  step	INTEG(1e6*V(EXPOSE))	FROM	TO
+     1	0	0.005	0.01
+     2	0	0.005	0.01
+     3	0	0.005	0.01
+     4	0	0.005	0.01
+     5	0	0.005	0.01
+     6	0	0.005	0.01
+     7	0	0.005	0.01
+     8	0	0.005	0.01
+     9	0	0.005	0.01
+    10	0	0.005	0.01
+    11	0	0.005	0.01
+    12	0	0.005	0.01
+    13	0	0.005	0.01
+    14	0	0.005	0.01
+    15	0	0.005	0.01
+    16	23	0.005	0.01
+    17	0	0.005	0.01
+    18	0	0.005	0.01
+    19	0	0.005	0.01
+    20	21	0.005	0.01
+    21	0	0.005	0.01
+    22	0	0.005	0.01
+    23	0	0.005	0.01
+    24	18	0.005	0.01
+    25	0	0.005	0.01
+    26	0	0.005	0.01
+    27	0	0.005	0.01
+    28	83	0.005	0.01
+    29	0	0.005	0.01
+    30	0	0.005	0.01
+    31	0	0.005	0.01
+    32	81	0.005	0.01
+    33	0	0.005	0.01
+    34	0	0.005	0.01
+    35	0	0.005	0.01
+    36	78	0.005	0.01
+
+Measurement: unknown_exposure_us
+  step	INTEG(1e6*V(UNKNOWN))	FROM	TO
+     1	0	0.005	0.01
+     2	0	0.005	0.01
+     3	0	0.005	0.01
+     4	0	0.005	0.01
+     5	0	0.005	0.01
+     6	0	0.005	0.01
+     7	0	0.005	0.01
+     8	0	0.005	0.01
+     9	0	0.005	0.01
+    10	0	0.005	0.01
+    11	0	0.005	0.01
+    12	0	0.005	0.01
+    13	0	0.005	0.01
+    14	0	0.005	0.01
+    15	0	0.005	0.01
+    16	0	0.005	0.01
+    17	0	0.005	0.01
+    18	0	0.005	0.01
+    19	0	0.005	0.01
+    20	0	0.005	0.01
+    21	0	0.005	0.01
+    22	0	0.005	0.01
+    23	0	0.005	0.01
+    24	0	0.005	0.01
+    25	0	0.005	0.01
+    26	0	0.005	0.01
+    27	0	0.005	0.01
+    28	0	0.005	0.01
+    29	0	0.005	0.01
+    30	0	0.005	0.01
+    31	0	0.005	0.01
+    32	0	0.005	0.01
+    33	0	0.005	0.01
+    34	0	0.005	0.01
+    35	0	0.005	0.01
+    36	0	0.005	0.01
+
+Total elapsed time: 2.600 seconds.

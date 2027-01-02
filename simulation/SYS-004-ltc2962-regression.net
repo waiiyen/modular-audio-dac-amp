@@ -1,0 +1,43 @@
+* SYS-004 - LTC2962 behavioural regression
+* Independent rail fault and reset latency screening
+
+.param TH18=1.692+corner*0.009
+.param TH33=if(corner<0,3.087,if(corner>0,3.119,3.102))
+.param TH09=if(corner<0,0.860833,if(corner>0,0.871176,0.866))
+.param THUSB=3.99+corner*0.03
+
+VUSB USB 0 PWL(0 5 5m 5 8m {if(fault==4,0,5)})
+V18 V18 0 PWL(0 1.8 5m 1.8 5.5m {if(fault==1,1.5,if(fault==4,0,1.8))})
+V33 V33 0 PWL(0 3.3 5m 3.3 8m {if(fault==2,2.7,if(fault==4,0,3.3))})
+V09 V09 0 PWL(0 0.9 5m 0.9 8m {if(fault==3,0.8,if(fault==4,0,0.9))})
+
+* Four-channel undervoltage logic
+BRAW RAW 0 V=if(V(V18)<TH18,1,if(V(V33)<TH33,1,if(V(V09)<TH09,1,if(V(USB)<THUSB,1,0))))
+
+* Illustrative detection delay
+RDELAY RAW DELAYED 1k
+CDELAY DELAYED 0 {TD/(1000*ln(2))}
+
+BASSERT ASSERT 0 V=if(V(DELAYED)>0.5,1,0)
+
+* Supervisor operating supply range
+BVALID VALID 0 V=if(V(USB)>2.25,1,0)
+
+* Conservative rail screening
+BUNSAFE UNSAFE 0 V=if(V(V18)<1.62,if(V(V33)>1.98,if(V(V09)>0.855,1,0),0),0)
+
+BEXPOSE EXPOSE 0 V=V(UNSAFE)*(1-V(ASSERT))*V(VALID)
+BUNKNOWN UNKNOWN 0 V=V(UNSAFE)*(1-V(VALID))
+
+.step param fault list 1 2 3 4
+.step param corner list -1 0 1
+.step param TD list 1u 40u 100u
+
+.tran 0 10.1m 0 1u
+
+.meas TRAN reset_detected MAX V(ASSERT) FROM 5m TO 10m
+.meas TRAN rail_unsafe_us INTEG (1e6*V(UNSAFE)) FROM 5m TO 10m
+.meas TRAN active_exposure_us INTEG (1e6*V(EXPOSE)) FROM 5m TO 10m
+.meas TRAN unknown_exposure_us INTEG (1e6*V(UNKNOWN)) FROM 5m TO 10m
+
+.end

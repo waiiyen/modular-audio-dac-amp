@@ -1,0 +1,29 @@
+SYS-004 SUPERVISOR WORST-CASE ANALYSIS
+
+TPS3808G01 threshold tolerance: +/-2%
+Maximum hysteresis: 3%
+SENSE leakage: +/-25nA
+Buck feedback tolerance: +/-1%
+Conservative FB leakage: +/-100nA
+
+
+Candidate     TripMin_V TripMax_V ReleaseMax_V BuckMin_V AssertMargin_mV ReleaseMargin_mV Status
+---------     --------- --------- ------------ --------- --------------- ---------------- ------
+U17 Original   1.618447  1.752847     1.805193  1.724403          -1.553          -80.789 FAIL  
+U17 31.6k/10k  1.647809    1.7219     1.773533  1.724403          27.809           -49.13 FAIL  
+U17 31k/10k    1.624057   1.69705     1.747938  1.724403           4.057          -23.534 FAIL  
+U17 30.9k/10k  1.620099  1.692908     1.743672  1.724403           0.099          -19.268 FAIL  
+U16 Original   0.833719  0.892187     0.918867   0.87588         -21.281          -42.986 FAIL  
+U16 11.3k/10k  0.844219   0.88112     0.907545   0.87588         -10.781          -31.665 FAIL  
+U16 11.5k/10k  0.852136  0.889404     0.916077   0.87588          -2.864          -40.197 FAIL  
+U16 11.8k/10k  0.864012  0.901829     0.928875   0.87588           9.012          -52.995 FAIL  
+
+
+
+
+Candidates tested: 8
+Passed: 0
+Failed: 8
+
+PASS requires positive assertion and release margins.
+Static worst-case analysis only.

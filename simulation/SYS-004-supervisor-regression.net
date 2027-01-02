@@ -1,0 +1,44 @@
+* SYS-004 - Dual supervisor regression
+* Behavioural model - pre-powered rails
+
+.param VTH18=0.405*(1+0.02*corner)*(1+3.16*(1+0.01*corner)/(1-0.01*corner))
+.param VTH09=0.405*(1+0.02*corner)*(1+1.13*(1+0.01*corner)/(1-0.01*corner))
+
+V18 V18 0 PWL(0 1.8 5m 1.8 5.5m {if(fault==1,1.5,if(fault==4,0,1.8))})
+V33 V33 0 PWL(0 3.3 5m 3.3 8m {if(fault==2,2.7,if(fault==4,0,3.3))})
+V09 V09 0 PWL(0 0.9 5m 0.9 8m {if(fault==3,0.8,if(fault==4,0,0.9))})
+
+* Simplified 3.3V power-good threshold
+BPG PG33 0 V=if(V(V33)>2.97,1,0)
+
+* Original U16 supervisor
+BOLD OLD_ASSERT 0 V=if(V(V09)<VTH09,1,if(V(PG33)<0.5,1,0))
+
+* Additional U17 supervisor
+BU17 U17_ASSERT 0 V=if(V(V18)<VTH18,1,0)
+
+* Combined open-drain reset logic
+BNEW NEW_ASSERT 0 V=max(V(OLD_ASSERT),V(U17_ASSERT))
+
+* Conservative rail-condition screening
+BUNSAFE UNSAFE 0 V=if(V(V18)<1.62,if(V(V33)>1.98,if(V(V09)>0.855,1,0),0),0)
+
+* Unsafe condition while reset is not asserted
+BEXPOLD EXPOLD 0 V=V(UNSAFE)*(1-V(OLD_ASSERT))
+BEXPNEW EXPNEW 0 V=V(UNSAFE)*(1-V(NEW_ASSERT))
+
+.step param fault list 1 2 3 4
+.step param corner list -1 0 1
+
+.tran 0 10.1m 0 1u
+
+.meas TRAN old_reset MAX V(OLD_ASSERT) FROM 5m TO 10m
+.meas TRAN new_reset MAX V(NEW_ASSERT) FROM 5m TO 10m
+.meas TRAN rail_unsafe_us INTEG (1e6*V(UNSAFE)) FROM 5m TO 10m
+.meas TRAN old_exposure_us INTEG (1e6*V(EXPOLD)) FROM 5m TO 10m
+.meas TRAN new_exposure_us INTEG (1e6*V(EXPNEW)) FROM 5m TO 10m
+
+.meas TRAN trip_18 PARAM VTH18
+.meas TRAN trip_09 PARAM VTH09
+
+.end

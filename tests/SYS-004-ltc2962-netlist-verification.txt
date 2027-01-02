@@ -1,0 +1,23 @@
+
+Pin Name   Net                 
+--- ----   ---                 
+  1 RDIS_1 /USB_5V             
+  2 MR_2   /USB_5V             
+  3 DVCC_3 GND                 
+  4 VCC_4  /USB_5V             
+  5 RST_5  /XMOS_RST_N         
+  6 GND_6  GND                 
+  7 RT_7   Net-(U18-RT)        
+  8 PG4_8  Net-(U18-PG3)       
+  9 PG3_9  Net-(U18-PG3)       
+ 10 PG2_10 Net-(U18-PG2)       
+ 11 PG1_11 Net-(U18-PG1)       
+ 12 REF_12 Net-(U18-PG3)       
+ 13 V4_13  /Power Supply/SUP_V4
+ 14 V3_14  /Power Supply/SUP_V3
+ 15 V2_15  /3V3_DIG            
+ 16 V1_16  /1V8_DIG            
+ 17 EP_17  GND                 
+
+
+

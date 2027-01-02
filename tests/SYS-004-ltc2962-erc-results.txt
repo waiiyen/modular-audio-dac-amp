@@ -1,0 +1,37 @@
+ERC report (2027-01-02T12:26:02, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /USB Input/
+
+***** Sheet /USB Audio Interface/
+
+***** Sheet /DAC/
+
+***** Sheet /Power Supply/
+
+***** Sheet /Analogue Filter/
+
+***** Sheet /Headphone Amplifier/
+[ground_pin_not_ground]: Pin VSS not connected to ground net
+    ; warning
+    @(224.79 mm, 130.81 mm): Symbol U6 Pin 8 [VSS, Power input, Line]
+
+***** Sheet /Output Connectors/
+[multiple_net_names]: Both GND and  are attached to the same items; GND will be used in the netlist
+    ; warning
+    @(156.21 mm, 81.28 mm): Symbol #PWR047 Pin 1 [Power input, Line]
+    @(223.52 mm, 62.23 mm): Label ''
+[same_local_global_label]: Local and global labels have same name
+    ; warning
+    @(227.33 mm, 55.88 mm): Symbol #PWR033 Pin 1 [Power input, Line]
+    @(224.79 mm, 71.12 mm): Label 'GND'
+
+ ** ERC messages: 3  Errors 0  Warnings 3
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

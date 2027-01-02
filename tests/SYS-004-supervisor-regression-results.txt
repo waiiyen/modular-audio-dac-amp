@@ -1,0 +1,155 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-supervisor-regression.net
+Start Time: Sat Jan  2 11:38:00 2027
+
+.step fault=1 corner=-1
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=-1
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=-1
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=-1
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=1 corner=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2 corner=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3 corner=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=4 corner=1
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-supervisor-regression.net
+
+
+Measurement: old_reset
+  step	MAX(V(OLD_ASSERT))	FROM	TO
+     1	0	0.005	0.01
+     2	1	0.005	0.01
+     3	1	0.005	0.01
+     4	1	0.005	0.01
+     5	0	0.005	0.01
+     6	1	0.005	0.01
+     7	1	0.005	0.01
+     8	1	0.005	0.01
+     9	0	0.005	0.01
+    10	1	0.005	0.01
+    11	1	0.005	0.01
+    12	1	0.005	0.01
+
+Measurement: new_reset
+  step	MAX(V(NEW_ASSERT))	FROM	TO
+     1	1	0.005	0.01
+     2	1	0.005	0.01
+     3	1	0.005	0.01
+     4	1	0.005	0.01
+     5	1	0.005	0.01
+     6	1	0.005	0.01
+     7	1	0.005	0.01
+     8	1	0.005	0.01
+     9	1	0.005	0.01
+    10	1	0.005	0.01
+    11	1	0.005	0.01
+    12	1	0.005	0.01
+
+Measurement: rail_unsafe_us
+  step	INTEG(1e6*V(UNSAFE))	FROM	TO
+     1	4700	0.005	0.01
+     2	0	0.005	0.01
+     3	0	0.005	0.01
+     4	100	0.005	0.01
+     5	4700	0.005	0.01
+     6	0	0.005	0.01
+     7	0	0.005	0.01
+     8	100	0.005	0.01
+     9	4700	0.005	0.01
+    10	0	0.005	0.01
+    11	0	0.005	0.01
+    12	100	0.005	0.01
+
+Measurement: old_exposure_us
+  step	INTEG(1e6*V(EXPOLD))	FROM	TO
+     1	4700	0.005	0.01
+     2	0	0.005	0.01
+     3	0	0.005	0.01
+     4	100	0.005	0.01
+     5	4700	0.005	0.01
+     6	0	0.005	0.01
+     7	0	0.005	0.01
+     8	74	0.005	0.01
+     9	4700	0.005	0.01
+    10	0	0.005	0.01
+    11	0	0.005	0.01
+    12	0	0.005	0.01
+
+Measurement: new_exposure_us
+  step	INTEG(1e6*V(EXPNEW))	FROM	TO
+     1	0	0.005	0.01
+     2	0	0.005	0.01
+     3	0	0.005	0.01
+     4	0	0.005	0.01
+     5	0	0.005	0.01
+     6	0	0.005	0.01
+     7	0	0.005	0.01
+     8	0	0.005	0.01
+     9	0	0.005	0.01
+    10	0	0.005	0.01
+    11	0	0.005	0.01
+    12	0	0.005	0.01
+
+Measurement: trip_18
+  step	VTH18
+     1	1.62626827723
+     2	1.62626827723
+     3	1.62626827723
+     4	1.62626827723
+     5	1.6848
+     6	1.6848
+     7	1.6848
+     8	1.6848
+     9	1.74486763636
+    10	1.74486763636
+    11	1.74486763636
+    12	1.74486763636
+
+Measurement: trip_09
+  step	VTH09
+     1	0.836515871287
+     2	0.836515871287
+     3	0.836515871287
+     4	0.836515871287
+     5	0.86265
+     6	0.86265
+     7	0.86265
+     8	0.86265
+     9	0.889333363636
+    10	0.889333363636
+    11	0.889333363636
+    12	0.889333363636
+
+Total elapsed time: 0.869 seconds.
