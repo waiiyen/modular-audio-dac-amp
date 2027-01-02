@@ -1,0 +1,35 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-003-optimised-relay.net
+Start Time: Sat Jan  2 09:39:31 2027
+
+.step ilim=0.475
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step ilim=0.525
+Direct Newton iteration succeeded in finding operating point.
+
+.step ilim=0.582
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-003-optimised-relay.net
+
+
+Measurement: v_relay_min
+  step	MIN(V(OUT))	FROM	TO
+     1	4.95706367493	0.005	0.015
+     2	4.95706367493	0.005	0.015
+     3	4.95706367493	0.005	0.015
+
+Measurement: i_relay_max
+  step	MAX(-I(VUSB))	FROM	TO
+     1	0.429362595081	0.005	0.015
+     2	0.429362595081	0.005	0.015
+     3	0.429362595081	0.005	0.015
+
+Total elapsed time: 0.596 seconds.
