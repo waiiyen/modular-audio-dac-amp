@@ -1914,10 +1914,22 @@
 		)
 	)
 	(junction
+		(at 182.88 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ba62c1e-47f5-44aa-8ecd-fa57acad1845")
+	)
+	(junction
 		(at 165.1 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2ddb4ca0-c104-4a89-ad41-681185ed4976")
+	)
+	(junction
+		(at 194.31 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "37a12fe0-6a39-4cdf-9a03-fe53c6bbff2f")
 	)
 	(junction
 		(at 165.1 88.9)
@@ -1962,12 +1974,6 @@
 		(uuid "e75a1dc2-8b15-49ca-8104-681c2d3b16a9")
 	)
 	(junction
-		(at 194.31 129.54)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f0318fab-77cd-4f53-a850-74282f9c7c7c")
-	)
-	(junction
 		(at 128.27 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1986,6 +1992,16 @@
 	(no_connect
 		(at 120.65 96.52)
 		(uuid "f09cb663-fbaa-45dc-ba08-52efc2dfcf57")
+	)
+	(wire
+		(pts
+			(xy 165.1 129.54) (xy 182.88 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09865f03-d16e-4909-8c4e-edf6be02f478")
 	)
 	(wire
 		(pts
@@ -2089,6 +2105,16 @@
 	)
 	(wire
 		(pts
+			(xy 182.88 129.54) (xy 194.31 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2618e8d7-d352-46dc-90a7-641eb8059f29")
+	)
+	(wire
+		(pts
 			(xy 165.1 111.76) (xy 168.91 111.76)
 		)
 		(stroke
@@ -2139,7 +2165,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 124.46) (xy 182.88 137.16)
+			(xy 182.88 124.46) (xy 182.88 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2169,13 +2195,13 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 129.54) (xy 194.31 129.54)
+			(xy 182.88 129.54) (xy 182.88 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "60c59451-1d1b-48a1-a924-bb7eabcfa816")
+		(uuid "6bcaf696-fc1d-4d4c-a597-b84407647f79")
 	)
 	(wire
 		(pts
@@ -2507,6 +2533,16 @@
 		)
 		(uuid "fe3db6f2-976e-4daa-bcaf-80ac83a7e93e")
 	)
+	(label "USB_VBUS_RAW"
+		(at 128.27 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "02eb8b52-d154-4320-80bf-c8a416eb74bf")
+	)
 	(label "USB_DP"
 		(at 138.43 115.57 0)
 		(effects
@@ -2566,17 +2602,6 @@
 			(justify left bottom)
 		)
 		(uuid "e4b69093-ccdc-425c-8c01-6b55750c57e6")
-	)
-	(hierarchical_label "USB_VBUS_RAW"
-		(shape output)
-		(at 128.27 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "04864c31-d3fe-4989-a890-e667d550557b")
 	)
 	(hierarchical_label "USB_PWR_FAULT_N"
 		(shape output)

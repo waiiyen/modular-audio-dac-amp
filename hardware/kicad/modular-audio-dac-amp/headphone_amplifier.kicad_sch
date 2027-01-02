@@ -1214,6 +1214,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 130.81) (xy 224.79 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ec5ac55-086f-434c-bbb4-f5443e0f2b77")
+	)
+	(wire
+		(pts
 			(xy 269.24 132.08) (xy 269.24 134.62)
 		)
 		(stroke
@@ -1594,16 +1604,6 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 91.44) (xy 231.14 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a2aee188-ef8d-4ee0-bc70-9588238f1d2e")
-	)
-	(wire
-		(pts
 			(xy 53.34 77.47) (xy 45.72 77.47)
 		)
 		(stroke
@@ -1754,16 +1754,6 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 130.81) (xy 224.79 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d535dc3c-1870-4318-9b70-53026a7479a2")
-	)
-	(wire
-		(pts
 			(xy 137.16 114.3) (xy 137.16 102.87)
 		)
 		(stroke
@@ -1791,16 +1781,6 @@
 			(type default)
 		)
 		(uuid "e5269499-4165-4b58-91d8-216650617bc2")
-	)
-	(wire
-		(pts
-			(xy 231.14 60.96) (xy 231.14 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8f9c003-3d09-4990-92cf-e6732dc3f58b")
 	)
 	(wire
 		(pts
@@ -2317,7 +2297,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0fdb611e-6c5b-45e4-9df6-ad291447a042")
-		(property "Reference" "U7"
+		(property "Reference" "U8"
 			(at 147.32 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2327,7 +2307,7 @@
 				)
 			)
 		)
-		(property "Value" "AD8397ARDZ"
+		(property "Value" "AD8398ARDZ"
 			(at 147.32 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2400,7 +2380,7 @@
 		(instances
 			(project "modular-audio-dac-amp"
 				(path "/8290faea-b5d9-48ff-82fa-e22b3b27ab98/17ecb96b-d3b6-4690-9190-cf5de951d620"
-					(reference "U7")
+					(reference "U8")
 					(unit 2)
 				)
 			)
@@ -2932,7 +2912,7 @@
 				)
 			)
 		)
-		(property "Value" "AD8397ARDZ"
+		(property "Value" "AD8398ARDZ"
 			(at 146.05 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3419,7 +3399,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "84a1638d-b868-43de-b16d-bd3a337d9e60")
-		(property "Reference" "U8"
+		(property "Reference" "U7"
 			(at 57.15 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3502,7 +3482,7 @@
 		(instances
 			(project "modular-audio-dac-amp"
 				(path "/8290faea-b5d9-48ff-82fa-e22b3b27ab98/17ecb96b-d3b6-4690-9190-cf5de951d620"
-					(reference "U8")
+					(reference "U7")
 					(unit 2)
 				)
 			)
@@ -4178,7 +4158,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "AD8397ARDZ"
+		(property "Value" "AD8398ARDZ"
 			(at 133.35 132.0799 0)
 			(show_name no)
 			(do_not_autoplace no)

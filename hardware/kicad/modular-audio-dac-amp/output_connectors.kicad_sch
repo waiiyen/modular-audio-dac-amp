@@ -1971,6 +1971,16 @@
 	)
 	(wire
 		(pts
+			(xy 227.33 62.23) (xy 227.33 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17166aff-aaad-47ec-ba6d-ff020b7d53fe")
+	)
+	(wire
+		(pts
 			(xy 132.08 118.11) (xy 134.62 118.11)
 		)
 		(stroke
@@ -2161,6 +2171,16 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 62.23) (xy 227.33 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "655f41be-fdba-4b4e-a922-b2f7e3f960a1")
+	)
+	(wire
+		(pts
 			(xy 148.59 71.12) (xy 148.59 73.66)
 		)
 		(stroke
@@ -2198,16 +2218,6 @@
 			(type default)
 		)
 		(uuid "8bd546f8-a510-4146-b5ac-dbe8ed18ab04")
-	)
-	(wire
-		(pts
-			(xy 227.33 58.42) (xy 227.33 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f6bfc98-565e-4ddf-a071-24c2f1a03058")
 	)
 	(wire
 		(pts
@@ -2368,16 +2378,6 @@
 			(type default)
 		)
 		(uuid "f51df3c7-7316-4b4d-b576-f4b452a3d4f8")
-	)
-	(wire
-		(pts
-			(xy 227.33 62.23) (xy 223.52 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f64d4990-1524-4bc1-8855-61fc3fbfcc48")
 	)
 	(wire
 		(pts
@@ -4051,7 +4051,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 227.33 58.42 180)
+		(at 227.33 55.88 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4062,7 +4062,7 @@
 		(fields_autoplaced yes)
 		(uuid "bab71d94-9e77-4ab0-80d6-3ae1b0d115eb")
 		(property "Reference" "#PWR033"
-			(at 227.33 52.07 0)
+			(at 227.33 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4073,7 +4073,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 227.33 53.34 0)
+			(at 227.33 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4083,7 +4083,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 227.33 58.42 0)
+			(at 227.33 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4094,7 +4094,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 227.33 58.42 0)
+			(at 227.33 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4105,7 +4105,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 227.33 58.42 0)
+			(at 227.33 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
