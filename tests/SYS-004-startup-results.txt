@@ -1,0 +1,56 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-power-sequencing.net
+Start Time: Sat Jan  2 09:45:17 2027
+
+.step pgth=0.92
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step pgth=0.95
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step pgth=0.98
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-power-sequencing.net
+
+
+Measurement: t_1v8
+  step	V(V18)=1.62
+     1	0.00544962150993
+     2	0.00544962150993
+     3	0.00544962150993
+
+Measurement: t_3v3
+  step	V(V33)=2.97
+     1	0.0100994999566
+     2	0.0102492499566
+     3	0.0103994999566
+
+Measurement: t_0v9
+  step	V(V09)=0.855
+     1	0.0149996250596
+     2	0.015298999894
+     3	0.015598999894
+
+Measurement: t_rst
+  step	V(RST_N)=0.9
+     1	0.03504225
+     2	0.0353415
+     3	0.0356415
+
+Measurement: reset_margin
+  step	T_RST-T_0V9
+     1	0.0200426249404
+     2	0.020042500106
+     3	0.020042500106
+
+Total elapsed time: 0.786 seconds.

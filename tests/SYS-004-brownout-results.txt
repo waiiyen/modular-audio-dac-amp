@@ -1,0 +1,35 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-brownout.net
+Start Time: Sat Jan  2 09:59:12 2027
+
+.step fault=1
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step fault=3
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-004-brownout.net
+
+
+Measurement: reset_asserted
+  step	MAX(V(ASSERT))	FROM	TO
+     1	0	0.01	0.012
+     2	1	0.01	0.012
+     3	1	0.01	0.012
+
+Measurement: unsafe_duration
+  step	INTEG(V(UNSAFE))	FROM	TO
+     1	0.001004	0.01	0.012
+     2	0	0.01	0.012
+     3	0	0.01	0.012
+
+Total elapsed time: 0.260 seconds.
