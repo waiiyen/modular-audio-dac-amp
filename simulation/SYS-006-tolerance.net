@@ -1,0 +1,41 @@
+* SYS-006.2 - Component Tolerance Corner Analysis
+
+.param K=0
+
+.param B0=K-2*floor(K/2)
+.param B1=floor(K/2)-2*floor(K/4)
+.param B2=floor(K/4)-2*floor(K/8)
+.param B3=floor(K/8)-2*floor(K/16)
+
+.param CINVAL=4.7u*(1+0.2*(2*B0-1))
+.param RHPVAL=10k*(1+0.01*(2*B1-1))
+.param RLPVAL=470*(1+0.01*(2*B2-1))
+.param CLPVAL=2.2n*(1+0.1*(2*B3-1))
+
+VDAC IN 0 AC 1
+
+CIN IN HP {CINVAL}
+RHP HP 0 {RHPVAL}
+RLP HP FILT {RLPVAL}
+CLP FILT 0 {CLPVAL}
+
+.step param K 0 15 1
+.ac dec 500 0.1 10Meg
+
+.options meascplxfmt=cartesian
+
+.meas AC MAG_1K FIND mag(V(FILT)) AT=1k
+
+.meas AC PASS_MIN MIN mag(V(FILT)) FROM=20 TO=20k
+.meas AC PASS_MAX MAX mag(V(FILT)) FROM=20 TO=20k
+
+.meas AC MIN_REL_DB PARAM 20*log10(PASS_MIN/MAG_1K)
+.meas AC MAX_REL_DB PARAM 20*log10(PASS_MAX/MAG_1K)
+
+.meas AC F_HP WHEN mag(V(FILT))=0.70710678 RISE=1
+.meas AC F_LP WHEN mag(V(FILT))=0.70710678 FALL=1
+
+.meas AC PHASE_20HZ FIND ph(V(FILT)) AT=20
+.meas AC PHASE_20KHZ FIND ph(V(FILT)) AT=20k
+
+.end

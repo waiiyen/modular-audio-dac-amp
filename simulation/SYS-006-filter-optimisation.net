@@ -1,0 +1,47 @@
+* SYS-006.3 - Filter Robustness and Optimisation
+* Illustrative source and input impedance sensitivity
+
+.param RS=50
+.param RIN=100k
+
+VDAC IN 0 AC 1
+
+* Design A - 4.7uF, adverse tolerance corner
+RSA IN SA {RS}
+CINA SA HPA 3.76u
+RHPA HPA 0 9.9k
+RLPA HPA OUTA 474.7
+CLPA OUTA 0 2.42n
+RINA OUTA 0 {RIN}
+
+* Design B - 6.8uF, adverse tolerance corner
+RSB IN SB {RS}
+CINB SB HPB 5.44u
+RHPB HPB 0 9.9k
+RLPB HPB OUTB 474.7
+CLPB OUTB 0 2.42n
+RINB OUTB 0 {RIN}
+
+.step param RS list 1m 50 100 200
+.step param RIN list 100k 1Meg
+
+.ac dec 500 0.1 10Meg
+
+.options meascplxfmt=cartesian
+
+.meas AC A_REF FIND mag(V(OUTA)) AT=1k
+.meas AC A_MIN MIN mag(V(OUTA)) FROM=20 TO=20k
+.meas AC A_MAX MAX mag(V(OUTA)) FROM=20 TO=20k
+.meas AC A_MIN_DB PARAM 20*log10(A_MIN/A_REF)
+.meas AC A_MAX_DB PARAM 20*log10(A_MAX/A_REF)
+
+.meas AC B_REF FIND mag(V(OUTB)) AT=1k
+.meas AC B_MIN MIN mag(V(OUTB)) FROM=20 TO=20k
+.meas AC B_MAX MAX mag(V(OUTB)) FROM=20 TO=20k
+.meas AC B_MIN_DB PARAM 20*log10(B_MIN/B_REF)
+.meas AC B_MAX_DB PARAM 20*log10(B_MAX/B_REF)
+
+.meas AC A_INSERTION_DB PARAM 20*log10(A_REF)
+.meas AC B_INSERTION_DB PARAM 20*log10(B_REF)
+
+.end

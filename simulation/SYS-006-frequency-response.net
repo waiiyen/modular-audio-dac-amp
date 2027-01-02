@@ -1,0 +1,35 @@
+* SYS-006.1 - Analogue Frequency Response
+* Ideal source and high-impedance amplifier input
+
+VDAC IN 0 AC 1
+
+CIN IN HP 4.7u
+RHP HP 0 10k
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+.ac dec 500 0.1 10Meg
+
+.options meascplxfmt=cartesian
+
+.meas AC MAG_20HZ FIND mag(V(FILT)) AT=20
+.meas AC MAG_100HZ FIND mag(V(FILT)) AT=100
+.meas AC MAG_1KHZ FIND mag(V(FILT)) AT=1k
+.meas AC MAG_10KHZ FIND mag(V(FILT)) AT=10k
+.meas AC MAG_20KHZ FIND mag(V(FILT)) AT=20k
+
+.meas AC DB_20HZ FIND (20*log10(mag(V(FILT)))) AT=20
+.meas AC DB_1KHZ FIND (20*log10(mag(V(FILT)))) AT=1k
+.meas AC DB_20KHZ FIND (20*log10(mag(V(FILT)))) AT=20k
+
+.meas AC PHASE_20HZ FIND ph(V(FILT)) AT=20
+.meas AC PHASE_1KHZ FIND ph(V(FILT)) AT=1k
+.meas AC PHASE_20KHZ FIND ph(V(FILT)) AT=20k
+
+.meas AC F_HP WHEN mag(V(FILT))=0.70710678 RISE=1
+.meas AC F_LP WHEN mag(V(FILT))=0.70710678 FALL=1
+
+.meas AC PASSBAND_MIN MIN mag(V(FILT)) FROM=20 TO=20k
+.meas AC PASSBAND_MAX MAX mag(V(FILT)) FROM=20 TO=20k
+
+.end

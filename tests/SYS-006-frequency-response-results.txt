@@ -1,0 +1,32 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-006-frequency-response.net
+Start Time: Sat Jan  2 10:16:38 2027
+Options:meascplxfmt=cartesian
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-006-frequency-response.net
+
+mag_20hz: mag(V(FILT))=(0.985518663988,0) at 20
+mag_100hz: mag(V(FILT))=(0.998959865782,0) at 100
+mag_1khz: mag(V(FILT))=(0.999505324376,0) at 1000
+mag_10khz: mag(V(FILT))=(0.997431239917,0) at 10000
+mag_20khz: mag(V(FILT))=(0.991207318013,0) at 20000
+db_20hz: (20*log10(mag(V(FILT))))=(-0.126702930679,0) at 20
+db_1khz: (20*log10(mag(V(FILT))))=(-0.00429776096228,0) at 1000
+db_20khz: (20*log10(mag(V(FILT))))=(-0.0767100050993,0) at 20000
+phase_20hz: ph(V(FILT))=(9.59802065749,0) at 20
+phase_1khz: ph(V(FILT))=(-0.178132837701,0) at 1000
+phase_20khz: ph(V(FILT))=(-7.3901982411,0) at 20000
+f_hp: mag(V(FILT))=0.70710678 AT 3.38786452179
+f_lp: mag(V(FILT))=0.70710678 AT 153849.524157
+passband_min: MIN(mag(V(FILT)))=(0.985518663988,0) FROM 20 TO 20000
+passband_max: MAX(mag(V(FILT)))=(0.999510154899,0) FROM 20 TO 20000
+
+Total elapsed time: 0.105 seconds.

@@ -1,0 +1,179 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-006-filter-optimisation.net
+Start Time: Sat Jan  2 10:20:11 2027
+Options:meascplxfmt=cartesian
+
+.step rs=0.001 rin=100000
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rs=50 rin=100000
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rs=100 rin=100000
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rs=200 rin=100000
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rs=0.001 rin=1000000
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rs=50 rin=1000000
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rs=100 rin=1000000
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rs=200 rin=1000000
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-006-filter-optimisation.net
+
+
+Measurement: a_ref
+  step	mag(V(OUTA))	at
+     1	(0.99460457377,0)	1000
+     2	(0.989118383234,0)	1000
+     3	(0.983691695729,0)	1000
+     4	(0.973013353402,0)	1000
+     5	(0.998847854357,0)	1000
+     6	(0.99378006601,0)	1000
+     7	(0.988762754397,0)	1000
+     8	(0.978876903179,0)	1000
+
+Measurement: a_min
+  step	MIN(mag(V(OUTA)))	FROM	TO
+     1	(0.968329544036,0)	20	20000
+     2	(0.963270003836,0)	20	20000
+     3	(0.958261508469,0)	20	20000
+     4	(0.948394976638,0)	20	20000
+     5	(0.97641464713,0)	20	20000
+     6	(0.971684667573,0)	20	20000
+     7	(0.966999128865,0)	20	20000
+     8	(0.957759228335,0)	20	20000
+
+Measurement: a_max
+  step	MAX(mag(V(OUTA)))	FROM	TO
+     1	(0.994607645484,0)	20	20000
+     2	(0.989123637707,0)	20	20000
+     3	(0.983699665871,0)	20	20000
+     4	(0.973028243463,0)	20	20000
+     5	(0.998852039045,0)	20	20000
+     6	(0.993786764974,0)	20	20000
+     7	(0.988772504597,0)	20	20000
+     8	(0.978894267641,0)	20	20000
+
+Measurement: a_min_db
+  step	20*log10(A_MIN/A_REF)
+     1	(-0.232545390481,0)
+     2	(-0.230004738229,0)
+     3	(-0.227499227887,0)
+     4	(-0.222591109549,0)
+     5	(-0.197301108345,0)
+     6	(-0.195298622704,0)
+     7	(-0.19332031632,0)
+     8	(-0.189434722044,0)
+
+Measurement: a_max_db
+  step	20*log10(A_MAX/A_REF)
+     1	(2.68252638747e-05,0)
+     2	(4.61417449882e-05,0)
+     3	(7.03751951177e-05,0)
+     4	(0.000132919481119,0)
+     5	(3.63895893191e-05,0)
+     6	(5.85504480501e-05,0)
+     7	(8.56512235641e-05,0)
+     8	(0.000154079085678,0)
+
+Measurement: b_ref
+  step	mag(V(OUTB))	at
+     1	(0.994806038087,0)	1000
+     2	(0.989316531442,0)	1000
+     3	(0.983886599802,0)	1000
+     4	(0.973201977647,0)	1000
+     5	(0.999050969072,0)	1000
+     6	(0.993980104177,0)	1000
+     7	(0.988959777429,0)	1000
+     8	(0.979068074334,0)	1000
+
+Measurement: b_min
+  step	MIN(mag(V(OUTB)))	FROM	TO
+     1	(0.981995492366,0)	20	20000
+     2	(0.976719873706,0)	20	20000
+     3	(0.969462443045,0)	20	20000
+     4	(0.953889373105,0)	20	20000
+     5	(0.988149751241,0)	20	20000
+     6	(0.981633402363,0)	20	20000
+     7	(0.974313862253,0)	20	20000
+     8	(0.959410401967,0)	20	20000
+
+Measurement: b_max
+  step	MAX(mag(V(OUTB)))	FROM	TO
+     1	(0.994813742528,0)	20	20000
+     2	(0.989327468298,0)	20	20000
+     3	(0.983901266752,0)	20	20000
+     4	(0.973225493582,0)	20	20000
+     5	(0.999059899124,0)	20	20000
+     6	(0.993992521929,0)	20	20000
+     7	(0.988976190241,0)	20	20000
+     8	(0.979093903508,0)	20	20000
+
+Measurement: b_min_db
+  step	20*log10(B_MIN/B_REF)
+     1	(-0.112578366929,0)
+     2	(-0.111304832239,0)
+     3	(-0.128281129743,0)
+     4	(-0.174099445504,0)
+     5	(-0.095297595109,0)
+     6	(-0.108567273112,0)
+     7	(-0.129594937971,0)
+     8	(-0.176169328692,0)
+
+Measurement: b_max_db
+  step	20*log10(B_MAX/B_REF)
+     1	(6.72690629627e-05,0)
+     2	(9.60216426464e-05,0)
+     3	(0.000129480943029,0)
+     4	(0.000209878687322,0)
+     5	(7.76387840895e-05,0)
+     6	(0.000108511784893,0)
+     7	(0.000144150137914,0)
+     8	(0.000229142801064,0)
+
+Measurement: a_insertion_db
+  step	20*log10(A_REF)
+     1	(-0.0469909592134,0)
+     2	(-0.0950345298635,0)
+     3	(-0.14281989771,0)
+     4	(-0.237623990745,0)
+     5	(-0.0100131793324,0)
+     6	(-0.0541943781901,0)
+     7	(-0.098158026828,0)
+     8	(-0.185438372953,0)
+
+Measurement: b_insertion_db
+  step	20*log10(B_REF)
+     1	(-0.0452317479031,0)
+     2	(-0.0932946763535,0)
+     3	(-0.141099086626,0)
+     4	(-0.235940344184,0)
+     5	(-0.00824709189984,0)
+     6	(-0.0524461698558,0)
+     7	(-0.0964274298502,0)
+     8	(-0.183742215424,0)
+
+Total elapsed time: 0.318 seconds.
