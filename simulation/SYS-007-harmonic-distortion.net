@@ -1,0 +1,54 @@
+* SYS-007.3 - AD8397 Harmonic Distortion
+* Manufacturer LTspice macromodel
+
+.include "models/AD8397.cir"
+.param VIN_RMS=1
+.param RLOAD=32
+.param BAL=0
+
+VCC VP 0 5
+VEE VN 0 -5
+
+VDAC IN 0 SINE(0 {VIN_RMS*sqrt(2)} 1k)
+
+* Analogue filter
+CIN IN HP 4.7u
+RHP HP 0 10k
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+* AD8397 pin order:
+* Non-inverting, inverting, V+, V-, output
+
+XPOS FILT N1 VP VN POS AD8397
+RFB1 POS N1 4k
+RG1 N1 0 10k
+
+XNEG 0 N2 VP VN NEG AD8397
+RIN2 POS N2 10k
+RFB2 NEG N2 10k
+
+* Select physical load connection
+RSE POS 0 {if(BAL<0.5,RLOAD,1e12)}
+RBAL POS NEG {if(BAL>0.5,RLOAD,1e12)}
+
+BMON OUT 0 V=V(POS)-{BAL}*V(NEG)
+
+.step param RLOAD list 32 300
+.step param VIN_RMS list 0.1 1 2.1
+.step param BAL list 0 1
+
+.options plotwinsize=0 reltol=1e-5
+
+.tran 0 300m 290m 1u
+
+.four 1k 20 10 V(OUT)
+
+.meas TRAN VOUT_RMS RMS V(OUT)
+.meas TRAN DC_OFFSET AVG V(OUT)
+.meas TRAN VOUT_MAX MAX V(OUT)
+.meas TRAN VOUT_MIN MIN V(OUT)
+
+.end
+
+

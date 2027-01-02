@@ -1,0 +1,71 @@
+* SYS-007.2 - Amplifier and Resistor Noise
+* Simplified AD8397 white-noise approximation
+
+.param GAINMODE=0
+.param BAL=0
+
+.param ENOISE=4.5n
+.param INOISE=1.5p
+.param RN={ENOISE*ENOISE/(4*1.380649e-23*300.15)}
+.param GMNOISE={INOISE/ENOISE}
+
+VDAC IN 0 AC 1
+
+* Analogue filter
+CIN IN HP 4.7u
+RHP HP 0 10k
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+* Positive amplifier voltage noise
+RNV1 NV1 0 {RN}
+EVN1 PIN FILT NV1 0 1
+
+* Positive amplifier input current noise
+RNI1 NI1 0 {RN}
+GNI1 FILT 0 NI1 0 {GMNOISE}
+
+RNI2 NI2 0 {RN}
+GNI2 N1 0 NI2 0 {GMNOISE}
+
+* Positive amplifier
+EPOS POS 0 PIN N1 1e7
+RFB1 POS N1 4k
+RG1 N1 0 {if(GAINMODE>0.5,10k,1e12)}
+
+* Negative amplifier voltage noise
+RNV2 NV2 0 {RN}
+EVN2 NPLUS 0 NV2 0 1
+
+* Negative amplifier input current noise
+RNI3 NI3 0 {RN}
+GNI3 N2 0 NI3 0 {GMNOISE}
+
+* Negative amplifier
+ENEG NEG 0 NPLUS N2 1e7
+RIN2 POS N2 10k
+RFB2 NEG N2 10k
+
+* Output selection
+BMON OUT 0 V=V(POS)-{BAL}*V(NEG)
+
+.param VREF=2.1*0.9995053*(1+0.4*GAINMODE)*(1+BAL)
+
+.step param GAINMODE list 0 1
+.step param BAL list 0 1
+
+.temp 27
+.noise V(OUT) VDAC dec 500 20 20k
+
+.meas NOISE DENSITY_100HZ FIND V(onoise) AT=100
+.meas NOISE DENSITY_1KHZ FIND V(onoise) AT=1k
+.meas NOISE DENSITY_10KHZ FIND V(onoise) AT=10k
+
+.meas NOISE NOISE_RMS INTEG V(onoise) FROM 20 TO 20k
+.meas NOISE NOISE_UV PARAM NOISE_RMS*1e6
+.meas NOISE NOISE_DBV PARAM 20*log10(NOISE_RMS)
+
+.meas NOISE SNR_MODEL_DB PARAM 20*log10(VREF/NOISE_RMS)
+.meas NOISE SNR_100MV_DB PARAM 20*log10(0.1/NOISE_RMS)
+
+.end

@@ -1,0 +1,43 @@
+* SYS-007.5 - Muted Output DC Offset Investigation
+
+.include "models/AD8397.cir"
+
+.param RHPVAL=10k
+.param GAINMODE=0
+.param BAL=0
+
+VCC VP 0 5
+VEE VN 0 -5
+VDAC IN 0 DC 0
+
+CIN IN HP 4.7u
+RHP HP 0 {RHPVAL}
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+XPOS FILT N1 VP VN POS AD8397
+RFB1 POS N1 4k
+RG1 N1 0 {if(GAINMODE>0.5,10k,1e12)}
+
+XNEG 0 N2 VP VN NEG AD8397
+RIN2 POS N2 10k
+RFB2 NEG N2 10k
+
+RSE POS 0 {if(BAL<0.5,32,1e12)}
+RBAL POS NEG {if(BAL>0.5,32,1e12)}
+
+BMON OUT 0 V=V(POS)-{BAL}*V(NEG)
+
+.step param RHPVAL list 10k 4.7k 2.2k
+.step param GAINMODE list 0 1
+.step param BAL list 0 1
+
+.tran 0 20m 0 10u
+
+.meas TRAN INPUT_DC_MV AVG (1000*V(FILT)) FROM 10m TO 20m
+.meas TRAN POS_DC_MV AVG (1000*V(POS)) FROM 10m TO 20m
+.meas TRAN NEG_DC_MV AVG (1000*V(NEG)) FROM 10m TO 20m
+.meas TRAN OUTPUT_DC_MV AVG (1000*V(OUT)) FROM 10m TO 20m
+.meas TRAN OFFSET_ABS_MV PARAM abs(OUTPUT_DC_MV)
+
+.end

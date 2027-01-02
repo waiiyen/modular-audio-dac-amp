@@ -1,0 +1,45 @@
+* SYS-007.1 - Resistor Thermal Noise
+* Ideal noiseless amplifiers with physical resistors
+
+.param GAINMODE=0
+.param BAL=0
+
+VDAC IN 0 AC 1
+
+* Analogue filter
+CIN IN HP 4.7u
+RHP HP 0 10k
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+* Non-inverting positive amplifier
+EPOS POS 0 FILT N1 1e7
+RFB1 POS N1 4k
+RG1 N1 0 {if(GAINMODE>0.5,10k,1e12)}
+
+* Inverting negative amplifier
+ENEG NEG 0 0 N2 1e7
+RIN2 POS N2 10k
+RFB2 NEG N2 10k
+
+* Output selection
+BMON OUT 0 V=V(POS)-{BAL}*V(NEG)
+
+.param VREF=2.1*0.9995053*(1+0.4*GAINMODE)*(1+BAL)
+
+.step param GAINMODE list 0 1
+.step param BAL list 0 1
+
+.temp 27
+.noise V(OUT) VDAC dec 500 20 20k
+
+.meas NOISE DENSITY_100HZ FIND V(onoise) AT=100
+.meas NOISE DENSITY_1KHZ FIND V(onoise) AT=1k
+.meas NOISE DENSITY_10KHZ FIND V(onoise) AT=10k
+
+.meas NOISE NOISE_RMS INTEG V(onoise) FROM 20 TO 20k
+.meas NOISE NOISE_UV PARAM NOISE_RMS*1e6
+.meas NOISE NOISE_DBV PARAM 20*log10(NOISE_RMS)
+.meas NOISE SNR_MODEL_DB PARAM 20*log10(VREF/NOISE_RMS)
+
+.end

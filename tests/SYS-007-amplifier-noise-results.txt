@@ -1,0 +1,86 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-007-amplifier-noise.net
+Start Time: Sat Jan  2 10:25:06 2027
+
+.step gainmode=0 bal=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step gainmode=1 bal=0
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step gainmode=0 bal=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step gainmode=1 bal=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-007-amplifier-noise.net
+
+
+Measurement: density_100hz
+  step	V(onoise)	at
+     1	1.14588727991e-08	100
+     2	1.3626035381e-08	100
+     3	3.40990439642e-08	100
+     4	3.71510023062e-08	100
+
+Measurement: density_1khz
+  step	V(onoise)	at
+     1	1.14384777482e-08	1000
+     2	1.35924072551e-08	1000
+     3	3.40716415635e-08	1000
+     4	3.71016942167e-08	1000
+
+Measurement: density_10khz
+  step	V(onoise)	at
+     1	1.14367690866e-08	10000
+     2	1.35895884811e-08	10000
+     3	3.40693467317e-08	10000
+     4	3.7097564685e-08	10000
+
+Measurement: noise_rms
+  step	INTEG(V(onoise))	FROM	TO
+     1	1.61659618379e-06	20	20000
+     2	1.92089966873e-06	20	20000
+     3	4.81572591815e-06	20	20000
+     4	5.24376815727e-06	20	20000
+
+Measurement: noise_uv
+  step	NOISE_RMS*1e6
+     1	1.61659618379
+     2	1.92089966873
+     3	4.81572591815
+     4	5.24376815727
+
+Measurement: noise_dbv
+  step	20*log10(NOISE_RMS)
+     1	-115.827969015
+     2	-114.329906367
+     3	-106.346764769
+     4	-105.60713036
+
+Measurement: snr_model_db
+  step	20*log10(VREF/NOISE_RMS)
+     1	122.268056937
+     2	123.692555003
+     3	118.807452604
+     4	120.990378909
+
+Measurement: snr_100mv_db
+  step	20*log10(0.1/NOISE_RMS)
+     1	95.827969015
+     2	94.3299063671
+     3	86.346764769
+     4	85.6071303604
+
+Total elapsed time: 0.110 seconds.

@@ -1,0 +1,79 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-007-thermal-noise.net
+Start Time: Sat Jan  2 10:23:45 2027
+
+.step gainmode=0 bal=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step gainmode=1 bal=0
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step gainmode=0 bal=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step gainmode=1 bal=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-007-thermal-noise.net
+
+
+Measurement: density_100hz
+  step	V(onoise)	at
+     1	8.618439096e-09	100
+     2	1.04140992549e-08	100
+     3	2.50725257706e-08	100
+     4	2.76646948276e-08	100
+
+Measurement: density_1khz
+  step	V(onoise)	at
+     1	8.60751871163e-09	1000
+     2	1.03963815611e-08	1000
+     3	2.50575160897e-08	1000
+     4	2.76380270335e-08	1000
+
+Measurement: density_10khz
+  step	V(onoise)	at
+     1	8.60552989886e-09	10000
+     2	1.03931534475e-08	10000
+     3	2.50547826085e-08	10000
+     4	2.76331701666e-08	10000
+
+Measurement: noise_rms
+  step	INTEG(V(onoise))	FROM	TO
+     1	1.21634775601e-06	20	20000
+     2	1.46899881231e-06	20	20000
+     3	3.54144153926e-06	20	20000
+     4	3.90584564365e-06	20	20000
+
+Measurement: noise_uv
+  step	NOISE_RMS*1e6
+     1	1.21634775601
+     2	1.46899881231
+     3	3.54144153926
+     4	3.90584564365
+
+Measurement: noise_dbv
+  step	20*log10(NOISE_RMS)
+     1	-118.298844835
+     2	-116.659571107
+     3	-109.016398459
+     4	-108.165698475
+
+Measurement: snr_model_db
+  step	20*log10(VREF/NOISE_RMS)
+     1	124.738932757
+     2	126.022219742
+     3	121.477086295
+     4	123.548947023
+
+Total elapsed time: 0.125 seconds.
