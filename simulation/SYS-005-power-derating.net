@@ -1,0 +1,51 @@
+* SYS-005.3 - USB Power Constrained Output
+* Illustrative power derating model
+
+.param GAIN=1
+.param RLOAD=32
+.param VIN_RMS=2.1
+.param VRAIL=5
+.param VUSB=5
+.param ETA=0.85
+.param IBASE=0.2
+.param ILIMIT=0.45
+
+.param ASE=min(1,max(0,(ILIMIT-IBASE)*ETA*VUSB*RLOAD*pi/(4*VRAIL*GAIN*VIN_RMS*sqrt(2))))
+.param ABAL=min(1,max(0,(ILIMIT-IBASE)*ETA*VUSB*RLOAD*pi/(16*VRAIL*GAIN*VIN_RMS*sqrt(2))))
+
+VDAC IN 0 SINE(0 {VIN_RMS*sqrt(2)} 1k)
+
+CIN IN HP 4.7u
+RHP HP 0 10k
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+BSE OUT_SE 0 V={GAIN*ASE}*V(FILT)
+RSE OUT_SE 0 {RLOAD}
+
+BPOS BALP 0 V={GAIN*ABAL}*V(FILT)
+BNEG BALN 0 V=-{GAIN*ABAL}*V(FILT)
+RBAL BALP BALN {RLOAD}
+
+BISE IUSB_SE 0 V={IBASE}+2*{VRAIL}*abs(I(RSE))/({ETA}*{VUSB})
+BIBAL IUSB_BAL 0 V={IBASE}+4*{VRAIL}*abs(I(RBAL))/({ETA}*{VUSB})
+
+.step param RLOAD list 16 32 80 300
+.step param GAIN list 1 1.4
+.step param IBASE list 0.1 0.2 0.35
+
+.tran 0 300m 0 5u
+
+.meas TRAN V_SE_RMS RMS V(OUT_SE) FROM 290m TO 300m
+.meas TRAN V_BAL_RMS RMS V(BALP,BALN) FROM 290m TO 300m
+
+.meas TRAN P_SE_MW AVG (1000*V(OUT_SE)*I(RSE)) FROM 290m TO 300m
+.meas TRAN P_BAL_MW AVG (1000*V(BALP,BALN)*I(RBAL)) FROM 290m TO 300m
+
+.meas TRAN USB_SE_MA AVG (1000*V(IUSB_SE)) FROM 290m TO 300m
+.meas TRAN USB_BAL_MA AVG (1000*V(IUSB_BAL)) FROM 290m TO 300m
+
+.meas TRAN ATTEN_SE_DB PARAM 20*log10(ASE)
+.meas TRAN ATTEN_BAL_DB PARAM 20*log10(ABAL)
+
+.end

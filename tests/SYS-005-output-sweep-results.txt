@@ -1,0 +1,112 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-005-output-sweep.net
+Start Time: Sat Jan  2 10:03:39 2027
+
+.step rload=16 gain=1
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=32 gain=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=80 gain=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=300 gain=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=16 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=32 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=80 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=300 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-005-output-sweep.net
+
+
+Measurement: v_se_rms
+  step	RMS(V(OUT_SE))	FROM	TO
+     1	2.0988020363	0.29	0.3
+     2	2.0988020363	0.29	0.3
+     3	2.0988020363	0.29	0.3
+     4	2.0988020363	0.29	0.3
+     5	2.93832692391	0.29	0.3
+     6	2.93832692391	0.29	0.3
+     7	2.93832692391	0.29	0.3
+     8	2.93832692391	0.29	0.3
+
+Measurement: v_bal_rms
+  step	RMS(V(BALP,BALN))	FROM	TO
+     1	4.19760407261	0.29	0.3
+     2	4.19760407261	0.29	0.3
+     3	4.19760407261	0.29	0.3
+     4	4.19760407261	0.29	0.3
+     5	5.87665384783	0.29	0.3
+     6	5.87665384783	0.29	0.3
+     7	5.87665384783	0.29	0.3
+     8	5.87665384783	0.29	0.3
+
+Measurement: p_se_mw
+  step	AVG(1000*V(OUT_SE)*I(RSE))	FROM	TO
+     1	275.310624224	0.29	0.3
+     2	137.655312112	0.29	0.3
+     3	55.0621248264	0.29	0.3
+     4	14.6832333123	0.29	0.3
+     5	539.610319487	0.29	0.3
+     6	269.805159744	0.29	0.3
+     7	107.922063859	0.29	0.3
+     8	28.7792170506	0.29	0.3
+
+Measurement: p_bal_mw
+  step	AVG(1000*V(BALP,BALN)*I(RBAL))	FROM	TO
+     1	1101.2424969	0.29	0.3
+     2	550.621248449	0.29	0.3
+     3	220.248499306	0.29	0.3
+     4	58.732933249	0.29	0.3
+     5	2158.44127795	0.29	0.3
+     6	1079.22063897	0.29	0.3
+     7	431.688255437	0.29	0.3
+     8	115.116868202	0.29	0.3
+
+Measurement: i_se_pk_ma
+  step	MAX(1000*abs(I(RSE)))	FROM	TO
+     1	185.52480638	0.29	0.3
+     2	92.7624031901	0.29	0.3
+     3	37.104960531	0.29	0.3
+     4	9.89465694875	0.29	0.3
+     5	259.734809399	0.29	0.3
+     6	129.867404699	0.29	0.3
+     7	51.9469603896	0.29	0.3
+     8	13.8525227085	0.29	0.3
+
+Measurement: i_bal_pk_ma
+  step	MAX(1000*abs(I(RBAL)))	FROM	TO
+     1	371.049612761	0.29	0.3
+     2	185.52480638	0.29	0.3
+     3	74.209921062	0.29	0.3
+     4	19.7893138975	0.29	0.3
+     5	519.469618797	0.29	0.3
+     6	259.734809399	0.29	0.3
+     7	103.893920779	0.29	0.3
+     8	27.705045417	0.29	0.3
+
+Total elapsed time: 3.156 seconds.

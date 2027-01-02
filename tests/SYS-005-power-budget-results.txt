@@ -1,0 +1,112 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-005-power-budget.net
+Start Time: Sat Jan  2 10:05:11 2027
+
+.step rload=16 gain=1
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=32 gain=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=80 gain=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=300 gain=1
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=16 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=32 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=80 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+.step rload=300 gain=1.4
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-005-power-budget.net
+
+
+Measurement: usb_se_ma
+  step	AVG(1000*V(IUSB_SE))	FROM	TO
+     1	236.216791165	0.29	0.3
+     2	118.113823006	0.29	0.3
+     3	47.2428142898	0.29	0.3
+     4	12.5980838296	0.29	0.3
+     5	330.677920747	0.29	0.3
+     6	165.337579898	0.29	0.3
+     7	66.1406493703	0.29	0.3
+     8	17.6375065085	0.29	0.3
+
+Measurement: usb_bal_ma
+  step	AVG(1000*V(IUSB_BAL))	FROM	TO
+     1	944.867164658	0.29	0.3
+     2	472.455292026	0.29	0.3
+     3	188.971257159	0.29	0.3
+     4	50.3923353185	0.29	0.3
+     5	1322.71168299	0.29	0.3
+     6	661.350319592	0.29	0.3
+     7	264.562597481	0.29	0.3
+     8	70.550026034	0.29	0.3
+
+Measurement: margin_se_ma
+  step	475-USB_SE_MA
+     1	238.783208835
+     2	356.886176994
+     3	427.75718571
+     4	462.40191617
+     5	144.322079253
+     6	309.662420102
+     7	408.85935063
+     8	457.362493492
+
+Measurement: margin_bal_ma
+  step	475-USB_BAL_MA
+     1	-469.867164658
+     2	2.54470797403
+     3	286.028742841
+     4	424.607664682
+     5	-847.711682988
+     6	-186.350319592
+     7	210.437402519
+     8	404.449973966
+
+Measurement: pdc_se_w
+  step	AVG(V(PSE))	FROM	TO
+     1	1.18108395401	0.29	0.3
+     2	0.590569115405	0.29	0.3
+     3	0.236214071492	0.29	0.3
+     4	0.0629904190675	0.29	0.3
+     5	1.65338960356	0.29	0.3
+     6	0.826687899683	0.29	0.3
+     7	0.330703246845	0.29	0.3
+     8	0.0881875324626	0.29	0.3
+
+Measurement: pdc_bal_w
+  step	AVG(V(PBAL))	FROM	TO
+     1	4.72433581604	0.29	0.3
+     2	2.36227646162	0.29	0.3
+     3	0.944856285969	0.29	0.3
+     4	0.25196167627	0.29	0.3
+     5	6.61355841425	0.29	0.3
+     6	3.30675159873	0.29	0.3
+     7	1.32281298738	0.29	0.3
+     8	0.35275012985	0.29	0.3
+
+Total elapsed time: 4.168 seconds.

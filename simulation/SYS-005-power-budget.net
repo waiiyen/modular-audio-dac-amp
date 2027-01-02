@@ -1,0 +1,47 @@
+* SYS-005.2 - Stereo Amplifier Power Budget
+* Ideal Class-B output-stage approximation
+
+.param GAIN=1
+.param RLOAD=32
+.param VIN_RMS=2.1
+.param VRAIL=5
+.param VUSB=5
+.param USB_LIMIT=0.475
+
+VDAC IN 0 SINE(0 {VIN_RMS*sqrt(2)} 1k)
+
+CIN IN HP 4.7u
+RHP HP 0 10k
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+BSE OUT_SE 0 V={GAIN}*V(FILT)
+RSE OUT_SE 0 {RLOAD}
+
+BPOS BALP 0 V={GAIN}*V(FILT)
+BNEG BALN 0 V=-{GAIN}*V(FILT)
+RBAL BALP BALN {RLOAD}
+
+* Stereo amplifier DC power demand
+BPSE PSE 0 V=2*{VRAIL}*abs(I(RSE))
+BPBAL PBAL 0 V=4*{VRAIL}*abs(I(RBAL))
+
+* Equivalent USB current at 100% converter efficiency
+BISE IUSB_SE 0 V=V(PSE)/{VUSB}
+BIBAL IUSB_BAL 0 V=V(PBAL)/{VUSB}
+
+.step param RLOAD list 16 32 80 300
+.step param GAIN list 1 1.4
+
+.tran 0 300m 0 5u
+
+.meas TRAN USB_SE_MA AVG (1000*V(IUSB_SE)) FROM 290m TO 300m
+.meas TRAN USB_BAL_MA AVG (1000*V(IUSB_BAL)) FROM 290m TO 300m
+
+.meas TRAN MARGIN_SE_MA PARAM 475-USB_SE_MA
+.meas TRAN MARGIN_BAL_MA PARAM 475-USB_BAL_MA
+
+.meas TRAN PDC_SE_W AVG V(PSE) FROM 290m TO 300m
+.meas TRAN PDC_BAL_W AVG V(PBAL) FROM 290m TO 300m
+
+.end

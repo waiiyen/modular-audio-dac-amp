@@ -1,0 +1,39 @@
+* SYS-005.1 - Headphone Output and Load Sweep
+* Ideal amplifier model
+
+.param GAIN=1
+.param RLOAD=32
+.param VIN_RMS=2.1
+
+VDAC IN 0 SINE(0 {VIN_RMS*sqrt(2)} 1k)
+
+* Analogue filter
+CIN IN HP 4.7u
+RHP HP 0 10k
+RLP HP FILT 470
+CLP FILT 0 2.2n
+
+* Single-ended output
+BSE OUT_SE 0 V={GAIN}*V(FILT)
+RSE OUT_SE 0 {RLOAD}
+
+* Balanced output
+BPOS BALP 0 V={GAIN}*V(FILT)
+BNEG BALN 0 V=-{GAIN}*V(FILT)
+RBAL BALP BALN {RLOAD}
+
+.step param RLOAD list 16 32 80 300
+.step param GAIN list 1 1.4
+
+.tran 0 300m 0 5u
+
+.meas TRAN V_SE_RMS RMS V(OUT_SE) FROM 290m TO 300m
+.meas TRAN V_BAL_RMS RMS V(BALP,BALN) FROM 290m TO 300m
+
+.meas TRAN P_SE_MW AVG (1000*V(OUT_SE)*I(RSE)) FROM 290m TO 300m
+.meas TRAN P_BAL_MW AVG (1000*V(BALP,BALN)*I(RBAL)) FROM 290m TO 300m
+
+.meas TRAN I_SE_PK_MA MAX (1000*abs(I(RSE))) FROM 290m TO 300m
+.meas TRAN I_BAL_PK_MA MAX (1000*abs(I(RBAL))) FROM 290m TO 300m
+
+.end
