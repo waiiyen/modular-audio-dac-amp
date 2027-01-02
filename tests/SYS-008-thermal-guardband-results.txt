@@ -1,0 +1,214 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-008-thermal-guardband.net
+Start Time: Sat Jan  2 11:09:02 2027
+
+.step rload=16 gain=1 ibase=0.2
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1 ibase=0.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1 ibase=0.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1 ibase=0.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1.4 ibase=0.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1.4 ibase=0.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1.4 ibase=0.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1.4 ibase=0.2
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1.4 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1.4 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1.4 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1.4 ibase=0.35
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-008-thermal-guardband.net
+
+
+Measurement: p_se_mw
+  step	AVG(1000*V(OUT_SE)*I(RSE))	FROM	TO
+     1	55.7610020055	0.02	0.03
+     2	137.789718066	0.02	0.03
+     3	55.1163745375	0.02	0.03
+     4	14.697772183	0.02	0.03
+     5	55.7610020055	0.02	0.03
+     6	270.067849911	0.02	0.03
+     7	108.028094077	0.02	0.03
+     8	28.8077079593	0.02	0.03
+     9	28.874922285	0.02	0.03
+    10	57.7498445701	0.02	0.03
+    11	55.1160456041	0.02	0.03
+    12	14.697772183	0.02	0.03
+    13	28.874922285	0.02	0.03
+    14	57.7498445701	0.02	0.03
+    15	108.027449262	0.02	0.03
+    16	28.8077079593	0.02	0.03
+
+Measurement: p_bal_mw
+  step	AVG(1000*V(BALP,BALN)*I(RBAL))	FROM	TO
+     1	9.50981465469	0.02	0.03
+     2	21.0773374186	0.02	0.03
+     3	87.1285132341	0.02	0.03
+     4	58.7910887321	0.02	0.03
+     5	9.50981465469	0.02	0.03
+     6	21.0773374186	0.02	0.03
+     7	87.1285132341	0.02	0.03
+     8	115.230831837	0.02	0.03
+     9	7.21873057126	0.02	0.03
+    10	14.4374611425	0.02	0.03
+    11	36.09375628	0.02	0.03
+    12	58.7910887321	0.02	0.03
+    13	7.21873057126	0.02	0.03
+    14	14.4374611425	0.02	0.03
+    15	36.09375628	0.02	0.03
+    16	115.230831837	0.02	0.03
+
+Measurement: heat_se_w
+  step	AVG(V(HEAT_SE))	FROM	TO
+     1	0.45000451833	0.02	0.03
+     2	0.397609662712	0.02	0.03
+     3	0.303040895092	0.02	0.03
+     4	0.256809700495	0.02	0.03
+     5	0.45000451833	0.02	0.03
+     6	0.383479394019	0.02	0.03
+     7	0.297387705886	0.02	0.03
+     8	0.255302931234	0.02	0.03
+     9	0.402377763986	0.02	0.03
+    10	0.373497364074	0.02	0.03
+    11	0.30303934709	0.02	0.03
+    12	0.256809931666	0.02	0.03
+    13	0.402377763986	0.02	0.03
+    14	0.373497364074	0.02	0.03
+    15	0.297385607511	0.02	0.03
+    16	0.255302860704	0.02	0.03
+
+Measurement: heat_bal_w
+  step	AVG(V(HEAT_BAL))	FROM	TO
+     1	0.450003320128	0.02	0.03
+     2	0.45000362128	0.02	0.03
+     3	0.449997681469	0.02	0.03
+     4	0.307238802296	0.02	0.03
+     5	0.450003320128	0.02	0.03
+     6	0.45000362128	0.02	0.03
+     7	0.449997681469	0.02	0.03
+     8	0.30121172375	0.02	0.03
+     9	0.424038064778	0.02	0.03
+    10	0.416817966401	0.02	0.03
+    11	0.395145969888	0.02	0.03
+    12	0.307239727062	0.02	0.03
+    13	0.424038064778	0.02	0.03
+    14	0.416817966401	0.02	0.03
+    15	0.395145969888	0.02	0.03
+    16	0.301211443104	0.02	0.03
+
+Measurement: tj_se
+  step	TA+THETA_JA*HEAT_SE_W
+     1	85.000451833
+     2	79.7609662712
+     3	70.3040895092
+     4	65.6809700495
+     5	85.000451833
+     6	78.3479394019
+     7	69.7387705886
+     8	65.5302931234
+     9	80.2377763986
+    10	77.3497364074
+    11	70.303934709
+    12	65.6809931666
+    13	80.2377763986
+    14	77.3497364074
+    15	69.7385607511
+    16	65.5302860704
+
+Measurement: tj_bal
+  step	TA+THETA_JA*HEAT_BAL_W
+     1	85.0003320128
+     2	85.000362128
+     3	84.9997681469
+     4	70.7238802296
+     5	85.0003320128
+     6	85.000362128
+     7	84.9997681469
+     8	70.121172375
+     9	82.4038064778
+    10	81.6817966401
+    11	79.5145969888
+    12	70.7239727062
+    13	82.4038064778
+    14	81.6817966401
+    15	79.5145969888
+    16	70.1211443104
+
+Measurement: usb_se_ma
+  step	AVG(1000*V(IUSB_SE))	FROM	TO
+     1	325.070169866	0.02	0.03
+     2	339.021466821	0.02	0.03
+     3	255.607099241	0.02	0.03
+     4	214.827107036	0.02	0.03
+     5	325.070169866	0.02	0.03
+     6	394.630052298	0.02	0.03
+     7	277.849938929	0.02	0.03
+     8	220.758603134	0.02	0.03
+     9	440.003842711	0.02	0.03
+    10	440.003842711	0.02	0.03
+    11	405.606312588	0.02	0.03
+    12	364.82734822	0.02	0.03
+    13	440.003842711	0.02	0.03
+    14	440.003842711	0.02	0.03
+    15	427.848837361	0.02	0.03
+    16	370.758344836	0.02	0.03
+
+Measurement: usb_bal_ma
+  step	AVG(1000*V(IUSB_BAL))	FROM	TO
+     1	303.30098927	0.02	0.03
+     2	308.745508939	0.02	0.03
+     3	339.829906923	0.02	0.03
+     4	259.308427781	0.02	0.03
+     5	303.30098927	0.02	0.03
+     6	308.745508939	0.02	0.03
+     7	339.829906923	0.02	0.03
+     8	283.034413118	0.02	0.03
+     9	440.003842711	0.02	0.03
+    10	440.003842711	0.02	0.03
+    11	439.997637615	0.02	0.03
+    12	409.309392941	0.02	0.03
+    13	440.003842711	0.02	0.03
+    14	440.003842711	0.02	0.03
+    15	439.997637615	0.02	0.03
+    16	433.03337987	0.02	0.03
+
+Total elapsed time: 1.038 seconds.

@@ -1,0 +1,57 @@
+* SYS-008.4 - Output Isolation Resistor Optimisation
+
+.include "models/AD8397.cir"
+
+.param BAL=0
+.param CLOAD=100p
+.param RISO=1
+
+VCC VP 0 5
+VEE VN 0 -5
+
+VIN IN 0 PULSE(0 0.1 2u 10n 10n 10u 25u)
+
+* Low-gain positive amplifier
+XPOS IN N1 VP VN POS AD8397
+RFB1 POS N1 4k
+RG1 N1 0 1e12
+
+* Negative amplifier
+XNEG 0 N2 VP VN NEG AD8397
+RIN2 POS N2 10k
+RFB2 NEG N2 10k
+
+* Output isolation outside feedback loop
+RISOP POS OUTP {RISO}
+RISON NEG OUTN {RISO}
+
+* Selected headphone load
+RSE OUTP 0 {if(BAL<0.5,32,1e12)}
+CSE OUTP 0 {if(BAL<0.5,CLOAD,1f)}
+
+RBAL OUTP OUTN {if(BAL>0.5,32,1e12)}
+CBAL OUTP OUTN {if(BAL>0.5,CLOAD,1f)}
+
+BMON OUT 0 V=V(OUTP)-{BAL}*V(OUTN)
+
+.step param RISO list 1m 1 2.2 4.7
+.step param CLOAD list 100p 1n 10n
+.step param BAL list 0 1
+
+.options plotwinsize=0 reltol=1e-4
+
+.tran 0 20u 0 1n
+
+.meas TRAN V_INITIAL AVG V(OUT) FROM 0.5u TO 1.5u
+.meas TRAN V_SETTLED AVG V(OUT) FROM 8u TO 11u
+.meas TRAN V_PEAK MAX V(OUT) FROM 2u TO 11u
+
+.meas TRAN OVERSHOOT_PCT PARAM 100*(V_PEAK-V_SETTLED)/(V_SETTLED-V_INITIAL)
+
+.meas TRAN STEP_GAIN PARAM (V_SETTLED-V_INITIAL)/0.1
+
+.meas TRAN LOAD_LATE_PP_MV PP (1000*V(OUT)) FROM 8u TO 11u
+.meas TRAN POS_LATE_PP_MV PP (1000*V(POS)) FROM 8u TO 11u
+.meas TRAN NEG_LATE_PP_MV PP (1000*V(NEG)) FROM 8u TO 11u
+
+.end

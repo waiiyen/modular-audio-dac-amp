@@ -1,0 +1,323 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-008-thermal-dissipation.net
+Start Time: Sat Jan  2 11:05:26 2027
+
+.step rload=16 gain=1 level=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1 level=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1 level=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1 level=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1.4 level=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1.4 level=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1.4 level=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1.4 level=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1.4 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1.4 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1.4 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1.4 level=0.5
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1.4 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1.4 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1.4 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1.4 level=0.75
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=16 gain=1.4 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=32 gain=1.4 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=80 gain=1.4 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step rload=300 gain=1.4 level=1
+Direct Newton iteration succeeded in finding operating point.
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-008-thermal-dissipation.net
+
+
+Measurement: pheat_se_w
+  step	AVG(V(HEAT_SE))	FROM	TO
+     1	0.239999994636	0.02	0.03
+     2	0.239999994636	0.02	0.03
+     3	0.239999994636	0.02	0.03
+     4	0.239999994636	0.02	0.03
+     5	0.239999994636	0.02	0.03
+     6	0.239999994636	0.02	0.03
+     7	0.239999994636	0.02	0.03
+     8	0.239999994636	0.02	0.03
+     9	0.466524461455	0.02	0.03
+    10	0.353258891607	0.02	0.03
+    11	0.285303441516	0.02	0.03
+    12	0.252081615041	0.02	0.03
+    13	0.518549279071	0.02	0.03
+    14	0.37927241275	0.02	0.03
+    15	0.295710322113	0.02	0.03
+    16	0.254855060007	0.02	0.03
+    17	0.528088645486	0.02	0.03
+    18	0.384043756417	0.02	0.03
+    19	0.29761751161	0.02	0.03
+    20	0.255363262826	0.02	0.03
+    21	0.556501672243	0.02	0.03
+    22	0.398249760284	0.02	0.03
+    23	0.30330049895	0.02	0.03
+    24	0.256878772671	0.02	0.03
+    25	0.555210613448	0.02	0.03
+    26	0.397604861912	0.02	0.03
+    27	0.303041956164	0.02	0.03
+    28	0.256809837495	0.02	0.03
+    29	0.526955988716	0.02	0.03
+    30	0.383478080067	0.02	0.03
+    31	0.297389745291	0.02	0.03
+    32	0.255302620403	0.02	0.03
+
+Measurement: pheat_bal_w
+  step	AVG(V(HEAT_BAL))	FROM	TO
+     1	0.239999994636	0.02	0.03
+     2	0.239999994636	0.02	0.03
+     3	0.239999994636	0.02	0.03
+     4	0.239999994636	0.02	0.03
+     5	0.239999994636	0.02	0.03
+     6	0.239999994636	0.02	0.03
+     7	0.239999994636	0.02	0.03
+     8	0.239999994636	0.02	0.03
+     9	1.14609785142	0.02	0.03
+    10	0.693035565922	0.02	0.03
+    11	0.421213769076	0.02	0.03
+    12	0.288326466397	0.02	0.03
+    13	1.35419711986	0.02	0.03
+    14	0.79708965124	0.02	0.03
+    15	0.46284129337	0.02	0.03
+    16	0.299420237555	0.02	0.03
+    17	1.39235458555	0.02	0.03
+    18	0.816175026272	0.02	0.03
+    19	0.470470047581	0.02	0.03
+    20	0.301453050336	0.02	0.03
+    21	1.50600669148	0.02	0.03
+    22	0.872999042405	0.02	0.03
+    23	0.49320199294	0.02	0.03
+    24	0.307515090593	0.02	0.03
+    25	1.50084244559	0.02	0.03
+    26	0.870419447775	0.02	0.03
+    27	0.492167823409	0.02	0.03
+    28	0.307239350382	0.02	0.03
+    29	1.38782395137	0.02	0.03
+    30	0.813912319882	0.02	0.03
+    31	0.469558978935	0.02	0.03
+    32	0.301210481978	0.02	0.03
+
+Measurement: tj_se_jedec
+  step	TA+THETA_JA*PHEAT_SE_W
+     1	51.3279997468
+     2	51.3279997468
+     3	51.3279997468
+     4	51.3279997468
+     5	51.3279997468
+     6	51.3279997468
+     7	51.3279997468
+     8	51.3279997468
+     9	62.0199545807
+    10	56.6738196838
+    11	53.4663224396
+    12	51.8982522299
+    13	64.4755259721
+    14	57.9016578818
+    15	53.9575272037
+    16	52.0291588323
+    17	64.9257840669
+    18	58.1268653029
+    19	54.047546548
+    20	52.0531460054
+    21	66.2668789298
+    22	58.7973886854
+    23	54.3157835505
+    24	52.1246780701
+    25	66.2059409548
+    26	58.7669494822
+    27	54.303580331
+    28	52.1214243298
+    29	64.8723226674
+    30	58.1001653792
+    31	54.0367959777
+    32	52.050283683
+
+Measurement: tj_bal_jedec
+  step	TA+THETA_JA*PHEAT_BAL_W
+     1	51.3279997468
+     2	51.3279997468
+     3	51.3279997468
+     4	51.3279997468
+     5	51.3279997468
+     6	51.3279997468
+     7	51.3279997468
+     8	51.3279997468
+     9	94.0958185871
+    10	72.7112787115
+    11	59.8812899004
+    12	53.6090092139
+    13	103.918104057
+    14	77.6226315385
+    15	61.846109047
+    16	54.1326352126
+    17	105.719136438
+    18	78.52346124
+    19	62.2061862458
+    20	54.2285839759
+    21	111.083515838
+    22	81.2055548015
+    23	63.2791340668
+    24	54.514712276
+    25	110.839763432
+    26	81.083797935
+    27	63.2303212649
+    28	54.501697338
+    29	105.505290505
+    30	78.4166614984
+    31	62.1631838058
+    32	54.2171347494
+
+Measurement: tj_se_poor
+  step	TA+THETA_POOR*PHEAT_SE_W
+     1	63.9999994636
+     2	63.9999994636
+     3	63.9999994636
+     4	63.9999994636
+     5	63.9999994636
+     6	63.9999994636
+     7	63.9999994636
+     8	63.9999994636
+     9	86.6524461455
+    10	75.3258891607
+    11	68.5303441516
+    12	65.2081615041
+    13	91.8549279071
+    14	77.927241275
+    15	69.5710322113
+    16	65.4855060007
+    17	92.8088645486
+    18	78.4043756417
+    19	69.761751161
+    20	65.5363262826
+    21	95.6501672243
+    22	79.8249760284
+    23	70.330049895
+    24	65.6878772671
+    25	95.5210613448
+    26	79.7604861912
+    27	70.3041956164
+    28	65.6809837495
+    29	92.6955988716
+    30	78.3478080067
+    31	69.7389745291
+    32	65.5302620403
+
+Measurement: tj_bal_poor
+  step	TA+THETA_POOR*PHEAT_BAL_W
+     1	63.9999994636
+     2	63.9999994636
+     3	63.9999994636
+     4	63.9999994636
+     5	63.9999994636
+     6	63.9999994636
+     7	63.9999994636
+     8	63.9999994636
+     9	154.609785142
+    10	109.303556592
+    11	82.1213769076
+    12	68.8326466397
+    13	175.419711986
+    14	119.708965124
+    15	86.284129337
+    16	69.9420237555
+    17	179.235458555
+    18	121.617502627
+    19	87.0470047581
+    20	70.1453050336
+    21	190.600669148
+    22	127.299904241
+    23	89.320199294
+    24	70.7515090593
+    25	190.084244559
+    26	127.041944778
+    27	89.2167823409
+    28	70.7239350382
+    29	178.782395137
+    30	121.391231988
+    31	86.9558978935
+    32	70.1210481978
+
+Warning: .meas pheat_se_w: TO is past the end of the saved data in 3 of 32 steps, first in step 29 (TO=0.03, end 0.0299995535996); those results only cover data up to the end of each step.
+Warning: .meas pheat_bal_w: TO is past the end of the saved data in 3 of 32 steps, first in step 29 (TO=0.03, end 0.0299995535996); those results only cover data up to the end of each step.
+
+Total elapsed time: 1.868 seconds.

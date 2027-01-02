@@ -1,0 +1,55 @@
+* SYS-008.3 - Capacitive Load Stability
+* AD8397 manufacturer macromodel
+* Small-signal step response stress test
+
+.include "models/AD8397.cir"
+
+.param GAINMODE=0
+.param BAL=0
+.param CLOAD=100p
+
+VCC VP 0 5
+VEE VN 0 -5
+
+* Fast step applied directly to amplifier input
+VIN IN 0 PULSE(0 0.1 2u 10n 10n 10u 25u)
+
+XPOS IN N1 VP VN POS AD8397
+RFB1 POS N1 4k
+RG1 N1 0 {if(GAINMODE>0.5,10k,1e12)}
+
+XNEG 0 N2 VP VN NEG AD8397
+RIN2 POS N2 10k
+RFB2 NEG N2 10k
+
+* Single-ended and balanced load selection
+RSE POS 0 {if(BAL<0.5,32,1e12)}
+CSE POS 0 {if(BAL<0.5,CLOAD,1f)}
+
+RBAL POS NEG {if(BAL>0.5,32,1e12)}
+CBAL POS NEG {if(BAL>0.5,CLOAD,1f)}
+
+BMON OUT 0 V=V(POS)-{BAL}*V(NEG)
+
+.step param CLOAD list 1p 100p 1n 10n
+.step param GAINMODE list 0 1
+.step param BAL list 0 1
+
+.options plotwinsize=0 reltol=1e-4
+
+.tran 0 20u 0 1n
+
+.meas TRAN V_INITIAL AVG V(OUT) FROM 0.5u TO 1.5u
+.meas TRAN V_SETTLED AVG V(OUT) FROM 8u TO 11u
+.meas TRAN V_PEAK MAX V(OUT) FROM 2u TO 11u
+
+.meas TRAN LATE_MAX MAX V(OUT) FROM 8u TO 11u
+.meas TRAN LATE_MIN MIN V(OUT) FROM 8u TO 11u
+
+.meas TRAN STEP_GAIN PARAM (V_SETTLED-V_INITIAL)/0.1
+
+.meas TRAN OVERSHOOT_PCT PARAM 100*(V_PEAK-V_SETTLED)/(V_SETTLED-V_INITIAL)
+
+.meas TRAN LATE_PP_MV PARAM 1000*(LATE_MAX-LATE_MIN)
+
+.end

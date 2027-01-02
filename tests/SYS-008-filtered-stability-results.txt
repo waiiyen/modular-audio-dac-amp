@@ -1,0 +1,377 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-008-filtered-stability.net
+Start Time: Sat Jan  2 11:20:36 2027
+Options:plotwinsize=0 reltol=1e-4
+
+.step riso=0.001 cload=1e-10 mode=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+reltol = 0.0001
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-10 mode=0
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-09 mode=0
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-09 mode=0
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-08 mode=0
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-08 mode=0
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-10 mode=1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-10 mode=1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-09 mode=1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-09 mode=1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-08 mode=1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-08 mode=1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-10 mode=2
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-10 mode=2
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-09 mode=2
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-09 mode=2
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-08 mode=2
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-08 mode=2
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-10 mode=3
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-10 mode=3
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-09 mode=3
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-09 mode=3
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=0.001 cload=1e-08 mode=3
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step riso=1 cload=1e-08 mode=3
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+Files loaded:
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\SYS-008-filtered-stability.net
+C:\Users\trinh\OneDrive\Documents\Microsoft VS Code\modular-audio-dac-amp\simulation\models\AD8397.cir
+
+
+Measurement: v_initial
+  step	AVG(V(OUT))	FROM	TO
+     1	-0.00977247860282	5e-07	1.5e-06
+     2	-0.00947663933039	5e-07	1.5e-06
+     3	-0.00977247860282	5e-07	1.5e-06
+     4	-0.00947663933039	5e-07	1.5e-06
+     5	-0.00500219545177	5e-07	1.5e-06
+     6	-0.00947663933039	5e-07	1.5e-06
+     7	-0.01572137326	5e-07	1.5e-06
+     8	-0.0152454450726	5e-07	1.5e-06
+     9	-0.01572137326	5e-07	1.5e-06
+    10	-0.0152454450726	5e-07	1.5e-06
+    11	-0.0157213734353	5e-07	1.5e-06
+    12	-0.0152454450726	5e-07	1.5e-06
+    13	-0.030293494463	5e-07	1.5e-06
+    14	-0.0285133067519	5e-07	1.5e-06
+    15	-0.030293494463	5e-07	1.5e-06
+    16	-0.0285133067519	5e-07	1.5e-06
+    17	-0.030293494463	5e-07	1.5e-06
+    18	-0.0285133067519	5e-07	1.5e-06
+    19	-0.0421908758581	5e-07	1.5e-06
+    20	-0.0397115424275	5e-07	1.5e-06
+    21	-0.0421908758581	5e-07	1.5e-06
+    22	-0.0397115424275	5e-07	1.5e-06
+    23	-0.0421908758581	5e-07	1.5e-06
+    24	-0.0397115424275	5e-07	1.5e-06
+
+Measurement: v_settled
+  step	AVG(V(OUT))	FROM	TO
+     1	0.0901274610951	2.4e-05	2.9e-05
+     2	0.0873990574196	2.4e-05	2.9e-05
+     3	0.0901274611041	2.4e-05	2.9e-05
+     4	0.087399059216	2.4e-05	2.9e-05
+     5	0.0903464408972	2.4e-05	2.9e-05
+     6	0.0873990772001	2.4e-05	2.9e-05
+     7	0.124138405086	2.4e-05	2.9e-05
+     8	0.120380397627	2.4e-05	2.9e-05
+     9	0.124138405091	2.4e-05	2.9e-05
+    10	0.120380400142	2.4e-05	2.9e-05
+    11	0.124949828698	2.4e-05	2.9e-05
+    12	0.120380425315	2.4e-05	2.9e-05
+    13	0.169499607179	2.4e-05	2.9e-05
+    14	0.159539016169	2.4e-05	2.9e-05
+    15	0.169499607202	2.4e-05	2.9e-05
+    16	0.159539022949	2.4e-05	2.9e-05
+    17	0.172375604864	2.4e-05	2.9e-05
+    18	0.159539090696	2.4e-05	2.9e-05
+    19	0.237519181421	2.4e-05	2.9e-05
+    20	0.223561442356	2.4e-05	2.9e-05
+    21	0.237519181424	2.4e-05	2.9e-05
+    22	0.223561451849	2.4e-05	2.9e-05
+    23	0.237519181528	2.4e-05	2.9e-05
+    24	0.22356154671	2.4e-05	2.9e-05
+
+Measurement: v_peak
+  step	MAX(V(OUT))	FROM	TO
+     1	0.0901537463069	2e-06	2.9e-05
+     2	0.0874245464802	2e-06	2.9e-05
+     3	0.0901537463069	2e-06	2.9e-05
+     4	0.0874245464802	2e-06	2.9e-05
+     5	0.55819940567	2e-06	2.9e-05
+     6	0.0874245464802	2e-06	2.9e-05
+     7	0.124175198376	2e-06	2.9e-05
+     8	0.120416074991	2e-06	2.9e-05
+     9	0.124175198376	2e-06	2.9e-05
+    10	0.120416074991	2e-06	2.9e-05
+    11	0.497016817331	2e-06	2.9e-05
+    12	0.120416074991	2e-06	2.9e-05
+    13	0.16955216229	2e-06	2.9e-05
+    14	0.159588485956	2e-06	2.9e-05
+    15	0.16955216229	2e-06	2.9e-05
+    16	0.159588485956	2e-06	2.9e-05
+    17	0.949033856392	2e-06	2.9e-05
+    18	0.159588485956	2e-06	2.9e-05
+    19	0.237592741847	2e-06	2.9e-05
+    20	0.223630681634	2e-06	2.9e-05
+    21	0.237592741847	2e-06	2.9e-05
+    22	0.223630681634	2e-06	2.9e-05
+    23	0.237592741847	2e-06	2.9e-05
+    24	0.223630681634	2e-06	2.9e-05
+
+Measurement: overshoot_pct
+  step	100*(V_PEAK-V_SETTLED)/(V_SETTLED-V_INITIAL)
+     1	0.026311539179
+     2	0.0263110991372
+     3	0.026311530227
+     4	0.0263092442753
+     5	490.676094266
+     6	0.0262906752875
+     7	0.0263072704374
+     8	0.0263057268828
+     9	0.0263072672403
+    10	0.0263038723479
+    11	264.494070563
+    12	0.0262853071913
+    13	0.0263047676206
+    14	0.0263063950361
+    15	0.026304755684
+    16	0.0263027886934
+    17	383.214932177
+    18	0.0262667538118
+    19	0.0262988132915
+    20	0.0262994238743
+    21	0.0262988122257
+    22	0.0262958169618
+    23	0.02629877502
+    24	0.0262597759961
+
+Measurement: step_gain
+  step	(V_SETTLED-V_INITIAL)/0.1
+     1	0.998999396979
+     2	0.9687569675
+     3	0.998999397069
+     4	0.968756985464
+     5	0.953486363489
+     6	0.968757165305
+     7	1.39859778346
+     8	1.356258427
+     9	1.39859778351
+    10	1.35625845215
+    11	1.40671202133
+    12	1.35625870387
+    13	1.99793101641
+    14	1.88052322921
+    15	1.99793101665
+    16	1.88052329701
+    17	2.02669099327
+    18	1.88052397448
+    19	2.79710057279
+    20	2.63272984783
+    21	2.79710057282
+    22	2.63272994277
+    23	2.79710057386
+    24	2.63273089138
+
+Measurement: load_late_pp_mv
+  step	PP(1000*V(OUT))	FROM	TO
+     1	0.0106245279312	2.4e-05	2.9e-05
+     2	0.010296702385	2.4e-05	2.9e-05
+     3	0.0106245279312	2.4e-05	2.9e-05
+     4	0.0103025909146	2.4e-05	2.9e-05
+     5	936.381548643	2.4e-05	2.9e-05
+     6	0.0103041529655	2.4e-05	2.9e-05
+     7	0.0148713588715	2.4e-05	2.9e-05
+     8	0.0144168734551	2.4e-05	2.9e-05
+     9	0.0148713588715	2.4e-05	2.9e-05
+    10	0.0144243240356	2.4e-05	2.9e-05
+    11	745.847329497	2.4e-05	2.9e-05
+    12	0.0144243240356	2.4e-05	2.9e-05
+    13	0.0212490558624	2.4e-05	2.9e-05
+    14	0.0199973583221	2.4e-05	2.9e-05
+    15	0.0212490558624	2.4e-05	2.9e-05
+    16	0.0199973583222	2.4e-05	2.9e-05
+    17	1563.77851963	2.4e-05	2.9e-05
+    18	0.0199973583221	2.4e-05	2.9e-05
+    19	0.0297427177429	2.4e-05	2.9e-05
+    20	0.0279992818831	2.4e-05	2.9e-05
+    21	0.0297427177429	2.4e-05	2.9e-05
+    22	0.0279843807222	2.4e-05	2.9e-05
+    23	0.029742717743	2.4e-05	2.9e-05
+    24	0.0279992818832	2.4e-05	2.9e-05
+
+Measurement: pos_late_pp_mv
+  step	PP(1000*V(POS))	FROM	TO
+     1	0.0106245279312	2.4e-05	2.9e-05
+     2	0.0106245279312	2.4e-05	2.9e-05
+     3	0.0106245279312	2.4e-05	2.9e-05
+     4	0.0106245279312	2.4e-05	2.9e-05
+     5	936.40807271	2.4e-05	2.9e-05
+     6	0.0106245279312	2.4e-05	2.9e-05
+     7	0.0148713588715	2.4e-05	2.9e-05
+     8	0.0148713588715	2.4e-05	2.9e-05
+     9	0.0148713588715	2.4e-05	2.9e-05
+    10	0.0148713588715	2.4e-05	2.9e-05
+    11	745.870664716	2.4e-05	2.9e-05
+    12	0.0148713588715	2.4e-05	2.9e-05
+    13	0.0106245279312	2.4e-05	2.9e-05
+    14	0.0106245279312	2.4e-05	2.9e-05
+    15	0.0106245279312	2.4e-05	2.9e-05
+    16	0.0106245279312	2.4e-05	2.9e-05
+    17	358.537197113	2.4e-05	2.9e-05
+    18	0.0106245279312	2.4e-05	2.9e-05
+    19	0.0148713588715	2.4e-05	2.9e-05
+    20	0.0148713588715	2.4e-05	2.9e-05
+    21	0.0148713588715	2.4e-05	2.9e-05
+    22	0.0148713588716	2.4e-05	2.9e-05
+    23	0.0148713588715	2.4e-05	2.9e-05
+    24	0.0148713588715	2.4e-05	2.9e-05
+
+Measurement: neg_late_pp_mv
+  step	PP(1000*V(NEG))	FROM	TO
+     1	0.0106245279312	2.4e-05	2.9e-05
+     2	0.0106245279312	2.4e-05	2.9e-05
+     3	0.0106245279312	2.4e-05	2.9e-05
+     4	0.0106245279312	2.4e-05	2.9e-05
+     5	1106.28956556	2.4e-05	2.9e-05
+     6	0.0106245279312	2.4e-05	2.9e-05
+     7	0.0148713588715	2.4e-05	2.9e-05
+     8	0.0148713588715	2.4e-05	2.9e-05
+     9	0.0148713588715	2.4e-05	2.9e-05
+    10	0.0148713588715	2.4e-05	2.9e-05
+    11	991.210818291	2.4e-05	2.9e-05
+    12	0.0148713588715	2.4e-05	2.9e-05
+    13	0.0106245279312	2.4e-05	2.9e-05
+    14	0.0106245279312	2.4e-05	2.9e-05
+    15	0.0106245279312	2.4e-05	2.9e-05
+    16	0.0106245279312	2.4e-05	2.9e-05
+    17	1209.47033167	2.4e-05	2.9e-05
+    18	0.0106245279312	2.4e-05	2.9e-05
+    19	0.0148713588715	2.4e-05	2.9e-05
+    20	0.0148713588715	2.4e-05	2.9e-05
+    21	0.0148713588715	2.4e-05	2.9e-05
+    22	0.0148713588715	2.4e-05	2.9e-05
+    23	0.0148713588715	2.4e-05	2.9e-05
+    24	0.0148713588715	2.4e-05	2.9e-05
+
+Total elapsed time: 20.707 seconds.

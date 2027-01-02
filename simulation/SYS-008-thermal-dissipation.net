@@ -1,0 +1,50 @@
+* SYS-008.1 - Amplifier Thermal Dissipation
+* Class-B output stage plus quiescent power
+* Power calculated per dual-op-amp package
+
+.param GAIN=1
+.param RLOAD=32
+.param LEVEL=1
+
+.param VRAIL=5
+.param VIN_RMS=2.1
+.param IQ=12m
+.param TA=40
+.param THETA_JA=47.2
+.param THETA_POOR=100
+
+VDAC IN 0 SINE(0 {VIN_RMS*sqrt(2)*LEVEL} 1k)
+
+* Single-ended output
+BSE OUT_SE 0 V={GAIN}*V(IN)
+RSE OUT_SE 0 {RLOAD}
+
+* Balanced output
+BPOS BALP 0 V={GAIN}*V(IN)
+BNEG BALN 0 V=-{GAIN}*V(IN)
+RBAL BALP BALN {RLOAD}
+
+* Quiescent power of two amplifiers per package
+.param PQ=4*VRAIL*IQ
+
+* Package heat dissipation
+BHSE HEAT_SE 0 V={PQ}+{VRAIL}*abs(I(RSE))-V(OUT_SE)*I(RSE)
+
+BHBAL HEAT_BAL 0 V={PQ}+2*{VRAIL}*abs(I(RBAL))-V(BALP,BALN)*I(RBAL)
+
+.step param RLOAD list 16 32 80 300
+.step param GAIN list 1 1.4
+.step param LEVEL list 0 0.5 0.75 1
+
+.tran 0 30m 0 5u
+
+.meas TRAN PHEAT_SE_W AVG V(HEAT_SE) FROM 20m TO 30m
+.meas TRAN PHEAT_BAL_W AVG V(HEAT_BAL) FROM 20m TO 30m
+
+.meas TRAN TJ_SE_JEDEC PARAM TA+THETA_JA*PHEAT_SE_W
+.meas TRAN TJ_BAL_JEDEC PARAM TA+THETA_JA*PHEAT_BAL_W
+
+.meas TRAN TJ_SE_POOR PARAM TA+THETA_POOR*PHEAT_SE_W
+.meas TRAN TJ_BAL_POOR PARAM TA+THETA_POOR*PHEAT_BAL_W
+
+.end

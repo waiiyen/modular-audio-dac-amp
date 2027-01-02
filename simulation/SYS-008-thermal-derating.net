@@ -1,0 +1,77 @@
+* SYS-008.2 - Combined Power and Thermal Derating
+* Static amplitude limits under illustrative conditions
+
+.param RLOAD=32
+.param GAIN=1
+.param IBASE=0.2
+
+.param VRAIL=5
+.param VUSB=5
+.param ETA=0.85
+.param IQ=12m
+.param TA=40
+.param THETA_JA=100
+.param TJ_LIMIT=90
+.param USB_LIMIT=0.45
+
+.param VIN_RMS=2.1
+.param PQ=4*VRAIL*IQ
+.param PEXTRA=max(0,(TJ_LIMIT-TA)/THETA_JA-PQ)
+.param IBUDGET=max(0,USB_LIMIT-IBASE)
+
+* Requested peak output voltage
+.param VPK_SE=GAIN*VIN_RMS*sqrt(2)
+.param VPK_BAL=2*VPK_SE
+
+* USB average-current limited output peaks
+.param VUSB_SE=IBUDGET*ETA*VUSB*RLOAD*pi/(4*VRAIL)
+.param VUSB_BAL=IBUDGET*ETA*VUSB*RLOAD*pi/(8*VRAIL)
+
+* Thermal model coefficients
+.param KSE=2*VRAIL/pi
+.param KBAL=4*VRAIL/pi
+
+* Conservative continuous thermal operating envelope
+.param DSE=KSE*KSE-2*RLOAD*PEXTRA
+.param DBAL=KBAL*KBAL-2*RLOAD*PEXTRA
+
+.param VTHERM_SE=if(DSE>0,KSE-sqrt(max(0,DSE)),VPK_SE)
+.param VTHERM_BAL=if(DBAL>0,KBAL-sqrt(max(0,DBAL)),VPK_BAL)
+
+.param LIMIT_SE=min(VPK_SE,min(VUSB_SE,VTHERM_SE))
+.param LIMIT_BAL=min(VPK_BAL,min(VUSB_BAL,VTHERM_BAL))
+
+VSE OUT_SE 0 SINE(0 {LIMIT_SE} 1k)
+VPOS BALP 0 SINE(0 {LIMIT_BAL/2} 1k)
+BNEG BALN 0 V=-V(BALP)
+
+RSE OUT_SE 0 {RLOAD}
+RBAL BALP BALN {RLOAD}
+
+* Per-package thermal dissipation
+BHSE HEAT_SE 0 V={PQ}+{VRAIL}*abs(I(RSE))-V(OUT_SE)*I(RSE)
+BHBAL HEAT_BAL 0 V={PQ}+2*{VRAIL}*abs(I(RBAL))-V(BALP,BALN)*I(RBAL)
+
+* Equivalent stereo USB current
+BISE IUSB_SE 0 V={IBASE}+2*{VRAIL}*abs(I(RSE))/({ETA}*{VUSB})
+BIBAL IUSB_BAL 0 V={IBASE}+4*{VRAIL}*abs(I(RBAL))/({ETA}*{VUSB})
+
+.step param RLOAD list 16 32 80 300
+.step param GAIN list 1 1.4
+.step param IBASE list 0.2 0.35
+
+.tran 0 31m 0 5u
+
+.meas TRAN P_SE_MW AVG (1000*V(OUT_SE)*I(RSE)) FROM 20m TO 30m
+.meas TRAN P_BAL_MW AVG (1000*V(BALP,BALN)*I(RBAL)) FROM 20m TO 30m
+
+.meas TRAN HEAT_SE_W AVG V(HEAT_SE) FROM 20m TO 30m
+.meas TRAN HEAT_BAL_W AVG V(HEAT_BAL) FROM 20m TO 30m
+
+.meas TRAN TJ_SE PARAM TA+THETA_JA*HEAT_SE_W
+.meas TRAN TJ_BAL PARAM TA+THETA_JA*HEAT_BAL_W
+
+.meas TRAN USB_SE_MA AVG (1000*V(IUSB_SE)) FROM 20m TO 30m
+.meas TRAN USB_BAL_MA AVG (1000*V(IUSB_BAL)) FROM 20m TO 30m
+
+.end
